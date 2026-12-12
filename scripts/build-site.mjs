@@ -1,3 +1,4 @@
+import { illustrate, projects, layout } from './visuals.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,8 +42,8 @@ const standalonePages = [
     sourceMarkdown: 'contents/teaching/graduate-paper-writing-course.md',
     pageTitle: '研究生论文写作课程材料',
     title: '研究生论文写作课程材料',
-    summary: '这里汇总 2026 年公开版课件 PDF。',
-    meta: '当前公开 4 份课件，均为草稿版。',
+    summary: '从写作训练到论文发表与学位论文。',
+    meta: '2026 年 · 4 份公开课件（草稿）',
     errorText: '课程材料加载失败。'
   },
   {
@@ -166,14 +167,14 @@ function renderHomePage(config, sections, locale) {
       ${sections.home}
       <div id="research">
         <h2>${english ? 'When does a faster step shorten the whole task?' : '局部加速，能让整项任务更快完成吗？'}</h2>
-        ${sections.highlights}
+        ${illustrate(sections.highlights, english)}
         ${sections.research}
       </div>
-      <div id="systems"><h2>${copy.nav[2]}</h2>${sections.projects}</div>
-      <div id="applications"><h2>${copy.sections[2]}</h2>${sections.applications}</div>
-      <div id="team"><h2>${copy.sections[3]}</h2>${sections.team}</div>
-      <div id="news"><h2>${copy.sections[4]}</h2>${sections.news}</div>
-      <div id="resources"><h2>${copy.sections[5]}</h2>${sections.resources}</div>
+      <div id="systems"><h2>${copy.nav[2]}</h2>${projects(english)}${sections.projects}</div>
+      <section class="duo"><div id="applications"><h2>${copy.sections[2]}</h2>${sections.applications}</div>
+      <div id="team"><h2>${copy.sections[3]}</h2>${sections.team}</div></section>
+      <section class="duo"><div id="news"><h2>${copy.sections[4]}</h2>${sections.news}</div>
+      <div id="resources"><h2>${copy.sections[5]}</h2>${sections.resources}</div></section>
     </section>
   </main>
   ${siteFooter(copy)}
@@ -198,14 +199,14 @@ function renderStandalonePage(page) {
   <a class="skip-link" href="#content">${copy.skip}</a>
   ${siteHeader(copy, false, 'index.html', section)}
   <main id="content">
-    <header class="hero"><div class="shell">
+    <header class="hero subhero"><div class="shell">
       <h1>${page.title}</h1>
       <p>${page.summary}</p>
     </div></header>
     <article class="shell overview detail">
       <a href="index.html${section}">← 返回主页</a>
       <p class="meta-line">${page.meta}</p>
-      ${page.contentHtml}
+      ${layout(page)}
     </article>
   </main>
   ${siteFooter(copy)}

@@ -82,9 +82,7 @@
 - [MASCOTS] **To Co-run, or Not to Co-run: A Performance Study on Integrated Architectures**. Feng Zhang, Jidong Zhai, Wenguang Chen, Bingsheng He, Shuhao Zhang. IEEE 23rd International Symposium on Modeling, Analysis, and Simulation of Computer and Telecommunication Systems (MASCOTS).
 
 ## 论文下载（PDF）
-以下链接提供的是作者保存的作者版本（如 preprint、accepted manuscript 或 author copy），不是期刊、会议论文集或出版社网站上的正式出版版本。
-
-以下按原文件存档目录分组，链接标签采用核准的发表年份。目录年份或旧文件名不作为论文计数依据；同文多个来源版本不重复计数。
+PDF 包括预印本和录用稿，按归档年份分组。正式发表年份见各论文链接。
 
 - 2026: [BidKV (SC 2026)](contents/research_papers/2026/2026_bidkv_sc_2026.pdf), [SAGE (ICML 2026)](contents/research_papers/2026/2026_sage_icml_2026.pdf), [Neuromem (ICML 2026)](contents/research_papers/2026/2026_neuromem_icml_2026.pdf), [FlowRAG (WWW 2026)](contents/research_papers/2026/2026_flowrag_www_2026.pdf), [StreamFP (WWW 2026)](contents/research_papers/2026/2026_streamfp_www_2026.pdf), [GRACE (ICDE 2026)](contents/research_papers/2026/2026_grace_icde_2026.pdf), [CANDOR-Bench (SIGMOD 2026)](contents/research_papers/2026/2026_candor_bench_sigmod_2026.pdf), [Select Edges Wisely (PVLDB 2025)](contents/research_papers/2026/2026_select_edges_wisely_sigmod_2026.pdf)
 - 2025: [Adaptive Sampling (PACMMOD 2024 / SIGMOD 2025 CR)](contents/research_papers/2024/2024_adaptive_sampling_sigmod_2025_cr.pdf), [SRTFD (ICDE 2025)](contents/research_papers/2025/2025_srtfd_icde_2025.pdf), [Ferret (CVPR 2025)](contents/research_papers/2025/2025_ferret_cvpr_2025.pdf), [Detecting Hallucination (IJCAI 2025)](contents/research_papers/2025/2025_detecting_hallucination_ijcai_2025.pdf), [MorphStream (TKDE 2025)](contents/research_papers/2025/2025_morphstream_tkde.pdf), [Data-Aware Adaptive Compression (TKDE 2024)](contents/research_papers/2025/2025_data_aware_adaptive_compression_tkde_2025.pdf), [Spacker (ICDCS 2025)](contents/research_papers/2025/2025_spacker_icdcs_2025.pdf), [Global Planning KG-LLM (TKDE 2026; online 2025)](contents/research_papers/2025/2025_global_planning_kg_llm_tkde_2025.pdf), [MAST (SIGMOD 2025)](contents/research_papers/2025/2025_mast_sigmod_2025.pdf)

@@ -24,103 +24,103 @@
     </nav>
   </header>
   <main id="content">
-    <header class="hero"><div class="shell">
+    <header class="hero subhero"><div class="shell">
       <h1>系统建设与代表项目</h1>
       <p>课题组开发的推理引擎、检索系统和流处理系统。</p>
     </div></header>
     <article class="shell overview detail">
       <a href="index.html#systems">← 返回主页</a>
       <p class="meta-line">GenNova · vLLM-HUST · SAGE · MorphStream</p>
-      <h2>从流处理到多轮推理</h2>
+      <div class="reader"><aside><nav aria-label="本页目录"><a href="#part-0">从流处理到多轮推理</a><a href="#part-1">大模型推理</a><a href="#part-2">在研系统 · ECPA 与 StateAxis</a><a href="#part-3">推理工作流、外部记忆与动态检索</a><a href="#part-4">应用与实验</a><a href="#part-5">共享状态的并发、迁移与恢复</a><a href="#part-6">硬件感知执行与流处理</a><a href="#part-7">延伸阅读</a></nav></aside><div><section id="part-0"><h2>从流处理到多轮推理</h2>
 <p>在事务流中，两项操作能否并行取决于它们访问哪些数据。在多轮推理中，即使两个请求之间没有数据依赖，也可能因合批而相互等待。我们研究如何区分这两类等待，并根据运行时的负载选择执行方式。</p>
-<ul>
-<li><strong>执行优化</strong>。MorphStream 分析操作间的时序、参数和逻辑依赖。SAGE 把检索、模型和工具调用组织成数据流图，让跨阶段的依赖关系可见。</li>
-<li><strong>状态优化</strong>。GRACE 通过局部预留和重平衡减少动态图重构。BriskSeed 在复用历史搜索路径前检查其有效性，避免索引变化后沿用失效信息。</li>
-<li><strong>控制优化</strong>。<a href="contents/research_papers/2024/2024_mostream_icdm_2024.pdf">MOStream（ICDM 2024）</a> 根据数据流特征选择聚类算法组件。我们也研究如何利用 SAGE 的任务依赖和 GenNova 的运行信息，判断何时合批、何时让就绪请求先执行。</li>
-</ul>
-<h2>大模型推理</h2>
+<div class="panels">
+<div><b>执行优化</b><svg class="diagram" viewBox="0 0 280 114" role="img" aria-label="A 完成后 B、C 并行，D 等待两者完成"><path d="M54 55H74Q82 55 82 47V28Q82 20 90 20H114 M82 45V82Q82 90 90 90H114 M166 20H190Q198 20 198 28V82Q198 90 190 90H166 M198 55H226" stroke="#1d4856" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="42" width="52" height="26" rx="5" fill="#1d4856"/><text x="30" y="59" text-anchor="middle" font-size="12" font-weight="600" fill="white">A</text><rect x="114" y="7" width="52" height="26" rx="5" fill="#09867d"/><text x="140" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="white">B</text><rect x="114" y="77" width="52" height="26" rx="5" fill="#09867d"/><text x="140" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="white">C</text><rect x="224" y="42" width="52" height="26" rx="5" fill="#1d4856"/><text x="250" y="59" text-anchor="middle" font-size="12" font-weight="600" fill="white">D</text><text x="140" y="59" text-anchor="middle" font-size="12" font-weight="600" fill="#09867d">并行</text><path d="M108 16l5 4-5 4 M108 86l5 4-5 4 M218 51l5 4-5 4" stroke="#1d4856" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><p>MorphStream 分析操作间的时序、参数和逻辑依赖。SAGE 把检索、模型和工具调用组织成数据流图，让跨阶段的依赖关系可见。</p></div>
+<div><b>状态优化</b><svg class="diagram" viewBox="0 0 280 114" role="img" aria-label="复用有效的前半段路径，更新最后一跳"><path d="M10 48l34 -27 36 25 32 -24 M10 48l34 23 36 -25 32 24 M44 21v50" stroke="#cedfe2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 48l34 -27 36 25" stroke="#09867d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 46l32 -24" stroke="#09867d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="48" r="6" fill="#1d4856" stroke="#fff" stroke-width="2"/><circle cx="44" cy="21" r="6" fill="#09867d" stroke="#fff" stroke-width="2"/><circle cx="44" cy="71" r="6" fill="#cedfe2" stroke="#fff" stroke-width="2"/><circle cx="80" cy="46" r="6" fill="#09867d" stroke="#fff" stroke-width="2"/><circle cx="112" cy="22" r="6" fill="#09867d" stroke="#fff" stroke-width="2"/><circle cx="112" cy="70" r="6" fill="#cedfe2" stroke="#fff" stroke-width="2"/><path d="M167 48l34 -27 36 25 32 -24 M167 48l34 23 36 -25 32 24 M201 21v50" stroke="#cedfe2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M167 48l34 -27 36 25" stroke="#09867d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M237 46l32 24" stroke="#c3782e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="167" cy="48" r="6" fill="#1d4856" stroke="#fff" stroke-width="2"/><circle cx="201" cy="21" r="6" fill="#09867d" stroke="#fff" stroke-width="2"/><circle cx="201" cy="71" r="6" fill="#cedfe2" stroke="#fff" stroke-width="2"/><circle cx="237" cy="46" r="6" fill="#09867d" stroke="#fff" stroke-width="2"/><circle cx="269" cy="22" r="6" fill="#cedfe2" stroke="#fff" stroke-width="2"/><circle cx="269" cy="70" r="6" fill="#c3782e" stroke="#fff" stroke-width="2"/><path d="M128 46h24m-6 -6 6 6-6 6" stroke="#1d4856" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="61" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4856">历史路径</text><text x="218" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#09867d">复用并更新</text></svg><p>GRACE 通过局部预留和重平衡减少动态图重构。BriskSeed 在复用历史搜索路径前检查其有效性，避免索引变化后沿用失效信息。</p></div>
+<div><b>控制优化</b><svg class="diagram" viewBox="0 0 280 114" role="img" aria-label="暂停 A，调度 B，再恢复 A"><text x="25" y="32" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4856">A</text><text x="25" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4856">B</text><rect x="45" y="15" width="62" height="25" rx="5" fill="#1d4856"/><rect x="112" y="15" width="78" height="25" rx="5" fill="#f6e6cf"/><rect x="195" y="15" width="68" height="25" rx="5" fill="#1d4856"/><text x="151" y="32" text-anchor="middle" font-size="12" font-weight="600" fill="#874912">暂停</text><rect x="112" y="53" width="78" height="25" rx="5" fill="#09867d"/><text x="151" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="white">执行 B</text><path d="M45 92H264l-5 -4M264 92l-5 4" stroke="#cedfe2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="151" y="109" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4856">时间</text></svg><p><a href="contents/research_papers/2024/2024_mostream_icdm_2024.pdf">MOStream（ICDM 2024）</a> 根据数据流特征选择聚类算法组件。我们也研究如何利用 SAGE 的任务依赖和 GenNova 的运行信息，判断何时合批、何时让就绪请求先执行。</p></div>
+</div>
+</section><section id="part-1"><h2>大模型推理</h2>
 <p>课题组自主研发的 <a href="https://gennova.sage.org.ai/">GenNova</a> 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 <a href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a>，开展 vLLM 的硬件适配、插件集成与性能评测。</p>
-<h3>BidKV · 显存受限时的请求调度</h3>
+<div class="catalog"><section><h3>BidKV · 显存受限时的请求调度</h3>
 <p>多个请求共享前缀时，暂停一个请求只能释放其他请求不再引用的缓存块。BidKV 估计实际可回收的容量，再根据执行进度和历史中断次数估计恢复代价，据此决定暂停哪个请求。</p>
 <p><a href="https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210">SC26 议程</a>、<a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">会议论文作者版</a>与<a href="https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html">中文期刊文章</a>。</p>
-<h2>在研系统 · ECPA 与 StateAxis</h2>
-<h3>ECPA · 机制契约与组合</h3>
+</section></div></section><section id="part-2"><h2>在研系统 · ECPA 与 StateAxis</h2>
+<div class="catalog"><section><h3>ECPA · 机制契约与组合</h3>
 <p>ECPA 研究推理系统扩展如何声明能力与依赖，如何完成接入验证、生命周期管理、冲突隔离和安全退出。它面向算子、缓存、调度和服务策略等不同扩展，目标是让机制的组合行为可检查、可复现。</p>
 <p><a href="https://github.com/intellistream/vllm-hust-ext-manager">ECPA 研究仓库</a></p>
-<h3>StateAxis · 状态中心的原生推理引擎</h3>
+</section><section><h3>StateAxis · 状态中心的原生推理引擎</h3>
 <p>StateAxis 研究如何统一管理推理状态的所有权、连续布局、访问路径、放置迁移与生命周期，使异构执行、信息复用和在线服务调控建立在一致的状态基础上。</p>
-<h2>推理工作流、外部记忆与动态检索</h2>
-<h3>SAGE · 编排与观测</h3>
+</section></div></section><section id="part-3"><h2>推理工作流、外部记忆与动态检索</h2>
+<div class="catalog"><section><h3>SAGE · 编排与观测</h3>
 <p>SAGE 将检索、记忆访问、工具调用和模型推理表示为数据流中的算子。沿着算子之间的数据依赖，可以追踪一次请求在哪个阶段等待。</p>
 <p><a href="https://github.com/RIDE-Lab/SAGE">公开代码</a> · <a href="contents/research_papers/2026/2026_sage_icml_2026.pdf">SAGE 论文（ICML 2026）</a></p>
-<h3>Neuromem · 外部记忆生命周期</h3>
+</section><section><h3>Neuromem · 外部记忆生命周期</h3>
 <p>分解外部记忆的流式生命周期，研究写入、维护、检索与跨轮使用，为长期交互提供持续状态。</p>
 <p><a href="https://github.com/RIDE-Lab/neuromem-bench">Neuromem-Benchmark</a> · <a href="contents/research_papers/2026/2026_neuromem_icml_2026.pdf">Neuromem 论文（ICML 2026）</a></p>
-<h3>FlowRAG · 动态检索器更新</h3>
+</section><section><h3>FlowRAG · 动态检索器更新</h3>
 <p>研究 RAG 场景中动态检索器的持续学习，使检索能力随数据演化，为后续推理提供相关上下文。</p>
 <p><a href="contents/research_papers/2026/2026_flowrag_www_2026.pdf">FlowRAG 论文（WWW 2026）</a></p>
-<h3>StreamFP · 流式数据选择</h3>
+</section><section><h3>StreamFP · 流式数据选择</h3>
 <p>通过指纹引导的数据选择提高流学习效率，关注持续到来的数据中哪些样本值得用于更新，为数据维护与学习环节提供方法。</p>
 <p><a href="contents/research_papers/2026/2026_streamfp_www_2026.pdf">StreamFP 论文（WWW 2026）</a></p>
-<h3>GRACE · 动态图维护</h3>
+</section><section><h3>GRACE · 动态图维护</h3>
 <p>降低动态图处理系统中的重构成本，优化持续更新下的数据结构维护，为变化中的图数据提供系统能力。</p>
 <p><a href="contents/research_papers/2026/2026_grace_icde_2026.pdf">GRACE 论文（ICDE 2026）</a></p>
-<h3>CANDOR-Bench · 动态检索评测</h3>
+</section><section><h3>CANDOR-Bench · 动态检索评测</h3>
 <p>评测动态开放数据流下的内存连续近似最近邻检索，关注写入、检索质量和更新效率之间的权衡。它为持续数据组件提供评测依据，与引擎吞吐和延迟评测共同构成系统验证的不同侧面。</p>
 <p><a href="contents/research_papers/2026/2026_candor_bench_sigmod_2026.pdf">CANDOR-Bench 论文（SIGMOD 2026）</a></p>
-<h3>BriskSeed · 持续检索中的历史复用</h3>
+</section><section><h3>BriskSeed · 持续检索中的历史复用</h3>
 <p><strong>ICDE 2027 Research First Round 已接收。</strong> 持续插入与删除会使 ANNS 搜索辅助信息失效。BriskSeed 将历史成功搜索结果保存为轻量 seeds，结合按效用管理的两层存储、精确键与签名检索、轻量接受和回退策略，在线加速动态搜索。</p>
 <p><a href="contents/research_papers/2027/2027_briskseed_icde_2027.md">完整题录与研究摘要</a></p>
-<h2>应用与实验</h2>
+</section></div></section><section id="part-4"><h2>应用与实验</h2>
 <p><a href="https://twin.sage.org.ai/">教师数字分身</a> 用于研究多轮问答中的推理性能、状态更新成本和检索质量。欢迎通过 <a href="mailto:shuhao_zhang@hust.edu.cn">邮件</a> 讨论应用负载与国产算力上的实验合作。</p>
-<h2>共享状态的并发、迁移与恢复</h2>
-<h3>Spacker · 分布式流处理的状态迁移</h3>
+</section><section id="part-5"><h2>共享状态的并发、迁移与恢复</h2>
+<div class="catalog"><section><h3>Spacker · 分布式流处理的状态迁移</h3>
 <p>将迁移规划与执行解耦，分别控制迁移顺序、推进粒度与副本策略。在 Flink 中统一这些机制，研究时延峰值、迁移完成时间和稳态开销之间的取舍。</p>
 <p><a href="contents/research_papers/2025/2025_spacker_icdcs_2025.pdf">Spacker 论文（ICDCS 2025）</a></p>
-<h3>RTSFaaS · 有状态 Serverless 工作流</h3>
+</section><section><h3>RTSFaaS · 有状态 Serverless 工作流</h3>
 <p>合作研究结合访问亲和性、对象租约与依赖图，通过单边 RDMA 减少远程协调，并维持事务执行约束。</p>
 <p><a href="https://www.usenix.org/conference/atc25/presentation/zhao-jianjun">论文与报告（USENIX ATC 2025）</a></p>
-<h3>MorphStream</h3>
+</section><section><h3>MorphStream</h3>
 <ul>
 <li>面向事务型流处理的系统原型，围绕动态负载下的调度、执行与故障恢复展开。</li>
 <li>源代码：<a href="https://github.com/DataSysResearch/MorphStream">GitHub</a></li>
 <li>代表性论文：<a href="contents/research_papers/2023/2023_morphstream_sigmod_2023.pdf">MorphStream (SIGMOD 2023)</a>, <a href="contents/research_papers/2024/2024_morphstream_icde_demo_2024.pdf">MorphStream Demo (ICDE 2024)</a>, <a href="contents/research_papers/2025/2025_morphstream_tkde.pdf">MorphStream (TKDE 2025)</a></li>
 </ul>
-<h2>硬件感知执行与流处理</h2>
-<h3>BriskStream</h3>
+</section></div></section><section id="part-6"><h2>硬件感知执行与流处理</h2>
+<div class="catalog"><section><h3>BriskStream</h3>
 <ul>
 <li>面向共享内存多核与 NUMA 架构的流处理平台，围绕执行计划优化与硬件感知调度进行系统设计。</li>
 <li>源代码：<a href="https://github.com/Xtra-Computing/briskstream">GitHub</a></li>
 <li>代表性论文：<a href="contents/research_papers/2019/2019_briskstream.pdf">BriskStream (SIGMOD 2019)</a></li>
 </ul>
-<h3>CStream</h3>
+</section><section><h3>CStream</h3>
 <ul>
 <li>面向 IoT 与边缘设备的流数据压缩系统，关注在非对称多核约束下同时平衡吞吐、时延与能耗。</li>
 <li>源代码：<a href="https://github.com/DataSysResearch/CStream">GitHub</a></li>
 <li>代表性论文：<a href="contents/research_papers/2023/2023_cstream_icde.pdf">CStream (ICDE 2023)</a>, <a href="contents/research_papers/2024/2024_cstream_tkde_2024.pdf">CStream (TKDE 2024)</a></li>
 </ul>
-<h3>FineStream</h3>
+</section><section><h3>FineStream</h3>
 <ul>
 <li>面向 CPU-GPU 集成架构的流处理系统，重点探索细粒度 CPU/GPU 协同调度与窗口计算优化。</li>
 <li>代表性论文：<a href="contents/research_papers/2020/2020_finestream.pdf">FineStream (USENIX ATC 2020)</a>, <a href="contents/research_papers/2021/2021_tpds_finestream_paper_0224v1.pdf">FineStream MQ (TPDS 2021)</a></li>
 </ul>
-<h3>OmniDB</h3>
+</section><section><h3>OmniDB</h3>
 <ul>
 <li>面向并行 CPU/GPU 架构的可移植查询处理原型，通过 kernel-adapter 设计降低跨硬件适配成本。</li>
 <li>代表性论文：<a href="contents/research_papers/2013/2013_omnidb_vldb_2013.pdf">OmniDB (VLDB 2013)</a></li>
 </ul>
-<h3>MOTTO</h3>
+</section><section><h3>MOTTO</h3>
 <ul>
 <li>面向复杂事件处理的多查询优化器，围绕查询分解、共享与转换降低冗余计算。</li>
 <li>代表性论文：<a href="contents/research_papers/2017/2017_motto.pdf">MOTTO (ICDE 2017)</a></li>
 </ul>
-<h3>OpenMLDB Online Interval Join</h3>
+</section><section><h3>OpenMLDB Online Interval Join</h3>
 <ul>
 <li>面向机器学习数据库 OpenMLDB 的在线 interval join 优化工作，聚焦现代多核处理器上的并行执行与算法选择。</li>
 <li>代表性论文：<a href="contents/research_papers/2023/2023_openmldb_icde_2023.pdf">OpenMLDB OIJ (ICDE 2023)</a></li>
 </ul>
-<h2>延伸阅读</h2>
-<p><a href="publications.html">完整论文档案</a> · <a href="index.html#research">研究架构</a> · <a href="index.html#team">团队与合作</a></p>
+</section></div></section><section id="part-7"><h2>延伸阅读</h2>
+<p><a href="publications.html">完整论文档案</a> · <a href="index.html#research">研究架构</a> · <a href="index.html#team">团队与合作</a></p></section></div></div>
     </article>
   </main>
   <footer class="site-footer"><div class="shell"><p>张书豪 · 华中科技大学</p><a href="mailto:shuhao_zhang@hust.edu.cn">Email</a> · <a href="https://github.com/intellistream">GitHub</a> · <a href="publications.html">完整论文档案</a> · <a href="#page-top">返回顶部 ↑</a></div></footer>
