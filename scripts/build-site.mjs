@@ -100,7 +100,7 @@ function renderHomePage(config, sections, locale) {
     teamAction: '招生与合作 ↓',
     portraitAlt: '张书豪教授',
     affiliation: '华中科技大学计算机科学与技术学院教授',
-    sections: ['研究方向', '代表成果', '应用与验证', '团队与合作', '近期动态', '教学与资料'],
+    sections: ['研究方向', '代表成果', '系统与应用', '团队与合作', '近期动态', '教学与资料'],
     footer: '张书豪 · 华中科技大学',
     publicationArchive: '完整论文档案',
     backToTop: '返回顶部 ↑'
@@ -158,10 +158,10 @@ function renderHomePage(config, sections, locale) {
         ${sections.highlights}
         ${sections.research}
       </div>
-      <div id="applications">${sections.applications}</div>
+      <div id="applications"><h2>${copy.sections[2]}</h2>${sections.applications}</div>
       <div id="team"><h2>${copy.sections[3]}</h2>${sections.team}</div>
-      <div id="news"><details class="sheet"><summary>${copy.sections[4]}</summary>${sections.news}</details></div>
-      <div id="resources">${sections.resources}</div>
+      <div id="news"><h2>${copy.sections[4]}</h2>${sections.news}</div>
+      <div id="resources"><h2>${copy.sections[5]}</h2>${sections.resources}</div>
     </section>
   </main>
   <footer class="site-footer"><div class="shell"><p>${copy.footer}</p><a href="mailto:shuhao_zhang@hust.edu.cn">Email</a> · <a href="https://github.com/intellistream">GitHub</a> · <a href="publications.html">${copy.publicationArchive}</a> · <a href="#page-top">${copy.backToTop}</a></div></footer>
@@ -316,6 +316,13 @@ async function build() {
     const config = yaml.load(await readText(`${directory}/config.yml`));
     const sections = Object.fromEntries(await Promise.all(homeSections.map(async (section) => {
       const markdown = await readText(`${directory}/${section}.md`);
+      if (section === 'news') {
+        const items = markdown.trim().split(/\n(?=- )/);
+        const recent = renderMarkdown(items.slice(0, 2).join('\n'));
+        const older = renderMarkdown(items.slice(2).join('\n'));
+        const label = locale === 'en' ? 'Earlier news' : '往期动态';
+        return [section, older ? `${recent}<details><summary>${label}</summary>${older}</details>` : recent];
+      }
       return [section, renderMarkdown(markdown)];
     })));
     const html = renderHomePage(config, sections, locale);

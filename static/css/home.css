@@ -30,7 +30,10 @@ h1 { font-size: clamp(30px, 4.1vw, 51px); letter-spacing: -.035em; line-height: 
 .portrait figcaption { color: #c4d6d9; font-size: 12px; margin-top: 16px; line-height: 1.8; }
 .overview { padding-block: 24px 52px; }
 .overview h2 { font-size: clamp(21px, 2.3vw, 27px); margin: 0 0 14px; line-height: 1.4; }
-#research, #team { margin-top: 32px; }
+.overview > div { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.overview p { margin: 10px 0; }
+.overview ul { padding-left: 22px; }
+.projects { display: block; font-size: 14px; color: var(--muted); font-weight: 450; margin-top: 6px; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 9px; margin-top: 10px; padding: 0 20px; font-size: 16px; overflow-wrap: anywhere; }
 .sheet[open], .sheet:hover { border-color: #77ada9; background: #f2faf8; }
