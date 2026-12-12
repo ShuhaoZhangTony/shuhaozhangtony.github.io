@@ -35,69 +35,56 @@
     <section class="hero">
       <div class="shell hero-grid">
         <div>
-          <p class="eyebrow">HUST · SYSTEMS RESEARCH</p>
+
           <h1>动态环境下的数据密集型系统<br>执行与服务优化</h1>
           <p class="hero-subtitle">执行优化 · 状态优化 · 控制优化</p>
-          <p class="hero-en" lang="en">Execution and service optimization in dynamic data-intensive systems</p>
-          <div class="hero-actions"><a class="button" href="#research">了解研究方向 ↓</a><a class="button button-outline" href="#team">招生与合作 ↗</a></div>
+          <div class="hero-actions"><a class="button" href="#research">研究方向 ↓</a><a class="button button-outline" href="#team">招生与合作 ↓</a></div>
         </div>
-        <figure class="portrait"><img src="static/assets/img/me3.jpg" alt="张书豪教授" width="280" height="340"><figcaption>张书豪 / Shuhao Zhang<br>华中科技大学 · 计算机科学与技术学院</figcaption></figure>
+        <figure class="portrait"><img src="static/assets/img/me3.jpg" alt="张书豪教授" width="280" height="340"><figcaption>张书豪 / Shuhao Zhang<br>华中科技大学计算机科学与技术学院教授</figcaption></figure>
       </div>
     </section>
-    <section class="shell bio" id="home" aria-labelledby="bio-heading"><h2 id="bio-heading">张书豪 <span>Professor, HUST</span></h2><p>张书豪，华中科技大学计算机科学与技术学院教授，主持国家科技重大专项课题，入选国家自然科学基金优秀青年科学基金项目（海外），获批国家自然科学基金外国优秀青年学者研究基金项目（RFIS-II）。曾任新加坡南洋理工大学、新加坡科技设计大学助理教授，并在德国柏林工业大学从事博士后研究。</p>
-<p>主要研究<strong>动态环境下的数据密集型系统执行与服务优化</strong>。我的研究从有状态流处理起步，逐步扩展到动态检索和大模型推理。贯穿这些工作的一个问题是，数据和负载变化后，系统需要调整哪些计算，才能让整项任务更早完成？</p>
+    <section class="shell overview" id="home">
+      <details class="sheet"><summary>个人简介与经历</summary>
+
+<p>张书豪，华中科技大学计算机科学与技术学院教授，主持国家科技重大专项课题，入选国家自然科学基金优秀青年科学基金项目（海外），获批国家自然科学基金外国优秀青年学者研究基金项目（RFIS-II）。曾任新加坡南洋理工大学、新加坡科技设计大学助理教授，并在德国柏林工业大学从事博士后研究。</p>
 <p><a href="http://faculty.hust.edu.cn/ZHANG_SHUHAO/zh_CN/index.htm">华中科技大学教师主页</a> · <a href="contents/current_bio.md">中英文简介</a> · <a href="https://orcid.org/0000-0002-9927-6925">ORCID</a></p>
-</section>
+</details>
 
-    <section class="content-section" id="research" aria-labelledby="research-heading">
-      <div class="shell"><header class="section-heading"><p class="eyebrow">01 / RESEARCH</p><h2 id="research-heading">研究方向</h2></header>
-      <div class="section-body"><p>一次多轮推理中，模型发出工具调用后，需要等待结果才能继续生成。这时释放显存，可以让排队的请求提前运行。等工具返回，原请求却可能要重新计算。要判断释放缓存是否值得，需要把排队时间和恢复计算的开销一起算进去。</p>
-<div class="system-map" aria-label="局部加速能否缩短整项任务的完成时间？">
-  <div class="map-core"><span class="eyebrow">DATA-INTENSIVE SYSTEMS</span><h3>局部加速能否缩短整项任务的完成时间？</h3></div>
-  <div class="map-connector">从操作、状态和请求三个层面研究等待</div>
-  <div class="module-grid">
-    <div><h3>依赖驱动的任务执行</h3><p>哪些操作可以先执行？</p><span>区分数据依赖造成的等待与调度策略引入的等待。</span></div>
-    <div><h3>动态信息的维护与复用</h3><p>哪些历史状态还能用？</p><span>比较验证、迁移和重新计算的代价，决定保留哪些状态。</span></div>
-    <div><h3>资源约束下的在线服务调控</h3><p>资源紧张时先服务谁？</p><span>把暂停后的恢复时间和其他请求的排队时间一起计入调度决策。</span></div>
-  </div>
+      <div id="research">
+        <h2>局部加速，能让整项任务更快完成吗？</h2>
+        <div class="cards" id="publications">
+<details class="sheet"><summary><span class="eyebrow">执行优化</span><strong>哪些能并行？</strong></summary><p>MorphStream 将事务分解为读写操作，找出可并行执行的部分。SAGE 用数据流图描述检索、模型和工具调用的先后关系。</p><div class="papers"><a href="contents/research_papers/2023/2023_morphstream_sigmod_2023.pdf">MorphStream · SIGMOD 2023</a><a href="contents/research_papers/2026/2026_sage_icml_2026.pdf">SAGE · ICML 2026</a></div></details>
+<details class="sheet"><summary><span class="eyebrow">状态优化</span><strong>哪些能复用？</strong></summary><p>CANDOR-Bench 交错执行查询与更新，测量更新期间的检索开销。BriskSeed 验证历史搜索路径，验证失败时回到底层索引。</p><div class="papers"><a href="contents/research_papers/2026/2026_candor_bench_sigmod_2026.pdf">CANDOR-Bench · SIGMOD 2026</a><a href="contents/research_papers/2027/2027_briskseed_icde_2027.md">BriskSeed · ICDE 2027（已录用）</a></div></details>
+<details class="sheet"><summary><span class="eyebrow">控制优化</span><strong>谁先执行？</strong></summary><p>BidKV 估算暂停请求能实际释放多少缓存，再结合执行进度和中断次数选择暂停对象。Spacker 在流处理中按键迁移状态，缩小受阻范围。</p><div class="papers"><a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">BidKV · SC 2026</a><a href="contents/research_papers/2025/2025_spacker_icdcs_2025.pdf">Spacker · ICDCS 2025</a></div></details>
 </div>
 
-<h3>后续研究 · 多轮推理中的等待与调度</h3>
+<p><a href="publications.html">全部论文与 PDF →</a>　<a href="systems.html">系统与代码 →</a></p>
+
+        <details class="sheet"><summary>后续研究 · 多轮推理中的等待</summary>
+
+<p>一次多轮推理中，模型发出工具调用后，需要等待结果才能继续生成。这时释放显存，可以让排队的请求提前运行。等工具返回，原请求却可能要重新计算。要判断释放缓存是否值得，需要把排队时间和恢复计算的开销一起算进去。</p>
 <p>我们计划用 SAGE 的任务图追踪检索、工具调用与生成之间的依赖，结合 GenNova 中的合批和缓存记录，研究一次等待如何沿关键路径传播。进一步的问题是，在跨节点推理中，何时传输已有状态比就地重算更快，多少通信时间可以被计算掩盖？</p>
-</div></div>
-    </section>
-    <section class="content-section" id="publications" aria-labelledby="highlights-heading">
-      <div class="shell"><header class="section-heading"><p class="eyebrow">02 / SYSTEMS & RESULTS</p><h2 id="highlights-heading">代表成果</h2></header>
-      <div class="section-body"><div class="result-grid">
-<article><span class="eyebrow">执行优化</span><h3>从事务流到推理工作流</h3><p>MorphStream 将事务分解为读写操作，找出可并行执行的部分。SAGE 用数据流图描述检索、模型和工具调用的先后关系。</p><a href="contents/research_papers/2023/2023_morphstream_sigmod_2023.pdf">MorphStream · SIGMOD 2023</a> · <a href="contents/research_papers/2026/2026_sage_icml_2026.pdf">SAGE · ICML 2026</a></article>
-<article><span class="eyebrow">状态优化</span><h3>索引更新后的搜索复用</h3><p>CANDOR-Bench 交错执行查询与更新，测量更新期间的检索开销。BriskSeed 验证历史搜索路径，验证失败时回到底层索引。</p><a href="contents/research_papers/2026/2026_candor_bench_sigmod_2026.pdf">CANDOR-Bench · SIGMOD 2026</a> · <a href="contents/research_papers/2027/2027_briskseed_icde_2027.md">BriskSeed · ICDE 2027（已录用）</a></article>
-<article><span class="eyebrow">控制优化</span><h3>资源受限时的服务调度</h3><p>BidKV 估算暂停请求能实际释放多少缓存，再结合执行进度和中断次数选择暂停对象。Spacker 在流处理中按键迁移状态，缩小受阻范围。</p><a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">BidKV · SC 2026</a> · <a href="contents/research_papers/2025/2025_spacker_icdcs_2025.pdf">Spacker · ICDCS 2025</a></article>
-</div>
+</details>
 
-<p><a href="systems.html">系统与开源项目</a> · <strong><a href="publications.html">完整论文档案与 PDF →</a></strong></p>
-</div></div>
-    </section>
-    <section class="content-section" id="applications" aria-labelledby="applications-heading">
-      <div class="shell"><header class="section-heading"><p class="eyebrow">03 / APPLICATIONS</p><h2 id="applications-heading">应用与验证</h2></header>
-      <div class="section-body"><h3>从流式聚类到推理调度</h3>
-<p>在流式聚类中，<a href="contents/research_papers/2024/2024_mostream_icdm_2024.pdf">MOStream</a> 根据数据流特征选择算法组件。在多轮推理中，我们结合 SAGE 的任务依赖和 GenNova 的运行信息，研究就绪请求应当立即执行，还是等待更多请求一起执行。</p>
+      </div>
+      <div id="applications"><details class="sheet"><summary>GenNova、vLLM-HUST 与应用</summary>
+
 <p>课题组自主研发的 <a href="https://gennova.sage.org.ai/">GenNova</a> 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 <a href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a>，开展 vLLM 的硬件适配、插件集成与性能评测。</p>
-<h3>真实应用中的系统问题</h3>
+<p>在流式聚类中，<a href="contents/research_papers/2024/2024_mostream_icdm_2024.pdf">MOStream</a> 根据数据流特征选择算法组件。在多轮推理中，我们结合 SAGE 的任务依赖和 GenNova 的运行信息，研究就绪请求应当立即执行，还是等待更多请求一起执行。</p>
 <p>我们用教师数字分身的问答任务研究知识库更新对检索质量和响应时间的影响。其他合作课题涉及电力运维、生物信息模型推理、工业实时故障诊断和低时延音视频通信。</p>
 <p><a href="https://twin.sage.org.ai/">体验教师数字分身 ↗</a> · <a href="contents/research_papers/2025/2025_srtfd_icde_2025.pdf">工业实时故障诊断论文</a></p>
-</div></div>
-    </section>
-    <section class="content-section" id="team" aria-labelledby="team-heading">
-      <div class="shell"><header class="section-heading"><p class="eyebrow">04 / PEOPLE & COLLABORATION</p><h2 id="team-heading">团队与合作</h2></header>
-      <div class="section-body"><p>课题组长期招收<strong>硕士生、博士生和长期实习生</strong>。欢迎对并行与分布式系统、数据库、操作系统或体系结构感兴趣的同学。可以从一个具体问题开始，例如如何发现事务间可并行的操作，如何验证索引更新后的搜索路径，或如何减少多轮推理中等待合批的时间。</p>
+</details>
+</div>
+      <div id="team"><h2>团队与合作</h2><p>招收硕士生、博士生和长期实习生。 <a href="mailto:shuhao_zhang@hust.edu.cn">shuhao_zhang@hust.edu.cn</a></p>
+<details class="sheet"><summary>招生与合作详情</summary>
+
+<p>欢迎对并行与分布式系统、数据库、操作系统或体系结构感兴趣的同学。可以从一个具体问题开始，例如如何发现事务间可并行的操作，如何验证索引更新后的搜索路径，或如何减少多轮推理中等待合批的时间。</p>
 <p><strong>申请与合作：</strong> 请简述希望研究的问题或应用需求，附简历、项目经历或代码链接，联系 <a href="mailto:shuhao_zhang@hust.edu.cn">shuhao_zhang@hust.edu.cn</a>。</p>
 <p>在华中科技大学招生系统中，请选择“计算机系统结构”研究方向。</p>
 <p><a href="team.html">培养模式与合作详情</a> · <a href="https://intellistream.github.io/">团队与成员</a></p>
-</div></div>
-    </section>
-    <section class="content-section" id="news" aria-labelledby="news-heading">
-      <div class="shell"><header class="section-heading"><p class="eyebrow">05 / NEWS</p><h2 id="news-heading">近期动态</h2></header>
-      <div class="section-body"><details><summary>查看动态与录用消息</summary><ul>
+</details>
+</div>
+      <div id="news"><details class="sheet"><summary>近期动态</summary><ul>
 <li>2026 年 11 月，<strong>BidKV</strong> 入选 SC26 的 Resource-Aware LLM Serving Pipelines 分会场。<a href="https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210">会议议程</a></li>
 <li>2026 年 9 月，<strong>BriskSeed</strong> 获 ICDE 2027 研究论文首轮录用。<a href="https://icde2027.github.io/accepted-papers.html">官方录用名单</a> · <a href="contents/research_papers/2027/2027_briskseed_icde_2027.md">论文简介</a></li>
 <li>2026 年 9 月，获批国家自然科学基金外国优秀青年学者研究基金项目（RFIS-II）。</li>
@@ -107,16 +94,16 @@
 <li>2026 年 4 月，FusionFlow 获 ACL 2026 主会录用，另一篇关于多跳知识编辑的论文获 Findings 录用。</li>
 <li>2026 年 1 月，WWW 2026 录用 FlowRAG 和 StreamFP 两篇论文。</li>
 </ul>
-</details></div></div>
-    </section>
-    <section class="content-section" id="resources" aria-labelledby="resources-heading">
-      <div class="shell"><header class="section-heading"><p class="eyebrow">06 / RESOURCES</p><h2 id="resources-heading">教学与资料</h2></header>
-      <div class="section-body"><ul>
+</details></div>
+      <div id="resources"><details class="sheet"><summary>课程、简历与综述</summary>
+
+<ul>
 <li><strong>课程：</strong> <a href="https://github.com/intellistream/database-kernel-course-student">数据库系统与实现</a> · <a href="https://courses.sage.org.ai/">大模型推理系统与实践</a> · <a href="graduate-paper-writing-course.html">研究生论文写作</a></li>
 <li><strong>个人材料：</strong> <a href="contents/cv_en.pdf">英文 CV</a> · <a href="contents/current_bio.md">中英文简介</a> · <a href="contents/awards.md">科研资助、荣誉与学术服务</a></li>
 <li><strong>综述（preprint）：</strong> <a href="contents/research_papers/preprint/2026_cccf_domestic_inference_engine_survey.pdf">国产算力推理引擎</a> · <a href="contents/research_papers/preprint/2026_parallel_distributed_state_management_survey.pdf">并行与分布式状态管理</a></li>
 </ul>
-</div></div>
+</details>
+</div>
     </section>
   </main>
   <footer class="site-footer"><div class="shell"><p>张书豪 · 华中科技大学</p><a href="mailto:shuhao_zhang@hust.edu.cn">Email</a> · <a href="https://github.com/intellistream">GitHub</a> · <a href="publications.html">完整论文档案</a> · <a href="#page-top">返回顶部 ↑</a></div></footer>

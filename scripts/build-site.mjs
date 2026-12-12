@@ -96,20 +96,16 @@ function renderHomePage(config, sections, locale) {
     nav: ['研究', '系统', '成果', '应用', '团队与合作', '教学'],
     headline: config['top-section-bg-text'],
     subtitle: '执行优化 · 状态优化 · 控制优化',
-    researchAction: '了解研究方向 ↓',
-    teamAction: '招生与合作 ↗',
+    researchAction: '研究方向 ↓',
+    teamAction: '招生与合作 ↓',
     portraitAlt: '张书豪教授',
-    affiliation: '华中科技大学 · 计算机科学与技术学院',
+    affiliation: '华中科技大学计算机科学与技术学院教授',
     sections: ['研究方向', '代表成果', '应用与验证', '团队与合作', '近期动态', '教学与资料'],
-    newsSummary: '查看动态与录用消息',
     footer: '张书豪 · 华中科技大学',
     publicationArchive: '完整论文档案',
     backToTop: '返回顶部 ↑'
   };
   const copy = english ? config : chinese;
-  const sectionKeys = ['research', 'highlights', 'applications', 'team', 'news', 'resources'];
-  const eyebrows = ['01 / RESEARCH', '02 / SYSTEMS & RESULTS', '03 / APPLICATIONS',
-    '04 / PEOPLE & COLLABORATION', '05 / NEWS', '06 / RESOURCES'];
   const navTargets = ['#research', 'systems.html', '#publications', '#applications', '#team', '#resources'];
   const alternate = english
     ? { href: 'index.html', lang: 'zh-CN', label: '中', title: '切换到中文' }
@@ -147,21 +143,26 @@ function renderHomePage(config, sections, locale) {
     <section class="hero">
       <div class="shell hero-grid">
         <div>
-          <p class="eyebrow">HUST · SYSTEMS RESEARCH</p>
+
           <h1>${copy.headline}</h1>
           <p class="hero-subtitle">${copy.subtitle}</p>
-          ${english ? '' : '<p class="hero-en" lang="en">Execution and service optimization in dynamic data-intensive systems</p>'}
           <div class="hero-actions"><a class="button" href="#research">${copy.researchAction}</a><a class="button button-outline" href="#team">${copy.teamAction}</a></div>
         </div>
         <figure class="portrait"><img src="static/assets/img/me3.jpg" alt="${copy.portraitAlt}" width="280" height="340"><figcaption>${english ? 'Shuhao Zhang' : '张书豪 / Shuhao Zhang'}<br>${copy.affiliation}</figcaption></figure>
       </div>
     </section>
-    <section class="shell bio" id="home" aria-labelledby="bio-heading"><h2 id="bio-heading">${english ? 'Shuhao Zhang' : '张书豪'} <span>Professor, HUST</span></h2>${sections.home}</section>
-    ${sectionKeys.map((key, index) => `
-    <section class="content-section" id="${key === 'highlights' ? 'publications' : key}" aria-labelledby="${key}-heading">
-      <div class="shell"><header class="section-heading"><p class="eyebrow">${eyebrows[index]}</p><h2 id="${key}-heading">${copy.sections[index]}</h2></header>
-      <div class="section-body">${key === 'news' ? `<details><summary>${copy.newsSummary}</summary>${sections[key]}</details>` : sections[key]}</div></div>
-    </section>`).join('')}
+    <section class="shell overview" id="home">
+      ${sections.home}
+      <div id="research">
+        <h2>${english ? 'When does a faster step shorten the whole task?' : '局部加速，能让整项任务更快完成吗？'}</h2>
+        ${sections.highlights}
+        ${sections.research}
+      </div>
+      <div id="applications">${sections.applications}</div>
+      <div id="team"><h2>${copy.sections[3]}</h2>${sections.team}</div>
+      <div id="news"><details class="sheet"><summary>${copy.sections[4]}</summary>${sections.news}</details></div>
+      <div id="resources">${sections.resources}</div>
+    </section>
   </main>
   <footer class="site-footer"><div class="shell"><p>${copy.footer}</p><a href="mailto:shuhao_zhang@hust.edu.cn">Email</a> · <a href="https://github.com/intellistream">GitHub</a> · <a href="publications.html">${copy.publicationArchive}</a> · <a href="#page-top">${copy.backToTop}</a></div></footer>
 </body>
