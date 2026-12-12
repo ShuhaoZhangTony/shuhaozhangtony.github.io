@@ -1,16 +1,12 @@
 # 并行执行、状态管理与推理系统
 
-## 当前重点：vLLM-HUST 推理引擎
+## 大模型推理
 
-研究目标是构建面向国产算力的极致性能推理引擎，围绕请求调度、KV 驻留与复用、长上下文和 MoE 执行、异构通信与数据通路开展优化。
+课题组自主研发的 [GenNova](https://gennova.sage.org.ai/) 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 [vLLM-HUST](https://vllm-hust.sage.org.ai/)，开展 vLLM 的硬件适配、插件集成与性能评测。
 
-[vLLM-HUST](https://github.com/vLLM-HUST/vllm-hust) 是基于 vLLM 的研究与工程载体；配套 [Benchmark](https://github.com/vLLM-HUST/vllm-hust-benchmark) 和 [Dev Hub](https://github.com/vLLM-HUST/vllm-hust-dev-hub) 支撑负载、评测和开发协作。
+**BidKV** 在 KV 缓存空间不足时，根据请求效用决定抢占顺序。[SC26 议程](https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210)、[会议论文作者版](contents/research_papers/2026/2026_bidkv_sc_2026.pdf)与[中文期刊文章](https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html)。
 
-**代表机制：BidKV** 研究 KV 压力下基于效用的抢占调度，属于推理运行时。相关资料见 [SC26 议程](https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210)、[会议论文作者版](contents/research_papers/2026/2026_bidkv_sc_2026.pdf)与[中文期刊文章](https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html)。具体性能收益应结合论文中的硬件、模型、负载和基线理解。
-
-## 统一系统架构：ECPA 与 StateAxis
-
-三条研究路线产生不同层次的优化机制。当前进一步研究如何让这些机制形成可组合、可演进的系统，而不是彼此隔离的原型。
+## 在研系统 · ECPA 与 StateAxis
 
 ### ECPA · 机制契约与组合
 
@@ -22,13 +18,7 @@ ECPA 研究推理系统扩展如何声明能力与依赖，如何完成接入验
 
 StateAxis 研究如何统一管理推理状态的所有权、连续布局、访问路径、放置迁移与生命周期，使异构执行、信息复用和在线服务调控建立在一致的状态基础上。
 
-[StateAxis 研究仓库](https://github.com/Qixin-Gaoke/stateaxis)
-
-ECPA 统一“机制”，StateAxis 统一“状态”。两者均为正在推进的系统研究，用于连接三条科学路线，不替代各路线中具体机制的独立问题与实验结论。
-
 ## 推理工作流、外部记忆与动态检索
-
-下面按研究对象介绍代表性工作。工作流组织、外部记忆、检索与动态图维护分别解决不同层次的问题；它们为智能体应用提供相互关联的系统能力。
 
 ### SAGE · 编排与观测
 
@@ -38,7 +28,7 @@ ECPA 统一“机制”，StateAxis 统一“状态”。两者均为正在推�
 
 ### Neuromem · 外部记忆生命周期
 
-分解外部记忆的流式生命周期，研究写入、维护、检索与跨轮使用，为长期交互提供持续状态。这里的外部记忆与引擎内部的 KV cache 分别承担不同职责。
+分解外部记忆的流式生命周期，研究写入、维护、检索与跨轮使用，为长期交互提供持续状态。
 
 [Neuromem-Benchmark](https://github.com/RIDE-Lab/neuromem-bench) · [Neuromem 论文（ICML 2026）](contents/research_papers/2026/2026_neuromem_icml_2026.pdf)
 
@@ -74,9 +64,9 @@ ECPA 统一“机制”，StateAxis 统一“状态”。两者均为正在推�
 
 [完整题录与研究摘要](contents/research_papers/2027/2027_briskseed_icde_2027.md) · 公开作者版暂未提供。
 
-## 应用与实验入口
+## 应用与实验
 
-[教师数字分身](https://twin.sage.org.ai/) 提供知识问答与成员入口。围绕持续知识问答与长期交互，考察推理性能、状态更新成本和检索质量。欢迎通过 [邮件](mailto:shuhao_zhang@hust.edu.cn) 讨论应用负载与国产算力上的实验合作。
+[教师数字分身](https://twin.sage.org.ai/) 用于研究多轮问答中的推理性能、状态更新成本和检索质量。欢迎通过 [邮件](mailto:shuhao_zhang@hust.edu.cn) 讨论应用负载与国产算力上的实验合作。
 
 ## 共享状态的并发、迁移与恢复
 
@@ -95,7 +85,7 @@ ECPA 统一“机制”，StateAxis 统一“状态”。两者均为正在推�
 ### MorphStream
 
 - 面向事务型流处理的系统原型，围绕动态负载下的调度、执行与故障恢复展开。
-- 公开入口：[GitHub](https://github.com/intellistream/MorphStream)
+- 源代码：[GitHub](https://github.com/DataSysResearch/MorphStream)
 - 代表性论文：[MorphStream (SIGMOD 2023)](contents/research_papers/2023/2023_morphstream_sigmod_2023.pdf), [MorphStream Demo (ICDE 2024)](contents/research_papers/2024/2024_morphstream_icde_demo_2024.pdf), [MorphStream (TKDE 2025)](contents/research_papers/2025/2025_morphstream_tkde.pdf)
 
 ## 硬件感知执行与流处理
@@ -103,13 +93,13 @@ ECPA 统一“机制”，StateAxis 统一“状态”。两者均为正在推�
 ### BriskStream
 
 - 面向共享内存多核与 NUMA 架构的流处理平台，围绕执行计划优化与硬件感知调度进行系统设计。
-- 公开入口：[GitHub](https://github.com/Xtra-Computing/briskstream)
+- 源代码：[GitHub](https://github.com/Xtra-Computing/briskstream)
 - 代表性论文：[BriskStream (SIGMOD 2019)](contents/research_papers/2019/2019_briskstream.pdf)
 
 ### CStream
 
 - 面向 IoT 与边缘设备的流数据压缩系统，关注在非对称多核约束下同时平衡吞吐、时延与能耗。
-- 公开入口：[GitHub](https://github.com/intellistream/CStream)
+- 源代码：[GitHub](https://github.com/DataSysResearch/CStream)
 - 代表性论文：[CStream (ICDE 2023)](contents/research_papers/2023/2023_cstream_icde.pdf), [CStream (TKDE 2024)](contents/research_papers/2024/2024_cstream_tkde_2024.pdf)
 
 ### FineStream
@@ -133,7 +123,5 @@ ECPA 统一“机制”，StateAxis 统一“状态”。两者均为正在推�
 - 代表性论文：[OpenMLDB OIJ (ICDE 2023)](contents/research_papers/2023/2023_openmldb_icde_2023.pdf)
 
 ## 延伸阅读
-
-这些流处理、异构计算与状态管理工作构成当前系统研究的积累。
 
 [完整论文档案](publications.html) · [研究架构](index.html#research) · [团队与合作](index.html#team)

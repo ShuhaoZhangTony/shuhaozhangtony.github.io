@@ -45,32 +45,31 @@
       </div>
     </section>
     <section class="shell bio" id="home" aria-labelledby="bio-heading"><h2 id="bio-heading">张书豪 <span>Professor, HUST</span></h2><p>张书豪，华中科技大学计算机科学与技术学院教授，主持科技部重大项目课题，入选国家自然科学基金优秀青年科学基金项目（海外），获批国家自然科学基金外国优秀青年学者研究基金项目（RFIS-II）。曾任新加坡南洋理工大学、新加坡科技设计大学助理教授，并在德国柏林工业大学从事博士后研究。</p>
-<p>研究聚焦 <strong>动态环境下的数据密集型系统</strong>：当任务依赖、可用信息和运行资源持续变化时，系统如何保持高效、可控与可靠。围绕这一问题，课题组研究 <strong>依赖驱动的任务执行、持续变化信息的维护与复用、资源约束下的在线服务调控</strong>，并进一步探索机制契约与状态原生执行，使分散的优化能够组成可演进的系统。</p>
-<p>当前结合 <strong>大模型推理、动态检索与有状态数据处理</strong> 开展研究，以 vLLM-HUST、ECPA 与 StateAxis 等系统连接机制研究、工程实现和真实负载验证。</p>
-<p><a href="http://faculty.hust.edu.cn/ZHANG_SHUHAO/zh_CN/index.htm">华中科技大学教师主页</a> · <a href="contents/current_bio.md">English bio</a> · <a href="https://orcid.org/0000-0002-9927-6925">ORCID</a></p>
+<p>主要研究<strong>大模型推理、动态检索与流处理</strong>。近期关注两个问题：显存不足时，推理引擎如何决定优先服务哪些请求？索引更新后，之前的搜索结果还能复用多少？</p>
+<p><a href="http://faculty.hust.edu.cn/ZHANG_SHUHAO/zh_CN/index.htm">华中科技大学教师主页</a> · <a href="contents/current_bio.md">中英文简介</a> · <a href="https://orcid.org/0000-0002-9927-6925">ORCID</a></p>
 </section>
 
     <section class="content-section" id="research" aria-labelledby="research-heading">
       <div class="shell"><header class="section-heading"><p class="eyebrow">01 / RESEARCH</p><h2 id="research-heading">研究方向</h2></header>
-      <div class="section-body"><p>真实系统持续面对三类变化：任务产生新的依赖，数据和知识不断演化，负载与可用资源持续波动。我们的研究分别以任务、信息和在线服务为直接管理对象，研究系统如何在变化中保持高效、可控与可靠。</p>
+      <div class="section-body"><p>以检索增强生成为例，检索和推理之间有执行依赖，数据更新会影响检索结果，突发请求又可能耗尽缓存。我们研究如何安排各阶段的执行、复用仍然有效的结果，并减少请求等待时间。</p>
 <div class="system-map" aria-label="研究方向：任务执行、信息维护与在线服务调控">
   <div class="map-core"><span class="eyebrow">DATA-INTENSIVE SYSTEMS</span><h3>动态环境下的数据密集型系统</h3><p>面向任务、信息与资源的持续变化</p></div>
-  <div class="map-connector">三条科学研究路线</div>
+  <div class="map-connector">研究问题</div>
   <div class="module-grid">
     <div><h3>依赖驱动的任务执行</h3><p>多阶段推理<br>并发与异构执行</p><span>识别任务之间真正的依赖，根据负载和硬件选择合适的执行方式</span></div>
     <div><h3>持续变化信息的维护与复用</h3><p>动态数据与检索<br>历史结果与外部记忆</p><span>降低持续更新的维护成本，并判断哪些历史信息值得继续使用</span></div>
     <div><h3>资源约束下的在线服务调控</h3><p>容量与负载变化<br>恢复与状态迁移</p><span>在资源紧张或配置变化时调整请求和状态，使服务持续稳定运行</span></div>
   </div>
-  <div class="map-connector">跨路线统筹系统</div>
+  <div class="map-connector">在研系统</div>
   <div class="integration-grid">
     <div><span class="eyebrow">MECHANISMS</span><h3>ECPA · 机制契约与组合</h3><p>统一扩展的声明、接入、验证、隔离与退出，使不同优化机制能够安全组合。</p></div>
     <div><span class="eyebrow">STATE</span><h3>StateAxis · 状态原生执行</h3><p>统一状态的所有权、布局、访问、迁移与生命周期，使执行和服务共享一致的状态基础。</p></div>
   </div>
   <div class="map-support"><strong>共享支撑：</strong>工作负载、基准、性能剖析、故障注入与回归验证</div>
-  <div class="map-application"><h3>当前重点：面向国产算力的高性能推理引擎</h3><p>以 vLLM-HUST 为工程载体，在真实模型、硬件与负载上验证系统方法</p></div>
+  <div class="map-application"><h3>大模型推理系统</h3><p>GenNova · 昇腾原生推理引擎<br>vLLM-HUST · 硬件适配、插件集成与评测</p></div>
 </div>
 
-<p>三条路线回答不同的科学问题；ECPA 统一机制，StateAxis 统一状态。二者不是新的平行方向，而是将任务执行、信息维护与服务调控连接为完整系统。应用场景用于检验方法的通用性，不替代科学问题本身。</p>
+
 <p><a href="systems.html">代表机制、系统实现与论文 →</a></p>
 </div></div>
     </section>
@@ -82,52 +81,37 @@
 <article><span class="eyebrow">服务调控</span><h3>调控资源受限的在线服务</h3><p>BidKV 应对推理服务的容量压力，Spacker 支持运行中的状态迁移与资源调整。</p><a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">BidKV · SC 2026</a> · <a href="contents/research_papers/2025/2025_spacker_icdcs_2025.pdf">Spacker · ICDCS 2025</a></article>
 </div>
 
-<p><a href="systems.html">系统与开源入口</a> · <strong><a href="publications.html">完整论文档案与 PDF →</a></strong></p>
+<p><a href="systems.html">系统与开源项目</a> · <strong><a href="publications.html">完整论文档案与 PDF →</a></strong></p>
 </div></div>
     </section>
     <section class="content-section" id="applications" aria-labelledby="applications-heading">
       <div class="shell"><header class="section-heading"><p class="eyebrow">03 / APPLICATIONS</p><h2 id="applications-heading">应用与验证</h2></header>
-      <div class="section-body"><h3>开放系统与真实负载</h3>
-<p>我们将研究方法落实到可运行的系统和可信的实验中。当前重点建设 vLLM-HUST 国产算力推理引擎，并持续开放任务执行、动态检索、状态管理与评测相关代码。</p>
-<p><a href="systems.html">查看系统与开源入口</a></p>
+      <div class="section-body"><h3>大模型推理系统</h3>
+<p>课题组自主研发的 <a href="https://gennova.sage.org.ai/">GenNova</a> 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 <a href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a>，开展 vLLM 的硬件适配、插件集成与性能评测。</p>
 <h3>真实应用中的系统问题</h3>
-<p>教师数字分身提供持续知识问答场景，用于观察推理请求、记忆更新和检索需求。合作研究还涉及电力运维、生物信息模型推理、工业实时故障诊断与低时延音视频通信。应用用于检验系统方法在不同负载、硬件和可靠性要求下的边界。</p>
+<p>我们用教师数字分身的问答任务研究知识库更新对检索质量和响应时间的影响。其他合作课题涉及电力运维、生物信息模型推理、工业实时故障诊断和低时延音视频通信。</p>
 <p><a href="https://twin.sage.org.ai/">体验教师数字分身 ↗</a> · <a href="contents/research_papers/2025/2025_srtfd_icde_2025.pdf">工业实时故障诊断论文</a></p>
 </div></div>
     </section>
     <section class="content-section" id="team" aria-labelledby="team-heading">
       <div class="shell"><header class="section-heading"><p class="eyebrow">04 / PEOPLE & COLLABORATION</p><h2 id="team-heading">团队与合作</h2></header>
-      <div class="section-body"><p>长期招收 <strong>硕士、博士和长期实习生</strong>。学生可围绕 <strong>任务执行、信息维护、在线服务调控</strong> 三条路线开展研究，也可参与 ECPA、StateAxis 与 vLLM-HUST 等系统建设，在真实硬件和负载上完成问题分析、机制设计、系统实现与实验验证。欢迎分布式系统、操作系统、体系结构、编译与性能优化背景的同学。</p>
+      <div class="section-body"><p>课题组长期招收<strong>硕士生、博士生和长期实习生</strong>。可参与 GenNova 推理调度、vLLM-HUST 插件开发、动态检索和流处理等课题。欢迎有分布式系统、操作系统、体系结构、编译或性能优化经验的同学。</p>
 <p><strong>申请与合作：</strong> 请简述希望研究的问题或应用需求，附简历、项目经历或代码链接，联系 <a href="mailto:shuhao_zhang@hust.edu.cn">shuhao_zhang@hust.edu.cn</a>。</p>
-<p><strong>系统报名提示：</strong> 报名时，研究方向请选择“计算机系统结构”。</p>
+<p>在华中科技大学招生系统中，请选择“计算机系统结构”研究方向。</p>
 <p><a href="team.html">培养模式与合作详情</a> · <a href="https://intellistream.github.io/">团队与成员</a></p>
 </div></div>
     </section>
     <section class="content-section" id="news" aria-labelledby="news-heading">
       <div class="shell"><header class="section-heading"><p class="eyebrow">05 / NEWS</p><h2 id="news-heading">近期动态</h2></header>
       <div class="section-body"><details><summary>查看动态与录用消息</summary><ul>
-<li>2026 年 11 月，<strong>BidKV</strong> 列入 SC26 正式议程，报告安排在 11 月 18 日的 Resource-Aware LLM Serving Pipelines 分会场。<a href="https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210">会议议程</a></li>
+<li>2026 年 11 月，<strong>BidKV</strong> 入选 SC26 的 Resource-Aware LLM Serving Pipelines 分会场。<a href="https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210">会议议程</a></li>
 <li>2026 年 9 月，<strong>BriskSeed</strong> 获 ICDE 2027 研究论文首轮录用。<a href="https://icde2027.github.io/accepted-papers.html">官方录用名单</a> · <a href="contents/research_papers/2027/2027_briskseed_icde_2027.md">论文简介</a></li>
-<li>September 2026 获批国家自然科学基金外国优秀青年学者研究基金项目（RFIS-II / Research Fund for International Excellent Young Scientists）。</li>
+<li>2026 年 9 月，获批国家自然科学基金外国优秀青年学者研究基金项目（RFIS-II）。</li>
 <li>2026 年 8 月，《BidKV：显存受限推理的 KV 缓存回收机制》发表于《中兴通讯技术》大模型推理存算专题。<a href="https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html">期刊文章</a></li>
-<li>July 2026 one paper accepted to SC 2026: BidKV</li>
-<li>July 2026 two system demonstrations accepted to ICPP 2026: BriskSnapshot and SAGE</li>
-<li>May 2026 two papers accepted to ICML 2026, including Neuromem and SAGE</li>
-<li>Apr 2026 two collaborative papers accepted to ACL 2026, including one Main Conference paper and one Findings paper</li>
-<li>Mar 2026 recruiting students interested in LLM inference engines and serving systems; prospective students are welcome to contact me by email with a CV and relevant project or code links</li>
-<li>Jan 2026 two papers accepted to WWW 2026</li>
-<li>Nov 2025 launch of our LLM inference system: <a href="https://ws.sage.org.ai/">https://ws.sage.org.ai/</a></li>
-<li>Nov 2025 One paper accepted to SIGMOD 2026</li>
-<li>Nov 2025 One paper accepted to TKDE 2026</li>
-<li>Nov 2025 One paper accepted to AAAI 2026</li>
-<li>Oct 2025 One paper accepted to ICDE 2026</li>
-<li>July 2025 One paper accepted to NDBC 2025</li>
-<li>July 2025 One paper accepted to NDBC 2025</li>
-<li>July 2025 One paper accepted to VLDB 2025</li>
-<li>March 2025 One paper accepted to ICDCS 2025</li>
-<li>March 2025 One paper accepted to TKDE 2025</li>
-<li>March 2025 One paper accepted to ICDE 2025</li>
-<li>March 2025 One paper accepted to CVPR 2025</li>
+<li>2026 年 7 月，ICPP 2026 录用 BriskSnapshot 和 SAGE 两项系统演示。</li>
+<li>2026 年 5 月，ICML 2026 录用 Neuromem 和 SAGE 两篇论文。</li>
+<li>2026 年 4 月，FusionFlow 获 ACL 2026 主会录用，另一篇关于多跳知识编辑的论文获 Findings 录用。</li>
+<li>2026 年 1 月，WWW 2026 录用 FlowRAG 和 StreamFP 两篇论文。</li>
 </ul>
 </details></div></div>
     </section>

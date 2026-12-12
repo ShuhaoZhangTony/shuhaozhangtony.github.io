@@ -1,11 +1,9 @@
-### Open systems and real workloads
+### LLM inference systems
 
-We implement our methods in working systems and evaluate them on real workloads. Our current focus is vLLM-HUST, an inference engine for Chinese accelerators. We continue to share code for task execution, dynamic retrieval, state management, and evaluation.
-
-[Systems and open-source projects (Chinese)](systems.html)
+We develop [GenNova](https://gennova.sage.org.ai/), an LLM inference engine built for Ascend processors. We also maintain [vLLM-HUST](https://vllm-hust.sage.org.ai/), an open-source platform for adapting vLLM to different hardware, integrating plugins, and benchmarking performance.
 
 ### Applications
 
-Our faculty digital twin provides an ongoing question-answering workload for studying inference requests, memory updates, and retrieval. Other collaborations include power grid operations, inference for bioinformatics models, real-time industrial fault diagnosis, and low-latency audio and video communication. These applications help us test how our methods behave under different workloads, hardware, and reliability requirements.
+We use a faculty question-answering assistant to study how updates to a knowledge base affect retrieval quality and response time. Our collaborations also cover power grid operations, bioinformatics, industrial fault diagnosis, and low-latency audio and video communication.
 
 [Try the faculty digital twin ↗](https://twin.sage.org.ai/) · [Paper on real-time industrial fault diagnosis](contents/research_papers/2025/2025_srtfd_icde_2025.pdf)

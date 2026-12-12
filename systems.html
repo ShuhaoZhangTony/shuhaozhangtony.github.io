@@ -116,30 +116,25 @@
 
         <section class="page-header">
             <h1>系统建设与代表项目</h1>
-            <p>三条科学路线，以及连接机制契约、状态原生执行与国产算力推理服务的系统架构。</p>
-            <div class="meta-line">代表机制、统一系统、论文与公开代码；已形成成果与在研系统分别说明。</div>
+            <p>课题组开发的推理引擎、检索系统和流处理系统。</p>
+            <div class="meta-line">GenNova · vLLM-HUST · SAGE · MorphStream</div>
         </section>
 
-        <article class="page-card"><h2>当前重点：vLLM-HUST 推理引擎</h2>
-<p>研究目标是构建面向国产算力的极致性能推理引擎，围绕请求调度、KV 驻留与复用、长上下文和 MoE 执行、异构通信与数据通路开展优化。</p>
-<p><a href="https://github.com/vLLM-HUST/vllm-hust">vLLM-HUST</a> 是基于 vLLM 的研究与工程载体；配套 <a href="https://github.com/vLLM-HUST/vllm-hust-benchmark">Benchmark</a> 和 <a href="https://github.com/vLLM-HUST/vllm-hust-dev-hub">Dev Hub</a> 支撑负载、评测和开发协作。</p>
-<p><strong>代表机制：BidKV</strong> 研究 KV 压力下基于效用的抢占调度，属于推理运行时。相关资料见 <a href="https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210">SC26 议程</a>、<a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">会议论文作者版</a>与<a href="https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html">中文期刊文章</a>。具体性能收益应结合论文中的硬件、模型、负载和基线理解。</p>
-<h2>统一系统架构：ECPA 与 StateAxis</h2>
-<p>三条研究路线产生不同层次的优化机制。当前进一步研究如何让这些机制形成可组合、可演进的系统，而不是彼此隔离的原型。</p>
+        <article class="page-card"><h2>大模型推理</h2>
+<p>课题组自主研发的 <a href="https://gennova.sage.org.ai/">GenNova</a> 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 <a href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a>，开展 vLLM 的硬件适配、插件集成与性能评测。</p>
+<p><strong>BidKV</strong> 在 KV 缓存空间不足时，根据请求效用决定抢占顺序。<a href="https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210">SC26 议程</a>、<a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">会议论文作者版</a>与<a href="https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html">中文期刊文章</a>。</p>
+<h2>在研系统 · ECPA 与 StateAxis</h2>
 <h3>ECPA · 机制契约与组合</h3>
 <p>ECPA 研究推理系统扩展如何声明能力与依赖，如何完成接入验证、生命周期管理、冲突隔离和安全退出。它面向算子、缓存、调度和服务策略等不同扩展，目标是让机制的组合行为可检查、可复现。</p>
 <p><a href="https://github.com/intellistream/vllm-hust-ext-manager">ECPA 研究仓库</a></p>
 <h3>StateAxis · 状态中心的原生推理引擎</h3>
 <p>StateAxis 研究如何统一管理推理状态的所有权、连续布局、访问路径、放置迁移与生命周期，使异构执行、信息复用和在线服务调控建立在一致的状态基础上。</p>
-<p><a href="https://github.com/Qixin-Gaoke/stateaxis">StateAxis 研究仓库</a></p>
-<p>ECPA 统一“机制”，StateAxis 统一“状态”。两者均为正在推进的系统研究，用于连接三条科学路线，不替代各路线中具体机制的独立问题与实验结论。</p>
 <h2>推理工作流、外部记忆与动态检索</h2>
-<p>下面按研究对象介绍代表性工作。工作流组织、外部记忆、检索与动态图维护分别解决不同层次的问题；它们为智能体应用提供相互关联的系统能力。</p>
 <h3>SAGE · 编排与观测</h3>
 <p>以数据流组织模块化、可控制、可观测的 LLM 推理流程，连接检索、记忆、工具与模型调用。它扩展推理服务的流程组织能力。</p>
 <p><a href="https://github.com/RIDE-Lab/SAGE">公开代码</a> · <a href="contents/research_papers/2026/2026_sage_icml_2026.pdf">SAGE 论文（ICML 2026）</a></p>
 <h3>Neuromem · 外部记忆生命周期</h3>
-<p>分解外部记忆的流式生命周期，研究写入、维护、检索与跨轮使用，为长期交互提供持续状态。这里的外部记忆与引擎内部的 KV cache 分别承担不同职责。</p>
+<p>分解外部记忆的流式生命周期，研究写入、维护、检索与跨轮使用，为长期交互提供持续状态。</p>
 <p><a href="https://github.com/RIDE-Lab/neuromem-bench">Neuromem-Benchmark</a> · <a href="contents/research_papers/2026/2026_neuromem_icml_2026.pdf">Neuromem 论文（ICML 2026）</a></p>
 <h3>FlowRAG · 动态检索器更新</h3>
 <p>研究 RAG 场景中动态检索器的持续学习，使检索能力随数据演化，为后续推理提供相关上下文。</p>
@@ -157,8 +152,8 @@
 <p><strong>ICDE 2027 Research First Round 已接收。</strong> 持续插入与删除会使 ANNS 搜索辅助信息失效。BriskSeed 将历史成功搜索结果保存为轻量 seeds，结合按效用管理的两层存储、精确键与签名检索、轻量接受和回退策略，在线加速动态搜索。</p>
 <p>它不修改底层 ANNS 索引，也不假设特定图后端。CANDOR-Bench 的统一插件接口提供多后端评测，BriskSeed 则提供优化机制：在高更新率下改善搜索效率并保持有竞争力的召回。该工作属于持续检索与数据状态维护。</p>
 <p><a href="contents/research_papers/2027/2027_briskseed_icde_2027.md">完整题录与研究摘要</a> · 公开作者版暂未提供。</p>
-<h2>应用与实验入口</h2>
-<p><a href="https://twin.sage.org.ai/">教师数字分身</a> 提供知识问答与成员入口。围绕持续知识问答与长期交互，考察推理性能、状态更新成本和检索质量。欢迎通过 <a href="mailto:shuhao_zhang@hust.edu.cn">邮件</a> 讨论应用负载与国产算力上的实验合作。</p>
+<h2>应用与实验</h2>
+<p><a href="https://twin.sage.org.ai/">教师数字分身</a> 用于研究多轮问答中的推理性能、状态更新成本和检索质量。欢迎通过 <a href="mailto:shuhao_zhang@hust.edu.cn">邮件</a> 讨论应用负载与国产算力上的实验合作。</p>
 <h2>共享状态的并发、迁移与恢复</h2>
 <h3>Spacker · 分布式流处理的状态迁移</h3>
 <p>将迁移规划与执行解耦，分别控制迁移顺序、推进粒度与副本策略。在 Flink 中统一这些机制，研究时延峰值、迁移完成时间和稳态开销之间的取舍。</p>
@@ -169,20 +164,20 @@
 <h3>MorphStream</h3>
 <ul>
 <li>面向事务型流处理的系统原型，围绕动态负载下的调度、执行与故障恢复展开。</li>
-<li>公开入口：<a href="https://github.com/intellistream/MorphStream">GitHub</a></li>
+<li>源代码：<a href="https://github.com/DataSysResearch/MorphStream">GitHub</a></li>
 <li>代表性论文：<a href="contents/research_papers/2023/2023_morphstream_sigmod_2023.pdf">MorphStream (SIGMOD 2023)</a>, <a href="contents/research_papers/2024/2024_morphstream_icde_demo_2024.pdf">MorphStream Demo (ICDE 2024)</a>, <a href="contents/research_papers/2025/2025_morphstream_tkde.pdf">MorphStream (TKDE 2025)</a></li>
 </ul>
 <h2>硬件感知执行与流处理</h2>
 <h3>BriskStream</h3>
 <ul>
 <li>面向共享内存多核与 NUMA 架构的流处理平台，围绕执行计划优化与硬件感知调度进行系统设计。</li>
-<li>公开入口：<a href="https://github.com/Xtra-Computing/briskstream">GitHub</a></li>
+<li>源代码：<a href="https://github.com/Xtra-Computing/briskstream">GitHub</a></li>
 <li>代表性论文：<a href="contents/research_papers/2019/2019_briskstream.pdf">BriskStream (SIGMOD 2019)</a></li>
 </ul>
 <h3>CStream</h3>
 <ul>
 <li>面向 IoT 与边缘设备的流数据压缩系统，关注在非对称多核约束下同时平衡吞吐、时延与能耗。</li>
-<li>公开入口：<a href="https://github.com/intellistream/CStream">GitHub</a></li>
+<li>源代码：<a href="https://github.com/DataSysResearch/CStream">GitHub</a></li>
 <li>代表性论文：<a href="contents/research_papers/2023/2023_cstream_icde.pdf">CStream (ICDE 2023)</a>, <a href="contents/research_papers/2024/2024_cstream_tkde_2024.pdf">CStream (TKDE 2024)</a></li>
 </ul>
 <h3>FineStream</h3>
@@ -206,7 +201,6 @@
 <li>代表性论文：<a href="contents/research_papers/2023/2023_openmldb_icde_2023.pdf">OpenMLDB OIJ (ICDE 2023)</a></li>
 </ul>
 <h2>延伸阅读</h2>
-<p>这些流处理、异构计算与状态管理工作构成当前系统研究的积累。</p>
 <p><a href="publications.html">完整论文档案</a> · <a href="index.html#research">研究架构</a> · <a href="index.html#team">团队与合作</a></p></article>
     </main>
 

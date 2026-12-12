@@ -1,4 +1,4 @@
-We welcome applications from prospective **master’s and PhD students and long-term interns**. Students can work on task execution, information maintenance, or online service control, and contribute to systems such as ECPA, StateAxis, and vLLM-HUST. Projects span problem analysis, mechanism design, implementation, and experiments on real hardware and workloads. We welcome backgrounds in distributed systems, operating systems, computer architecture, compilers, and performance optimization.
+We welcome **master’s students, PhD students, and long-term interns** interested in distributed systems, operating systems, computer architecture, compilers, or performance optimization. Projects include inference scheduling in GenNova, plugin development for vLLM-HUST, and dynamic retrieval.
 
 **Applications and collaboration**. Please email [shuhao_zhang@hust.edu.cn](mailto:shuhao_zhang@hust.edu.cn) with a short description of the problem you want to work on or your application needs. Students should include a CV, relevant project experience, or links to code.
 

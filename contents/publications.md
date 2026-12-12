@@ -6,11 +6,7 @@
 
 [系统架构与代表成果](systems.html) · [返回首页](index.html#publications)
 
-论文标记说明：[First Author]、[Corresponding Author]、[CCF-A]。PDF 入口见文末；无下载链接的条目保留题录。
-
 ## 完整论文列表
-
-以下按研究内容组织题录；研究论文、综述和系统演示分别标注。已接收但尚未正式出版的工作保留接收状态。
 
 ### 推理调度、数据流编排与并发处理
 - [SC] **BidKV: Utility-Guided Preemption Scheduling for KV-Pressure LLM Serving**. Yanbo Chen, Mingqi Wang, Shuhao Zhang, Xiaofei Liao, Hai Jin. International Conference for High Performance Computing, Networking, Storage and Analysis (SC 2026). [Corresponding Author] [CCF-A] [官方议程](https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210).

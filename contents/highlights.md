@@ -4,4 +4,4 @@
 <article><span class="eyebrow">服务调控</span><h3>调控资源受限的在线服务</h3><p>BidKV 应对推理服务的容量压力，Spacker 支持运行中的状态迁移与资源调整。</p><a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">BidKV · SC 2026</a> · <a href="contents/research_papers/2025/2025_spacker_icdcs_2025.pdf">Spacker · ICDCS 2025</a></article>
 </div>
 
-[系统与开源入口](systems.html) · **[完整论文档案与 PDF →](publications.html)**
+[系统与开源项目](systems.html) · **[完整论文档案与 PDF →](publications.html)**
