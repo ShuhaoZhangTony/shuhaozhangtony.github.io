@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
-const homeSections = ['home', 'research', 'highlights', 'applications', 'team', 'news', 'resources'];
+const homeSections = ['home', 'research', 'highlights', 'projects', 'applications', 'team', 'news', 'resources'];
 
 const standalonePages = [
   {
@@ -87,29 +87,48 @@ function stripStandaloneIntro(html) {
   return withoutTitle.slice(firstSectionIndex).trim();
 }
 
-function renderHomePage(config, sections, locale) {
-  const english = locale === 'en';
-  const chinese = {
+function chineseCopy(config = {}) {
+  return {
     skip: '跳到正文',
     navigation: '主导航',
     brand: '张书豪 <span>Shuhao Zhang</span>',
-    nav: ['研究', '系统', '成果', '应用', '团队与合作', '教学'],
+    nav: ['研究', '成果', '系统', '应用', '团队与合作', '教学'],
     headline: config['top-section-bg-text'],
     subtitle: '执行优化 · 状态优化 · 控制优化',
     researchAction: '研究方向 ↓',
     teamAction: '招生与合作 ↓',
     portraitAlt: '张书豪教授',
     affiliation: '华中科技大学计算机科学与技术学院教授',
-    sections: ['研究方向', '代表成果', '系统与应用', '团队与合作', '近期动态', '教学与资料'],
+    sections: ['研究方向', '代表成果', '应用', '团队与合作', '近期动态', '教学与资料'],
     footer: '张书豪 · 华中科技大学',
     publicationArchive: '完整论文档案',
     backToTop: '返回顶部 ↑'
   };
-  const copy = english ? config : chinese;
-  const navTargets = ['#research', 'systems.html', '#publications', '#applications', '#team', '#resources'];
+}
+
+function siteHeader(copy, english, base = '', section = '') {
+  const navTargets = ['#research', '#publications', '#systems', '#applications', '#team', '#resources'];
   const alternate = english
     ? { href: 'index.html', lang: 'zh-CN', label: '中', title: '切换到中文' }
-    : { href: 'en.html', lang: 'en', label: 'EN', title: 'Switch to English' };
+    : { href: 'en.html' + section, lang: 'en', label: 'EN', title: 'Switch to English' };
+  return `<header class="site-header">
+    <nav class="shell nav-row" aria-label="${copy.navigation}">
+      <a class="brand" href="${base}#page-top">${copy.brand}</a>
+      <div class="nav-links">
+        ${navTargets.map((target, index) => `<a href="${base}${target}">${copy.nav[index]}</a>`).join('\n        ')}
+      </div>
+      <a class="language-switch" href="${alternate.href}" lang="${alternate.lang}" hreflang="${alternate.lang}" aria-label="${alternate.title}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"></path></svg><span aria-hidden="true">${alternate.label}</span></a>
+    </nav>
+  </header>`;
+}
+
+function siteFooter(copy) {
+  return `<footer class="site-footer"><div class="shell"><p>${copy.footer}</p><a href="mailto:shuhao_zhang@hust.edu.cn">Email</a> · <a href="https://github.com/intellistream">GitHub</a> · <a href="publications.html">${copy.publicationArchive}</a> · <a href="#page-top">${copy.backToTop}</a></div></footer>`;
+}
+
+function renderHomePage(config, sections, locale) {
+  const english = locale === 'en';
+  const copy = english ? config : chineseCopy(config);
   const chineseTitle = '张书豪 · 动态环境下的数据密集型系统执行与服务优化';
   return `<!DOCTYPE html>
 <html lang="${locale}">
@@ -130,15 +149,7 @@ function renderHomePage(config, sections, locale) {
 </head>
 <body id="page-top">
   <a class="skip-link" href="#home">${copy.skip}</a>
-  <header class="site-header">
-    <nav class="shell nav-row" aria-label="${copy.navigation}">
-      <a class="brand" href="#page-top">${copy.brand}</a>
-      <div class="nav-links">
-        ${navTargets.map((target, index) => `<a href="${target}">${copy.nav[index]}</a>`).join('\n        ')}
-      </div>
-      <a class="language-switch" href="${alternate.href}" lang="${alternate.lang}" hreflang="${alternate.lang}" aria-label="${alternate.title}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"></path></svg><span aria-hidden="true">${alternate.label}</span></a>
-    </nav>
-  </header>
+  ${siteHeader(copy, english)}
   <main>
     <section class="hero">
       <div class="shell hero-grid">
@@ -158,150 +169,46 @@ function renderHomePage(config, sections, locale) {
         ${sections.highlights}
         ${sections.research}
       </div>
+      <div id="systems"><h2>${copy.nav[2]}</h2>${sections.projects}</div>
       <div id="applications"><h2>${copy.sections[2]}</h2>${sections.applications}</div>
       <div id="team"><h2>${copy.sections[3]}</h2>${sections.team}</div>
       <div id="news"><h2>${copy.sections[4]}</h2>${sections.news}</div>
       <div id="resources"><h2>${copy.sections[5]}</h2>${sections.resources}</div>
     </section>
   </main>
-  <footer class="site-footer"><div class="shell"><p>${copy.footer}</p><a href="mailto:shuhao_zhang@hust.edu.cn">Email</a> · <a href="https://github.com/intellistream">GitHub</a> · <a href="publications.html">${copy.publicationArchive}</a> · <a href="#page-top">${copy.backToTop}</a></div></footer>
+  ${siteFooter(copy)}
 </body>
 </html>`;
 }
 
 
 function renderStandalonePage(page) {
+  const copy = chineseCopy();
+  const section = { 'systems.html': '#systems', 'team.html': '#team', 'publications.html': '#publications' }[page.outputFile] || '#resources';
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${escapeHtml(page.pageTitle)}</title>
-    <link rel="icon" type="image/png" href="static/assets/img/photo.png" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
-    <link type="text/css" href="static/css/styles.css" rel="stylesheet" />
-    <link type="text/css" href="static/css/main.css" rel="stylesheet" />
-    <style>
-        body {
-            margin: 0;
-            background: #f7f8fb;
-            color: #1f2937;
-        }
-
-        .page-wrap {
-            max-width: 920px;
-            margin: 0 auto;
-            padding: 40px 20px 64px;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 18px;
-            color: #5269ff;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .page-header,
-        .page-card {
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 28px;
-            box-shadow: 0 10px 32px rgba(15, 23, 42, 0.06);
-            border: 1px solid rgba(148, 163, 184, 0.16);
-        }
-
-        .page-header {
-            margin-bottom: 18px;
-        }
-
-        .page-header h1 {
-            margin: 0 0 10px;
-            font-size: clamp(1.9rem, 3vw, 2.5rem);
-            line-height: 1.2;
-        }
-
-        .page-header p {
-            margin: 0;
-            color: #475569;
-            line-height: 1.8;
-        }
-
-        .meta-line {
-            margin-top: 16px;
-            padding-top: 14px;
-            border-top: 1px solid #e2e8f0;
-            color: #64748b;
-            font-size: 0.95rem;
-        }
-
-        .page-card h2,
-        .page-card h3 {
-            margin-top: 1.25rem;
-        }
-
-        .page-card h2 {
-            margin-top: 2rem;
-            padding-bottom: 0.35rem;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .page-card ul {
-            padding-left: 1.4rem;
-        }
-
-        .page-card li {
-            margin-bottom: 0.45rem;
-        }
-
-        .page-card a {
-            word-break: break-word;
-        }
-
-        .page-card code {
-            background: #eff3ff;
-            color: #3142b8;
-            padding: 0.08rem 0.35rem;
-            border-radius: 6px;
-        }
-
-        @media (max-width: 640px) {
-            .page-wrap {
-                padding: 28px 16px 48px;
-            }
-
-            .page-header,
-            .page-card {
-                padding: 22px;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(page.pageTitle)}</title>
+  <link rel="icon" href="static/assets/img/photo.png">
+  <link rel="stylesheet" href="static/css/home.css">
 </head>
-
-<body>
-    <main class="page-wrap">
-        <a class="back-link" href="./">
-            <i class="bi bi-arrow-left"></i>
-            返回主页
-        </a>
-
-        <section class="page-header">
-            <h1>${page.title}</h1>
-            <p>${page.summary}</p>
-            <div class="meta-line">${page.meta}</div>
-        </section>
-
-        <article class="page-card">${page.contentHtml}</article>
-    </main>
-
-    <script>
-        MathJax = {
-            tex: { inlineMath: [['$', '$']] }
-        };
-    </script>
-    <script type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<body id="page-top">
+  <a class="skip-link" href="#content">${copy.skip}</a>
+  ${siteHeader(copy, false, 'index.html', section)}
+  <main id="content">
+    <header class="hero"><div class="shell">
+      <h1>${page.title}</h1>
+      <p>${page.summary}</p>
+    </div></header>
+    <article class="shell overview detail">
+      <a href="index.html${section}">← 返回主页</a>
+      <p class="meta-line">${page.meta}</p>
+      ${page.contentHtml}
+    </article>
+  </main>
+  ${siteFooter(copy)}
 </body>
 </html>
 `;

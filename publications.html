@@ -1,126 +1,37 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>论文档案 · 张书豪</title>
-    <link rel="icon" type="image/png" href="static/assets/img/photo.png" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
-    <link type="text/css" href="static/css/styles.css" rel="stylesheet" />
-    <link type="text/css" href="static/css/main.css" rel="stylesheet" />
-    <style>
-        body {
-            margin: 0;
-            background: #f7f8fb;
-            color: #1f2937;
-        }
-
-        .page-wrap {
-            max-width: 920px;
-            margin: 0 auto;
-            padding: 40px 20px 64px;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 18px;
-            color: #5269ff;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .page-header,
-        .page-card {
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 28px;
-            box-shadow: 0 10px 32px rgba(15, 23, 42, 0.06);
-            border: 1px solid rgba(148, 163, 184, 0.16);
-        }
-
-        .page-header {
-            margin-bottom: 18px;
-        }
-
-        .page-header h1 {
-            margin: 0 0 10px;
-            font-size: clamp(1.9rem, 3vw, 2.5rem);
-            line-height: 1.2;
-        }
-
-        .page-header p {
-            margin: 0;
-            color: #475569;
-            line-height: 1.8;
-        }
-
-        .meta-line {
-            margin-top: 16px;
-            padding-top: 14px;
-            border-top: 1px solid #e2e8f0;
-            color: #64748b;
-            font-size: 0.95rem;
-        }
-
-        .page-card h2,
-        .page-card h3 {
-            margin-top: 1.25rem;
-        }
-
-        .page-card h2 {
-            margin-top: 2rem;
-            padding-bottom: 0.35rem;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .page-card ul {
-            padding-left: 1.4rem;
-        }
-
-        .page-card li {
-            margin-bottom: 0.45rem;
-        }
-
-        .page-card a {
-            word-break: break-word;
-        }
-
-        .page-card code {
-            background: #eff3ff;
-            color: #3142b8;
-            padding: 0.08rem 0.35rem;
-            border-radius: 6px;
-        }
-
-        @media (max-width: 640px) {
-            .page-wrap {
-                padding: 28px 16px 48px;
-            }
-
-            .page-header,
-            .page-card {
-                padding: 22px;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>论文档案 · 张书豪</title>
+  <link rel="icon" href="static/assets/img/photo.png">
+  <link rel="stylesheet" href="static/css/home.css">
 </head>
-
-<body>
-    <main class="page-wrap">
-        <a class="back-link" href="./">
-            <i class="bi bi-arrow-left"></i>
-            返回主页
-        </a>
-
-        <section class="page-header">
-            <h1>论文与研究积累</h1>
-            <p>并行与分布式系统中的执行、状态管理与在线适应：论文题录及作者版本下载。</p>
-            <div class="meta-line">First Author 表示第一作者，Corresponding Author 表示通信作者。论文 PDF 按年份列于文末。</div>
-        </section>
-
-        <article class="page-card"><h2>研究脉络</h2>
+<body id="page-top">
+  <a class="skip-link" href="#content">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell nav-row" aria-label="主导航">
+      <a class="brand" href="index.html#page-top">张书豪 <span>Shuhao Zhang</span></a>
+      <div class="nav-links">
+        <a href="index.html#research">研究</a>
+        <a href="index.html#publications">成果</a>
+        <a href="index.html#systems">系统</a>
+        <a href="index.html#applications">应用</a>
+        <a href="index.html#team">团队与合作</a>
+        <a href="index.html#resources">教学</a>
+      </div>
+      <a class="language-switch" href="en.html#publications" lang="en" hreflang="en" aria-label="Switch to English"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"></path></svg><span aria-hidden="true">EN</span></a>
+    </nav>
+  </header>
+  <main id="content">
+    <header class="hero"><div class="shell">
+      <h1>论文与研究积累</h1>
+      <p>并行与分布式系统中的执行、状态管理与在线适应：论文题录及作者版本下载。</p>
+    </div></header>
+    <article class="shell overview detail">
+      <a href="index.html#publications">← 返回主页</a>
+      <p class="meta-line">First Author 表示第一作者，Corresponding Author 表示通信作者。论文 PDF 按年份列于文末。</p>
+      <h2>研究脉络</h2>
 <p>早期的 BriskStream 和 MorphStream 研究多核处理器上的数据访问与并发执行。随后，我们把研究范围从一次计算中的操作依赖扩展到连续计算之间的状态复用。GRACE 和 BriskSeed 分别研究图结构更新与历史搜索复用。在多用户推理服务中，BidKV 进一步考虑一个请求释放缓存后，其他请求能提前多久运行，以及原请求恢复时要付出多少代价。</p>
 <p><a href="systems.html">系统架构与代表成果</a> · <a href="index.html#publications">返回首页</a></p>
 <h2>完整论文列表</h2>
@@ -218,14 +129,9 @@
 <li>2015: <a href="contents/research_papers/2015/2015_to_co_run_or_not_mascots_2015.pdf">To Co-run, or Not to Co-run (MASCOTS 2015)</a></li>
 <li>2014: <a href="contents/research_papers/2014/2014_in_cache_query_co_processing_vldb_2014.pdf">In-Cache Query Co-Processing (VLDB 2014)</a></li>
 <li>2013: <a href="contents/research_papers/2013/2013_omnidb_vldb_2013.pdf">OmniDB (VLDB 2013)</a></li>
-</ul></article>
-    </main>
-
-    <script>
-        MathJax = {
-            tex: { inlineMath: [['$', '$']] }
-        };
-    </script>
-    <script type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</ul>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="shell"><p>张书豪 · 华中科技大学</p><a href="mailto:shuhao_zhang@hust.edu.cn">Email</a> · <a href="https://github.com/intellistream">GitHub</a> · <a href="publications.html">完整论文档案</a> · <a href="#page-top">返回顶部 ↑</a></div></footer>
 </body>
 </html>

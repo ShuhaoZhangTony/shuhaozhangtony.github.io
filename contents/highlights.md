@@ -4,4 +4,4 @@
 <details class="sheet"><summary><span class="eyebrow">控制优化</span><strong>谁先执行？</strong><span class="projects">BidKV · Spacker</span></summary><p>BidKV 估算暂停请求能实际释放多少缓存，再结合执行进度和中断次数选择暂停对象。Spacker 在流处理中按键迁移状态，缩小受阻范围。</p><div class="papers"><a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">BidKV · SC 2026</a><a href="contents/research_papers/2025/2025_spacker_icdcs_2025.pdf">Spacker · ICDCS 2025</a></div><p><strong>后续研究</strong></p><p>一次多轮推理中，模型发出工具调用后，需要等待结果才能继续生成。这时释放显存，可以让排队的请求提前运行。等工具返回，原请求却可能要重新计算。要判断释放缓存是否值得，需要把排队时间和恢复计算的开销一起算进去。</p><p>我们计划用 SAGE 的任务图追踪检索、工具调用与生成之间的依赖，结合 GenNova 中的合批和缓存记录，研究一次等待如何沿关键路径传播。进一步的问题是，在跨节点推理中，何时传输已有状态比就地重算更快，多少通信时间可以被计算掩盖？</p></details>
 </div>
 
-[全部论文与 PDF →](publications.html)　[系统与代码 →](systems.html)
+[全部论文与 PDF →](publications.html)

@@ -22,8 +22,8 @@
       <a class="brand" href="#page-top">Shuhao Zhang</a>
       <div class="nav-links">
         <a href="#research">Research</a>
-        <a href="systems.html">Systems</a>
         <a href="#publications">Results</a>
+        <a href="#systems">Systems</a>
         <a href="#applications">Applications</a>
         <a href="#team">People</a>
         <a href="#resources">Teaching</a>
@@ -55,12 +55,15 @@
 <details class="sheet"><summary><span class="eyebrow">Control</span><strong>Who runs first?</strong><span class="projects">BidKV · Spacker</span></summary><p>BidKV weighs reclaimable cache space against the cost of interrupting each request. In stream processing, Spacker migrates state by key to limit which operations must wait.</p><div class="papers"><a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">BidKV · SC 2026</a><a href="contents/research_papers/2025/2025_spacker_icdcs_2025.pdf">Spacker · ICDCS 2025</a></div><p><strong>Future work</strong></p><p>When a model calls a tool, generation pauses until the result arrives. Releasing the model’s cached state lets a queued request start sooner, but the original request may have to repeat work when the tool returns. How much time does each request gain or lose?</p><p>We plan to trace dependencies across retrieval, tool calls, and generation in SAGE and match them to batching and cache events in GenNova. We want to understand how delays propagate along the critical path. In distributed inference, when is moving state faster than recomputing it, and how much of the transfer can overlap with computation?</p></details>
 </div>
 
-<p><a href="publications.html">Publications and PDFs →</a>　<a href="systems.html">Systems and code →</a></p>
+<p><a href="publications.html">Publications and PDFs →</a></p>
 
         <p><strong>Next steps</strong> · We are studying how batching and cache eviction affect the time to complete a multi-turn task in SAGE and GenNova.</p>
 
       </div>
-      <div id="applications"><h2>Applications and Evaluation</h2><p>We develop <a href="https://gennova.sage.org.ai/">GenNova</a>, an LLM inference engine built for Ascend processors. We also maintain <a href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a>, an open-source platform for adapting vLLM to different hardware, integrating plugins, and benchmarking performance.</p>
+      <div id="systems"><h2>Systems</h2><p>We develop <a href="https://gennova.sage.org.ai/">GenNova</a>, an LLM inference engine built for Ascend processors. We also maintain <a href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a>, an open-source platform for adapting vLLM to different hardware, integrating plugins, and benchmarking performance.</p>
+<p><a href="systems.html">All systems and code (Chinese) →</a></p>
+</div>
+      <div id="applications"><h2>Applications</h2><p>We study how knowledge updates affect the quality and speed of answers in a faculty digital twin. We also study real-time data processing for industrial fault diagnosis.</p>
 <p><a href="https://twin.sage.org.ai/">Try the faculty digital twin ↗</a> · <a href="contents/research_papers/2025/2025_srtfd_icde_2025.pdf">Paper on real-time industrial fault diagnosis</a></p>
 </div>
       <div id="team"><h2>People and Collaboration</h2><p>Openings for master’s students, PhD students and long-term interns. Send a CV or project link to <a href="mailto:shuhao_zhang@hust.edu.cn">shuhao_zhang@hust.edu.cn</a></p>

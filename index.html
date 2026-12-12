@@ -22,8 +22,8 @@
       <a class="brand" href="#page-top">张书豪 <span>Shuhao Zhang</span></a>
       <div class="nav-links">
         <a href="#research">研究</a>
-        <a href="systems.html">系统</a>
         <a href="#publications">成果</a>
+        <a href="#systems">系统</a>
         <a href="#applications">应用</a>
         <a href="#team">团队与合作</a>
         <a href="#resources">教学</a>
@@ -55,12 +55,15 @@
 <details class="sheet"><summary><span class="eyebrow">控制优化</span><strong>谁先执行？</strong><span class="projects">BidKV · Spacker</span></summary><p>BidKV 估算暂停请求能实际释放多少缓存，再结合执行进度和中断次数选择暂停对象。Spacker 在流处理中按键迁移状态，缩小受阻范围。</p><div class="papers"><a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">BidKV · SC 2026</a><a href="contents/research_papers/2025/2025_spacker_icdcs_2025.pdf">Spacker · ICDCS 2025</a></div><p><strong>后续研究</strong></p><p>一次多轮推理中，模型发出工具调用后，需要等待结果才能继续生成。这时释放显存，可以让排队的请求提前运行。等工具返回，原请求却可能要重新计算。要判断释放缓存是否值得，需要把排队时间和恢复计算的开销一起算进去。</p><p>我们计划用 SAGE 的任务图追踪检索、工具调用与生成之间的依赖，结合 GenNova 中的合批和缓存记录，研究一次等待如何沿关键路径传播。进一步的问题是，在跨节点推理中，何时传输已有状态比就地重算更快，多少通信时间可以被计算掩盖？</p></details>
 </div>
 
-<p><a href="publications.html">全部论文与 PDF →</a>　<a href="systems.html">系统与代码 →</a></p>
+<p><a href="publications.html">全部论文与 PDF →</a></p>
 
         <p><strong>后续研究</strong>　结合 SAGE 和 GenNova，研究多轮推理中一次合批或缓存释放如何影响整项任务的完成时间。</p>
 
       </div>
-      <div id="applications"><h2>系统与应用</h2><p>课题组自主研发的 <a href="https://gennova.sage.org.ai/">GenNova</a> 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 <a href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a>，开展 vLLM 的硬件适配、插件集成与性能评测。</p>
+      <div id="systems"><h2>系统</h2><p>课题组自主研发的 <a href="https://gennova.sage.org.ai/">GenNova</a> 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 <a href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a>，开展 vLLM 的硬件适配、插件集成与性能评测。</p>
+<p><a href="systems.html">全部系统与代码 →</a></p>
+</div>
+      <div id="applications"><h2>应用</h2><p>我们通过教师数字分身研究知识更新对问答质量和响应时间的影响，也在工业故障诊断中研究实时数据处理。</p>
 <p><a href="https://twin.sage.org.ai/">体验教师数字分身 ↗</a> · <a href="contents/research_papers/2025/2025_srtfd_icde_2025.pdf">工业实时故障诊断论文</a></p>
 </div>
       <div id="team"><h2>团队与合作</h2><p>招收硕士生、博士生和长期实习生。来信请附简历或项目链接。<a href="mailto:shuhao_zhang@hust.edu.cn">shuhao_zhang@hust.edu.cn</a></p>
