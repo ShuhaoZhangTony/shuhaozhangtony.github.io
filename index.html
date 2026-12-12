@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="张书豪，华中科技大学教授。研究动态环境下的数据密集型系统，围绕任务执行、信息维护、在线服务调控及其统一系统开展研究。">
+  <meta name="description" content="张书豪，华中科技大学教授。研究动态环境下的数据密集型系统执行与服务优化，方向包括有状态流处理、动态检索和大模型推理。">
   <meta name="author" content="Shuhao Zhang">
-  <meta property="og:title" content="张书豪 · 动态环境下的数据密集型系统">
-  <meta property="og:description" content="张书豪，华中科技大学教授。研究动态环境下的数据密集型系统，围绕任务执行、信息维护、在线服务调控及其统一系统开展研究。">
+  <meta property="og:title" content="张书豪 · 动态环境下的数据密集型系统执行与服务优化">
+  <meta property="og:description" content="张书豪，华中科技大学教授。研究动态环境下的数据密集型系统执行与服务优化，方向包括有状态流处理、动态检索和大模型推理。">
   <meta property="og:type" content="website">
-  <title>Shuhao Zhang&#39;s Homepage</title>
+  <title>张书豪 · 华中科技大学 | Shuhao Zhang</title>
   <link rel="alternate" hreflang="zh-CN" href="index.html">
   <link rel="alternate" hreflang="en" href="en.html">
   <link rel="icon" href="static/assets/img/photo.png">
@@ -37,48 +37,41 @@
         <div>
           <p class="eyebrow">HUST · SYSTEMS RESEARCH</p>
           <h1>动态环境下的数据密集型系统<br>执行与服务优化</h1>
-          <p class="hero-subtitle">任务执行 · 信息维护 · 在线服务调控</p>
-          <p class="hero-en" lang="en">Data-intensive systems for changing tasks, evolving information, and resource-constrained services.</p>
+          <p class="hero-subtitle">执行优化 · 状态优化 · 控制优化</p>
+          <p class="hero-en" lang="en">Execution and service optimization in dynamic data-intensive systems</p>
           <div class="hero-actions"><a class="button" href="#research">了解研究方向 ↓</a><a class="button button-outline" href="#team">招生与合作 ↗</a></div>
         </div>
         <figure class="portrait"><img src="static/assets/img/me3.jpg" alt="张书豪教授" width="280" height="340"><figcaption>张书豪 / Shuhao Zhang<br>华中科技大学 · 计算机科学与技术学院</figcaption></figure>
       </div>
     </section>
-    <section class="shell bio" id="home" aria-labelledby="bio-heading"><h2 id="bio-heading">张书豪 <span>Professor, HUST</span></h2><p>张书豪，华中科技大学计算机科学与技术学院教授，主持科技部重大项目课题，入选国家自然科学基金优秀青年科学基金项目（海外），获批国家自然科学基金外国优秀青年学者研究基金项目（RFIS-II）。曾任新加坡南洋理工大学、新加坡科技设计大学助理教授，并在德国柏林工业大学从事博士后研究。</p>
-<p>主要研究<strong>大模型推理、动态检索与流处理</strong>。近期关注两个问题：显存不足时，推理引擎如何决定优先服务哪些请求？索引更新后，之前的搜索结果还能复用多少？</p>
+    <section class="shell bio" id="home" aria-labelledby="bio-heading"><h2 id="bio-heading">张书豪 <span>Professor, HUST</span></h2><p>张书豪，华中科技大学计算机科学与技术学院教授，主持国家科技重大专项课题，入选国家自然科学基金优秀青年科学基金项目（海外），获批国家自然科学基金外国优秀青年学者研究基金项目（RFIS-II）。曾任新加坡南洋理工大学、新加坡科技设计大学助理教授，并在德国柏林工业大学从事博士后研究。</p>
+<p>主要研究<strong>动态环境下的数据密集型系统执行与服务优化</strong>。我的研究从有状态流处理起步，逐步扩展到动态检索和大模型推理。贯穿这些工作的一个问题是，数据和负载变化后，系统需要调整哪些计算，才能让整项任务更早完成？</p>
 <p><a href="http://faculty.hust.edu.cn/ZHANG_SHUHAO/zh_CN/index.htm">华中科技大学教师主页</a> · <a href="contents/current_bio.md">中英文简介</a> · <a href="https://orcid.org/0000-0002-9927-6925">ORCID</a></p>
 </section>
 
     <section class="content-section" id="research" aria-labelledby="research-heading">
       <div class="shell"><header class="section-heading"><p class="eyebrow">01 / RESEARCH</p><h2 id="research-heading">研究方向</h2></header>
-      <div class="section-body"><p>以检索增强生成为例，检索和推理之间有执行依赖，数据更新会影响检索结果，突发请求又可能耗尽缓存。我们研究如何安排各阶段的执行、复用仍然有效的结果，并减少请求等待时间。</p>
-<div class="system-map" aria-label="研究方向：任务执行、信息维护与在线服务调控">
-  <div class="map-core"><span class="eyebrow">DATA-INTENSIVE SYSTEMS</span><h3>动态环境下的数据密集型系统</h3><p>面向任务、信息与资源的持续变化</p></div>
-  <div class="map-connector">研究问题</div>
+      <div class="section-body"><p>一次多轮推理中，模型发出工具调用后，需要等待结果才能继续生成。这时释放显存，可以让排队的请求提前运行。等工具返回，原请求却可能要重新计算。要判断释放缓存是否值得，需要把排队时间和恢复计算的开销一起算进去。</p>
+<div class="system-map" aria-label="局部加速能否缩短整项任务的完成时间？">
+  <div class="map-core"><span class="eyebrow">DATA-INTENSIVE SYSTEMS</span><h3>局部加速能否缩短整项任务的完成时间？</h3></div>
+  <div class="map-connector">从操作、状态和请求三个层面研究等待</div>
   <div class="module-grid">
-    <div><h3>依赖驱动的任务执行</h3><p>多阶段推理<br>并发与异构执行</p><span>识别任务之间真正的依赖，根据负载和硬件选择合适的执行方式</span></div>
-    <div><h3>持续变化信息的维护与复用</h3><p>动态数据与检索<br>历史结果与外部记忆</p><span>降低持续更新的维护成本，并判断哪些历史信息值得继续使用</span></div>
-    <div><h3>资源约束下的在线服务调控</h3><p>容量与负载变化<br>恢复与状态迁移</p><span>在资源紧张或配置变化时调整请求和状态，使服务持续稳定运行</span></div>
+    <div><h3>依赖驱动的任务执行</h3><p>哪些操作可以先执行？</p><span>区分数据依赖造成的等待与调度策略引入的等待。</span></div>
+    <div><h3>动态信息的维护与复用</h3><p>哪些历史状态还能用？</p><span>比较验证、迁移和重新计算的代价，决定保留哪些状态。</span></div>
+    <div><h3>资源约束下的在线服务调控</h3><p>资源紧张时先服务谁？</p><span>把暂停后的恢复时间和其他请求的排队时间一起计入调度决策。</span></div>
   </div>
-  <div class="map-connector">在研系统</div>
-  <div class="integration-grid">
-    <div><span class="eyebrow">MECHANISMS</span><h3>ECPA · 机制契约与组合</h3><p>统一扩展的声明、接入、验证、隔离与退出，使不同优化机制能够安全组合。</p></div>
-    <div><span class="eyebrow">STATE</span><h3>StateAxis · 状态原生执行</h3><p>统一状态的所有权、布局、访问、迁移与生命周期，使执行和服务共享一致的状态基础。</p></div>
-  </div>
-  <div class="map-support"><strong>共享支撑：</strong>工作负载、基准、性能剖析、故障注入与回归验证</div>
-  <div class="map-application"><h3>大模型推理系统</h3><p>GenNova · 昇腾原生推理引擎<br>vLLM-HUST · 硬件适配、插件集成与评测</p></div>
 </div>
 
-
-<p><a href="systems.html">代表机制、系统实现与论文 →</a></p>
+<h3>后续研究 · 多轮推理中的等待与调度</h3>
+<p>我们计划用 SAGE 的任务图追踪检索、工具调用与生成之间的依赖，结合 GenNova 中的合批和缓存记录，研究一次等待如何沿关键路径传播。进一步的问题是，在跨节点推理中，何时传输已有状态比就地重算更快，多少通信时间可以被计算掩盖？</p>
 </div></div>
     </section>
     <section class="content-section" id="publications" aria-labelledby="highlights-heading">
       <div class="shell"><header class="section-heading"><p class="eyebrow">02 / SYSTEMS & RESULTS</p><h2 id="highlights-heading">代表成果</h2></header>
       <div class="section-body"><div class="result-grid">
-<article><span class="eyebrow">任务执行</span><h3>组织动态任务的执行路径</h3><p>SAGE 显式组织多阶段任务，MorphStream 根据运行时依赖调整并发执行。</p><a href="contents/research_papers/2026/2026_sage_icml_2026.pdf">SAGE · ICML 2026</a> · <a href="contents/research_papers/2023/2023_morphstream_sigmod_2023.pdf">MorphStream · SIGMOD 2023</a></article>
-<article><span class="eyebrow">信息维护</span><h3>维护持续演化的信息</h3><p>GRACE 降低动态结构的维护成本，BriskSeed 与 Neuromem 研究历史搜索和外部记忆的持续复用。</p><a href="contents/research_papers/2026/2026_grace_icde_2026.pdf">GRACE · ICDE 2026</a> · <a href="systems.html">相关系统 →</a></article>
-<article><span class="eyebrow">服务调控</span><h3>调控资源受限的在线服务</h3><p>BidKV 应对推理服务的容量压力，Spacker 支持运行中的状态迁移与资源调整。</p><a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">BidKV · SC 2026</a> · <a href="contents/research_papers/2025/2025_spacker_icdcs_2025.pdf">Spacker · ICDCS 2025</a></article>
+<article><span class="eyebrow">执行优化</span><h3>从事务流到推理工作流</h3><p>MorphStream 将事务分解为读写操作，找出可并行执行的部分。SAGE 用数据流图描述检索、模型和工具调用的先后关系。</p><a href="contents/research_papers/2023/2023_morphstream_sigmod_2023.pdf">MorphStream · SIGMOD 2023</a> · <a href="contents/research_papers/2026/2026_sage_icml_2026.pdf">SAGE · ICML 2026</a></article>
+<article><span class="eyebrow">状态优化</span><h3>索引更新后的搜索复用</h3><p>CANDOR-Bench 交错执行查询与更新，测量更新期间的检索开销。BriskSeed 验证历史搜索路径，验证失败时回到底层索引。</p><a href="contents/research_papers/2026/2026_candor_bench_sigmod_2026.pdf">CANDOR-Bench · SIGMOD 2026</a> · <a href="contents/research_papers/2027/2027_briskseed_icde_2027.md">BriskSeed · ICDE 2027（已录用）</a></article>
+<article><span class="eyebrow">控制优化</span><h3>资源受限时的服务调度</h3><p>BidKV 估算暂停请求能实际释放多少缓存，再结合执行进度和中断次数选择暂停对象。Spacker 在流处理中按键迁移状态，缩小受阻范围。</p><a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">BidKV · SC 2026</a> · <a href="contents/research_papers/2025/2025_spacker_icdcs_2025.pdf">Spacker · ICDCS 2025</a></article>
 </div>
 
 <p><a href="systems.html">系统与开源项目</a> · <strong><a href="publications.html">完整论文档案与 PDF →</a></strong></p>
@@ -86,7 +79,8 @@
     </section>
     <section class="content-section" id="applications" aria-labelledby="applications-heading">
       <div class="shell"><header class="section-heading"><p class="eyebrow">03 / APPLICATIONS</p><h2 id="applications-heading">应用与验证</h2></header>
-      <div class="section-body"><h3>大模型推理系统</h3>
+      <div class="section-body"><h3>从流式聚类到推理调度</h3>
+<p>在流式聚类中，<a href="contents/research_papers/2024/2024_mostream_icdm_2024.pdf">MOStream</a> 根据数据流特征选择算法组件。在多轮推理中，我们结合 SAGE 的任务依赖和 GenNova 的运行信息，研究就绪请求应当立即执行，还是等待更多请求一起执行。</p>
 <p>课题组自主研发的 <a href="https://gennova.sage.org.ai/">GenNova</a> 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 <a href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a>，开展 vLLM 的硬件适配、插件集成与性能评测。</p>
 <h3>真实应用中的系统问题</h3>
 <p>我们用教师数字分身的问答任务研究知识库更新对检索质量和响应时间的影响。其他合作课题涉及电力运维、生物信息模型推理、工业实时故障诊断和低时延音视频通信。</p>
@@ -95,7 +89,7 @@
     </section>
     <section class="content-section" id="team" aria-labelledby="team-heading">
       <div class="shell"><header class="section-heading"><p class="eyebrow">04 / PEOPLE & COLLABORATION</p><h2 id="team-heading">团队与合作</h2></header>
-      <div class="section-body"><p>课题组长期招收<strong>硕士生、博士生和长期实习生</strong>。可参与 GenNova 推理调度、vLLM-HUST 插件开发、动态检索和流处理等课题。欢迎有分布式系统、操作系统、体系结构、编译或性能优化经验的同学。</p>
+      <div class="section-body"><p>课题组长期招收<strong>硕士生、博士生和长期实习生</strong>。欢迎对并行与分布式系统、数据库、操作系统或体系结构感兴趣的同学。可以从一个具体问题开始，例如如何发现事务间可并行的操作，如何验证索引更新后的搜索路径，或如何减少多轮推理中等待合批的时间。</p>
 <p><strong>申请与合作：</strong> 请简述希望研究的问题或应用需求，附简历、项目经历或代码链接，联系 <a href="mailto:shuhao_zhang@hust.edu.cn">shuhao_zhang@hust.edu.cn</a>。</p>
 <p>在华中科技大学招生系统中，请选择“计算机系统结构”研究方向。</p>
 <p><a href="team.html">培养模式与合作详情</a> · <a href="https://intellistream.github.io/">团队与成员</a></p>

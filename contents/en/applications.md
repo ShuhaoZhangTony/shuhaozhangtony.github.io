@@ -1,4 +1,6 @@
-### LLM inference systems
+### From stream clustering to inference scheduling
+
+[MOStream](contents/research_papers/2024/2024_mostream_icdm_2024.pdf) adapts the choice of clustering components to a changing data stream. In multi-turn inference, we are studying a related scheduling decision in SAGE and GenNova. Should a ready request run immediately or wait to join a larger batch?
 
 We develop [GenNova](https://gennova.sage.org.ai/), an LLM inference engine built for Ascend processors. We also maintain [vLLM-HUST](https://vllm-hust.sage.org.ai/), an open-source platform for adapting vLLM to different hardware, integrating plugins, and benchmarking performance.
 

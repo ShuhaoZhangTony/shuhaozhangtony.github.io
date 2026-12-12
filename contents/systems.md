@@ -1,10 +1,22 @@
 # 并行执行、状态管理与推理系统
 
+## 从流处理到多轮推理
+
+在事务流中，两项操作能否并行取决于它们访问哪些数据。在多轮推理中，即使两个请求之间没有数据依赖，也可能因合批而相互等待。我们研究如何区分这两类等待，并根据运行时的负载选择执行方式。
+
+- **执行优化**。MorphStream 分析操作间的时序、参数和逻辑依赖。SAGE 把检索、模型和工具调用组织成数据流图，让跨阶段的依赖关系可见。
+- **状态优化**。GRACE 通过局部预留和重平衡减少动态图重构。BriskSeed 在复用历史搜索路径前检查其有效性，避免索引变化后沿用失效信息。
+- **控制优化**。[MOStream（ICDM 2024）](contents/research_papers/2024/2024_mostream_icdm_2024.pdf) 根据数据流特征选择聚类算法组件。我们也研究如何利用 SAGE 的任务依赖和 GenNova 的运行信息，判断何时合批、何时让就绪请求先执行。
+
 ## 大模型推理
 
 课题组自主研发的 [GenNova](https://gennova.sage.org.ai/) 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 [vLLM-HUST](https://vllm-hust.sage.org.ai/)，开展 vLLM 的硬件适配、插件集成与性能评测。
 
-**BidKV** 在 KV 缓存空间不足时，根据请求效用决定抢占顺序。[SC26 议程](https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210)、[会议论文作者版](contents/research_papers/2026/2026_bidkv_sc_2026.pdf)与[中文期刊文章](https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html)。
+### BidKV · 显存受限时的请求调度
+
+多个请求共享前缀时，暂停一个请求只能释放其他请求不再引用的缓存块。BidKV 估计实际可回收的容量，再根据执行进度和历史中断次数估计恢复代价，据此决定暂停哪个请求。
+
+[SC26 议程](https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210)、[会议论文作者版](contents/research_papers/2026/2026_bidkv_sc_2026.pdf)与[中文期刊文章](https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html)。
 
 ## 在研系统 · ECPA 与 StateAxis
 
@@ -22,7 +34,7 @@ StateAxis 研究如何统一管理推理状态的所有权、连续布局、访�
 
 ### SAGE · 编排与观测
 
-以数据流组织模块化、可控制、可观测的 LLM 推理流程，连接检索、记忆、工具与模型调用。它扩展推理服务的流程组织能力。
+SAGE 将检索、记忆访问、工具调用和模型推理表示为数据流中的算子。沿着算子之间的数据依赖，可以追踪一次请求在哪个阶段等待。
 
 [公开代码](https://github.com/RIDE-Lab/SAGE) · [SAGE 论文（ICML 2026）](contents/research_papers/2026/2026_sage_icml_2026.pdf)
 
@@ -60,9 +72,7 @@ StateAxis 研究如何统一管理推理状态的所有权、连续布局、访�
 
 **ICDE 2027 Research First Round 已接收。** 持续插入与删除会使 ANNS 搜索辅助信息失效。BriskSeed 将历史成功搜索结果保存为轻量 seeds，结合按效用管理的两层存储、精确键与签名检索、轻量接受和回退策略，在线加速动态搜索。
 
-它不修改底层 ANNS 索引，也不假设特定图后端。CANDOR-Bench 的统一插件接口提供多后端评测，BriskSeed 则提供优化机制：在高更新率下改善搜索效率并保持有竞争力的召回。该工作属于持续检索与数据状态维护。
-
-[完整题录与研究摘要](contents/research_papers/2027/2027_briskseed_icde_2027.md) · 公开作者版暂未提供。
+[完整题录与研究摘要](contents/research_papers/2027/2027_briskseed_icde_2027.md)
 
 ## 应用与实验
 

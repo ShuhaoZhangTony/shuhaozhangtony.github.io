@@ -1,4 +1,6 @@
-### 大模型推理系统
+### 从流式聚类到推理调度
+
+在流式聚类中，[MOStream](contents/research_papers/2024/2024_mostream_icdm_2024.pdf) 根据数据流特征选择算法组件。在多轮推理中，我们结合 SAGE 的任务依赖和 GenNova 的运行信息，研究就绪请求应当立即执行，还是等待更多请求一起执行。
 
 课题组自主研发的 [GenNova](https://gennova.sage.org.ai/) 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 [vLLM-HUST](https://vllm-hust.sage.org.ai/)，开展 vLLM 的硬件适配、插件集成与性能评测。
 

@@ -1,7 +1,7 @@
 title: Shuhao Zhang's Homepage
-description: Shuhao Zhang is a professor at HUST. His research focuses on data-intensive systems in dynamic environments, from task execution and information reuse to online service control.
-headline: Data-intensive systems in dynamic environments
-subtitle: Task execution · Information maintenance · Online service control
+description: Shuhao Zhang is a professor at HUST. His research focuses on data-intensive systems in dynamic environments, including stateful stream processing, dynamic retrieval, and LLM inference.
+headline: Execution and service optimization in dynamic data-intensive systems
+subtitle: Execution · State · Control
 skip: Skip to content
 navigation: Main navigation
 brand: Shuhao Zhang

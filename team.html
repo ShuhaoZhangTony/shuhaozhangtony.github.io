@@ -116,18 +116,18 @@
 
         <section class="page-header">
             <h1>团队培养与合作</h1>
-            <p>围绕并行执行与状态管理，连接系统研究、工程实现与应用验证。</p>
+            <p>从有状态流处理、动态检索到大模型推理，研究系统运行中的等待与资源竞争。</p>
             <div class="meta-line">科研与工程训练 · 招生 · 研究与产业合作</div>
         </section>
 
         <article class="page-card"><h2>课题组研究</h2>
 <p>课题组研究并行执行、状态管理和大模型推理。以推理服务为例，同学可以从请求等待时间入手，分析瓶颈出在调度、缓存还是算子执行，再在 GenNova 或 vLLM-HUST 中实现改进，比较不同负载下的延迟与吞吐量。</p>
 <ul>
-<li><strong>任务执行</strong>：研究多阶段任务、并发操作和异构硬件上的执行与调度。</li>
-<li><strong>信息维护</strong>：研究动态数据、持续检索、历史结果复用和外部记忆。</li>
-<li><strong>服务调控</strong>：研究容量压力、故障恢复、状态迁移与国产平台适配。</li>
-<li><strong>系统验证</strong>：通过开源实现、真实负载和应用场景检验研究方法。</li>
+<li><strong>执行优化</strong>。给定一组事务，怎样找出可以并发执行的读写操作？</li>
+<li><strong>状态优化</strong>。索引更新后，验证一条历史搜索路径比重新搜索便宜吗？</li>
+<li><strong>控制优化</strong>。让一个请求提前开始解码，会缩短完成时间，还是把等待推迟到下一次合批？</li>
 </ul>
+<p>实验中，我们固定输入和结果要求，每次改变一个调度决策，逐请求比较排队、执行和恢复时间。</p>
 <figure class="training-figure"><img src="static/assets/img/research-engineering-closed-loop.svg" alt="科研与工程协作流程：方向指导、问题与实验设计、系统实现、质量保障以及应用反馈"><figcaption>以共同的系统实现与实验结果连接科研训练和工程训练。</figcaption></figure>
 
 <p><a href="https://intellistream.github.io/">团队主页与成员信息</a> · <a href="https://github.com/intellistream">开源组织</a> · <a href="research-engineering-closed-loop.html">科研—工程协作模式</a></p>

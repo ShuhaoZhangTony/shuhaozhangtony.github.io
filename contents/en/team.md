@@ -1,4 +1,4 @@
-We welcome **master’s students, PhD students, and long-term interns** interested in distributed systems, operating systems, computer architecture, compilers, or performance optimization. Projects include inference scheduling in GenNova, plugin development for vLLM-HUST, and dynamic retrieval.
+We welcome **master’s students, PhD students, and long-term interns** interested in distributed systems, operating systems, computer architecture, compilers, or performance optimization. Possible projects include finding parallelism in transaction streams, validating search paths after index updates, and reducing batching delays in multi-turn inference.
 
 **Applications and collaboration**. Please email [shuhao_zhang@hust.edu.cn](mailto:shuhao_zhang@hust.edu.cn) with a short description of the problem you want to work on or your application needs. Students should include a CV, relevant project experience, or links to code.
 

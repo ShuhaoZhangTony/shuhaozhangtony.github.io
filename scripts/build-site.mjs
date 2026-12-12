@@ -16,7 +16,7 @@ const standalonePages = [
     sourceMarkdown: 'contents/team-details.md',
     pageTitle: '团队培养与合作 · 张书豪',
     title: '团队培养与合作',
-    summary: '围绕并行执行与状态管理，连接系统研究、工程实现与应用验证。',
+    summary: '从有状态流处理、动态检索到大模型推理，研究系统运行中的等待与资源竞争。',
     meta: '科研与工程训练 · 招生 · 研究与产业合作'
   },
   {
@@ -95,7 +95,7 @@ function renderHomePage(config, sections, locale) {
     brand: '张书豪 <span>Shuhao Zhang</span>',
     nav: ['研究', '系统', '成果', '应用', '团队与合作', '教学'],
     headline: config['top-section-bg-text'],
-    subtitle: '任务执行 · 信息维护 · 在线服务调控',
+    subtitle: '执行优化 · 状态优化 · 控制优化',
     researchAction: '了解研究方向 ↓',
     teamAction: '招生与合作 ↗',
     portraitAlt: '张书豪教授',
@@ -114,7 +114,7 @@ function renderHomePage(config, sections, locale) {
   const alternate = english
     ? { href: 'index.html', lang: 'zh-CN', label: '中', title: '切换到中文' }
     : { href: 'en.html', lang: 'en', label: 'EN', title: 'Switch to English' };
-  const chineseTitle = '张书豪 · 动态环境下的数据密集型系统';
+  const chineseTitle = '张书豪 · 动态环境下的数据密集型系统执行与服务优化';
   return `<!DOCTYPE html>
 <html lang="${locale}">
 <head>
@@ -150,7 +150,7 @@ function renderHomePage(config, sections, locale) {
           <p class="eyebrow">HUST · SYSTEMS RESEARCH</p>
           <h1>${copy.headline}</h1>
           <p class="hero-subtitle">${copy.subtitle}</p>
-          ${english ? '' : '<p class="hero-en" lang="en">Data-intensive systems for changing tasks, evolving information, and resource-constrained services.</p>'}
+          ${english ? '' : '<p class="hero-en" lang="en">Execution and service optimization in dynamic data-intensive systems</p>'}
           <div class="hero-actions"><a class="button" href="#research">${copy.researchAction}</a><a class="button button-outline" href="#team">${copy.teamAction}</a></div>
         </div>
         <figure class="portrait"><img src="static/assets/img/me3.jpg" alt="${copy.portraitAlt}" width="280" height="340"><figcaption>${english ? 'Shuhao Zhang' : '张书豪 / Shuhao Zhang'}<br>${copy.affiliation}</figcaption></figure>
