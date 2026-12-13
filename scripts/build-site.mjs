@@ -24,8 +24,8 @@ const standalonePages = [
     outputFile: 'publications.html',
     sourceMarkdown: 'contents/publications.md',
     pageTitle: '论文档案 · 张书豪',
-    title: '论文与研究积累',
-    summary: '并行与分布式系统中的执行、状态管理与在线适应：论文题录及作者版本下载。',
+    title: '论文档案',
+    summary: '按主题浏览，或搜索题名、作者和会议。',
     meta: 'First Author 表示第一作者，Corresponding Author 表示通信作者。论文 PDF 按年份列于文末。'
   },
   {
@@ -49,8 +49,8 @@ const standalonePages = [
   {
     outputFile: 'systems.html',
     sourceMarkdown: 'contents/systems.md',
-    pageTitle: '系统建设与代表项目',
-    title: '系统建设与代表项目',
+    pageTitle: '研究系统与开源项目',
+    title: '研究系统与开源项目',
     summary: '课题组开发的推理引擎、检索系统和流处理系统。',
     meta: 'GenNova · vLLM-HUST · SAGE · MorphStream',
     errorText: '系统页面加载失败。'
@@ -99,7 +99,7 @@ function chineseCopy(config = {}) {
     researchAction: '研究方向 ↓',
     teamAction: '招生与合作 ↓',
     portraitAlt: '张书豪教授',
-    affiliation: '华中科技大学计算机科学与技术学院教授',
+    affiliation: '华中科技大学<span class="separator"> · </span><span class="department">计算机科学与技术学院教授</span>',
     sections: ['研究方向', '代表成果', '应用', '团队与合作', '近期动态', '教学与资料'],
     footer: '张书豪 · 华中科技大学',
     publicationArchive: '完整论文档案',
@@ -114,7 +114,7 @@ function siteHeader(copy, english, base = '', section = '') {
     : { href: 'en.html' + section, lang: 'en', label: 'EN', title: 'Switch to English' };
   return `<header class="site-header">
     <nav class="shell nav-row" aria-label="${copy.navigation}">
-      <a class="brand" href="${base}#page-top">${copy.brand}</a>
+      <a class="brand" href="${base}#page-top"><svg viewBox="0 0 34 32" width="31" height="30" aria-hidden="true"><path d="M5 16 17 5l12 11-12 11Z" fill="none" stroke="#39958c" stroke-width="2.5"/><path d="M5 16h24" stroke="#39958c" stroke-width="2"/><g fill="#123b47"><circle cx="5" cy="16" r="4"/><circle cx="29" cy="16" r="4"/></g><g fill="#168578"><circle cx="17" cy="5" r="4"/><circle cx="17" cy="27" r="4"/></g></svg>${copy.brand}</a>
       <div class="nav-links">
         ${navTargets.map((target, index) => `<a href="${base}${target}">${copy.nav[index]}</a>`).join('\n        ')}
       </div>
@@ -152,25 +152,23 @@ function renderHomePage(config, sections, locale) {
   <a class="skip-link" href="#home">${copy.skip}</a>
   ${siteHeader(copy, english)}
   <main>
-    <section class="hero">
-      <div class="shell hero-grid">
-        <div>
-
-          <h1>${copy.headline}</h1>
-          <p class="hero-subtitle">${copy.subtitle}</p>
-          <div class="hero-actions"><a class="button" href="#research">${copy.researchAction}</a><a class="button button-outline" href="#team">${copy.teamAction}</a></div>
+    <section class="profile" id="home">
+      <div class="shell profile-inner">
+        <div class="identity">
+          <h1>${english ? 'Shuhao Zhang <span lang="zh-CN">张书豪</span>' : '张书豪 <span lang="en">Shuhao Zhang</span>'}</h1>
+          <p>${copy.affiliation}</p>
         </div>
-        <figure class="portrait"><img src="static/assets/img/me3.jpg" alt="${copy.portraitAlt}" width="280" height="340"><figcaption>${english ? 'Shuhao Zhang' : '张书豪 / Shuhao Zhang'}<br>${copy.affiliation}</figcaption></figure>
+        <div class="bio">${sections.home}</div>
+        <img class="headshot" src="static/assets/img/me3.jpg" alt="${copy.portraitAlt}" width="413" height="591">
       </div>
     </section>
-    <section class="shell overview" id="home">
-      ${sections.home}
+    <section class="shell overview landing">
       <div id="research">
-        <h2>${english ? 'When does a faster step shorten the whole task?' : '局部加速，能让整项任务更快完成吗？'}</h2>
+        <div class="heading"><h2>${english ? 'Does a faster step mean a faster task?' : '局部加速，整体更快吗？'}</h2><a href="publications.html">${english ? 'All publications' : '全部论文'} →</a></div>
         ${illustrate(sections.highlights, english)}
         ${sections.research}
       </div>
-      <div id="systems"><h2>${copy.nav[2]}</h2>${projects(english)}${sections.projects}</div>
+      <div id="systems"><div class="heading"><h2>${copy.nav[2]}</h2>${sections.projects}</div>${projects(english)}</div>
       <section class="duo"><div id="applications"><h2>${copy.sections[2]}</h2>${sections.applications}</div>
       <div id="team"><h2>${copy.sections[3]}</h2>${sections.team}</div></section>
       <section class="duo"><div id="news"><h2>${copy.sections[4]}</h2>${sections.news}</div>
@@ -200,12 +198,12 @@ function renderStandalonePage(page) {
   ${siteHeader(copy, false, 'index.html', section)}
   <main id="content">
     <header class="hero subhero"><div class="shell">
+      <a class="back" href="index.html${section}">← 返回主页</a>
       <h1>${page.title}</h1>
       <p>${page.summary}</p>
+${section === '#publications' || section === '#resources' ? `<p class="meta-line">${page.meta}</p>` : ''}
     </div></header>
     <article class="shell overview detail">
-      <a href="index.html${section}">← 返回主页</a>
-      <p class="meta-line">${page.meta}</p>
       ${layout(page)}
     </article>
   </main>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>系统建设与代表项目</title>
+  <title>研究系统与开源项目</title>
   <link rel="icon" href="static/assets/img/photo.png">
   <link rel="stylesheet" href="static/css/home.css">
 </head>
@@ -11,7 +11,7 @@
   <a class="skip-link" href="#content">跳到正文</a>
   <header class="site-header">
     <nav class="shell nav-row" aria-label="主导航">
-      <a class="brand" href="index.html#page-top">张书豪 <span>Shuhao Zhang</span></a>
+      <a class="brand" href="index.html#page-top"><svg viewBox="0 0 34 32" width="31" height="30" aria-hidden="true"><path d="M5 16 17 5l12 11-12 11Z" fill="none" stroke="#39958c" stroke-width="2.5"/><path d="M5 16h24" stroke="#39958c" stroke-width="2"/><g fill="#123b47"><circle cx="5" cy="16" r="4"/><circle cx="29" cy="16" r="4"/></g><g fill="#168578"><circle cx="17" cy="5" r="4"/><circle cx="17" cy="27" r="4"/></g></svg>张书豪 <span>Shuhao Zhang</span></a>
       <div class="nav-links">
         <a href="index.html#research">研究</a>
         <a href="index.html#publications">成果</a>
@@ -25,12 +25,12 @@
   </header>
   <main id="content">
     <header class="hero subhero"><div class="shell">
-      <h1>系统建设与代表项目</h1>
+      <a class="back" href="index.html#systems">← 返回主页</a>
+      <h1>研究系统与开源项目</h1>
       <p>课题组开发的推理引擎、检索系统和流处理系统。</p>
+
     </div></header>
     <article class="shell overview detail">
-      <a href="index.html#systems">← 返回主页</a>
-      <p class="meta-line">GenNova · vLLM-HUST · SAGE · MorphStream</p>
       <div class="reader"><aside><nav aria-label="本页目录"><a href="#part-0">从流处理到多轮推理</a><a href="#part-1">大模型推理</a><a href="#part-2">在研系统 · ECPA 与 StateAxis</a><a href="#part-3">推理工作流、外部记忆与动态检索</a><a href="#part-4">应用与实验</a><a href="#part-5">共享状态的并发、迁移与恢复</a><a href="#part-6">硬件感知执行与流处理</a><a href="#part-7">延伸阅读</a></nav></aside><div><section id="part-0"><h2>从流处理到多轮推理</h2>
 <p>在事务流中，两项操作能否并行取决于它们访问哪些数据。在多轮推理中，即使两个请求之间没有数据依赖，也可能因合批而相互等待。我们研究如何区分这两类等待，并根据运行时的负载选择执行方式。</p>
 <div class="panels">

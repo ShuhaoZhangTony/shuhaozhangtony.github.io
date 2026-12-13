@@ -2,7 +2,7 @@
 
 ## 研究脉络
 
-早期的 BriskStream 和 MorphStream 研究多核处理器上的数据访问与并发执行。随后，我们把研究范围从一次计算中的操作依赖扩展到连续计算之间的状态复用。GRACE 和 BriskSeed 分别研究图结构更新与历史搜索复用。在多用户推理服务中，BidKV 进一步考虑一个请求释放缓存后，其他请求能提前多久运行，以及原请求恢复时要付出多少代价。
+从 BriskStream、MorphStream 的并发执行，到 GRACE、BriskSeed 的状态维护与复用，再到 BidKV 的推理调度，我们研究如何减少整项任务的等待时间。
 
 [系统架构与代表成果](systems.html) · [返回首页](index.html#publications)
 

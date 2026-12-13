@@ -1,1 +1,1 @@
-**Next steps** · We are studying how batching and cache eviction affect the time to complete a multi-turn task in SAGE and GenNova.
+**Current work** · We use SAGE and GenNova to trace how batching and cache eviction affect multi-turn inference time.
