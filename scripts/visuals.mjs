@@ -82,3 +82,34 @@ export function layout(page) {
   }).join('');
   return `<div class="reader"><aside>${search}<nav aria-label="本页目录">${links}</nav></aside><div>${body}</div></div>`+(papers?'<script src="static/js/papers.js" defer></script>':'');
 }
+
+// A family of cubic curves around the portrait, with markers on selected paths.
+export function streams() {
+  const lines = Array.from({length:36},(_,i)=>{
+    const y=90+i*8;
+    const d=`M0 ${y} C220 ${y+204} 240 ${-150+i*10} 422 ${135+i*5} S700 ${420-i*13} 980 ${-30+i*11}`;
+    return `<path d="${d}" stroke="${i%9===0?'#aaf6e6':'#65c8c2'}" opacity="${i % 9 === 0 ? .56 : .21}" stroke-width="${i%9===0?1.3:.8}"/>`+
+      (i%6===0?`<path d="${d}" stroke="${i%12===0?'#ffca83':'#8bf4e1'}" stroke-width="4" stroke-linecap="round" stroke-dasharray=".1 ${91+i}" stroke-dashoffset="${-i*5}"/>`:'');
+  }).join('');
+  return `<svg class="streams" viewBox="0 0 980 460" preserveAspectRatio="none" aria-hidden="true" fill="none">${lines}</svg>`;
+}
+
+export function lab(en) {
+  const t=(zh,english)=>en?english:zh;
+  return `<section class="experiment" id="experiment">
+    <div><div class="rubric">${t('调度实验 · 教学示例','Scheduling demo · Illustrative model')}</div>
+      <h2>${t('等工具返回时，要释放缓存吗？','Should we free the cache during a tool call?')}</h2>
+      <p>${t('显存只够一个请求。A 等工具返回需 4 秒，之后还要运行 2 秒。B 只需 3 秒。释放缓存能让 B 先跑，但 A 恢复时需要重算。','Only one request fits in memory. A waits 4 seconds for a tool, then runs for 2 seconds. B needs 3 seconds. Freeing the cache lets B run now, but A must redo work when it resumes.')}</p>
+      <p>${t('重算需要多久时，两种策略的总用时相同？','At what recomputation cost do the two schedules tie?')}</p>
+      <a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">${t('相关论文','Related paper')} · BidKV / SC 2026 ↗</a>
+    </div>
+    <div class="bench">
+      <label for="cost">${t('A 的重算时间','Recomputation for A')} <output id="cost-label" for="cost">1 s</output></label>
+      <input type="range" min="0" max="6" step="1" value="1" id="cost">
+      <div class="run"><b>${t('保留','Keep')}</b><div class="track"><i class="idle" style="flex:4"></i><i class="job-a"></i><i class="job-b"></i><i style="flex:3"></i></div><span>9 s</span></div>
+      <div class="run"><b>${t('释放','Free')}</b><div class="track"><i class="job-b"></i><i class="idle" style="flex:1"></i><i id="redo"></i><i class="job-a"></i><i id="rest"></i></div><span id="finish">7 s</span></div>
+      <div class="keys"><span>${t('空闲','Idle')}</span><span>A</span><span>B</span><span>${t('重算','Recompute')}</span></div>
+      <div role="status" id="outcome">${t('释放缓存，总用时缩短 2 秒。','Freeing the cache saves 2 seconds overall.')}</div>
+    </div>
+  </section><script src="static/js/schedule.js" defer></script>`;
+}

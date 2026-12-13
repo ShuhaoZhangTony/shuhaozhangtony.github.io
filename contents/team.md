@@ -1,3 +1,7 @@
-招收硕士生、博士生和长期实习生。来信请附简历或项目链接。[shuhao_zhang@hust.edu.cn](mailto:shuhao_zhang@hust.edu.cn)
+招收硕士生、博士生和长期实习生。你可以在 [GenNova](https://gennova.sage.org.ai/) 里改调度器，在 [SAGE](https://github.com/RIDE-Lab/SAGE) 里追踪一次推理，或用 [BriskSeed](contents/research_papers/2027/2027_briskseed_icde_2027.md) 研究索引更新后的路径复用。
 
-[培养模式与合作详情](team.html) · [团队与成员](https://intellistream.github.io/)
+来信附上简历或代码链接，聊聊你最想解决的一个问题。
+
+[shuhao_zhang@hust.edu.cn](mailto:shuhao_zhang@hust.edu.cn)
+
+[培养与合作](team.html) · [团队成员](https://intellistream.github.io/)

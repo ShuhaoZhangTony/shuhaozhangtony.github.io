@@ -1,4 +1,4 @@
-import { illustrate, projects, layout } from './visuals.mjs';
+import { illustrate, projects, layout, lab, streams } from './visuals.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -153,24 +153,30 @@ function renderHomePage(config, sections, locale) {
   ${siteHeader(copy, english)}
   <main>
     <section class="profile" id="home">
+      ${streams()}
       <div class="shell profile-inner">
         <div class="identity">
+          <div class="field">HUST <i></i> DATA-INTENSIVE SYSTEMS</div>
           <h1>${english ? 'Shuhao Zhang <span lang="zh-CN">张书豪</span>' : '张书豪 <span lang="en">Shuhao Zhang</span>'}</h1>
           <p>${copy.affiliation}</p>
         </div>
-        <div class="bio">${sections.home}</div>
+        <div class="bio">${sections.home}
+          <div class="actions"><a href="#team">${english ? 'Join the group' : '加入课题组'} <span>↓</span></a><a href="#experiment">${english ? 'Try the scheduling demo' : '体验调度实验'} <span>↘</span></a></div>
+        </div>
         <img class="headshot" src="static/assets/img/me3.jpg" alt="${copy.portraitAlt}" width="413" height="591">
       </div>
     </section>
     <section class="shell overview landing">
       <div id="research">
+        <div class="rubric">${english ? 'Research' : '研究方向'}</div>
         <div class="heading"><h2>${english ? 'Does a faster step mean a faster task?' : '局部加速，整体更快吗？'}</h2><a href="publications.html">${english ? 'All publications' : '全部论文'} →</a></div>
         ${illustrate(sections.highlights, english)}
         ${sections.research}
       </div>
+      ${lab(english)}
       <div id="systems"><div class="heading"><h2>${copy.nav[2]}</h2>${sections.projects}</div>${projects(english)}</div>
       <section class="duo"><div id="applications"><h2>${copy.sections[2]}</h2>${sections.applications}</div>
-      <div id="team"><h2>${copy.sections[3]}</h2>${sections.team}</div></section>
+      <div id="team"><h2>${english ? 'Join the group' : '加入课题组'}</h2>${sections.team}</div></section>
       <section class="duo"><div id="news"><h2>${copy.sections[4]}</h2>${sections.news}</div>
       <div id="resources"><h2>${copy.sections[5]}</h2>${sections.resources}</div></section>
     </section>
