@@ -1,3 +1,3 @@
-We study how knowledge updates affect the quality and speed of answers in a faculty digital twin. We also study real-time data processing for industrial fault diagnosis.
-
-[Try the faculty digital twin ↗](https://twin.sage.org.ai/) · [Paper on real-time industrial fault diagnosis](contents/research_papers/2025/2025_srtfd_icde_2025.pdf)
+- [Twin ↗](https://twin.sage.org.ai/) Ask my digital twin about research and admissions.
+- [Workstation ↗](https://ws.sage.org.ai/) Run inference and check model status.
+- [Auto-Research ↗](https://workbench.sage.org.ai/) Read inference performance reports. [Code](https://github.com/intellistream/auto-research-report)

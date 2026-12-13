@@ -210,3 +210,7 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
  .cards .sheet[open] .diagram { grid-column:1/-1; grid-row:4; margin:14px auto 0; }
  .landing #research { padding-top:4px; }
 }
+
+#applications li { padding-left:9em; color:var(--muted); font-size:15px; }
+#applications li > a:first-child { display:inline-block; width:9em; margin-left:-9em; font-weight:650; }
+@media (max-width:480px) { #applications li { padding-left:0; } #applications li > a:first-child { display:block; margin-left:0; } }

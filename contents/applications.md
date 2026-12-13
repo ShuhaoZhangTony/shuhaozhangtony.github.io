@@ -1,3 +1,3 @@
-我们通过教师数字分身研究知识更新对问答质量和响应时间的影响，也在工业故障诊断中研究实时数据处理。
-
-[体验教师数字分身 ↗](https://twin.sage.org.ai/) · [工业实时故障诊断论文](contents/research_papers/2025/2025_srtfd_icde_2025.pdf)
+- [Twin ↗](https://twin.sage.org.ai/) 与我的学术分身聊研究和招生
+- [Workstation ↗](https://ws.sage.org.ai/) 体验模型推理，查看运行状态
+- [Auto-Research ↗](https://workbench.sage.org.ai/) 阅读推理性能研报 · [源码](https://github.com/intellistream/auto-research-report)
