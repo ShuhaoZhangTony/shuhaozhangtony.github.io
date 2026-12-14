@@ -127,6 +127,35 @@ function siteFooter(copy) {
   return `<footer class="site-footer"><div class="shell"><p>${copy.footer}</p><a href="mailto:shuhao_zhang@hust.edu.cn">Email</a> · <a href="https://github.com/intellistream">GitHub</a> · <a href="publications.html">${copy.publicationArchive}</a> · <a href="#page-top">${copy.backToTop}</a></div></footer>`;
 }
 
+function labChannels(english) {
+  const name = '小张的AI实验室';
+  const qr = 'static/assets/img/wechat.jpg';
+  const alt = english ? 'WeChat QR code for ' + name : name + '公众号二维码';
+  return `<section class="lab-channels" aria-labelledby="channels-title">
+        <div>
+          <span class="lab-label">${english ? 'WECHAT · IN CHINESE' : '微信公众号'}</span>
+          <h2 id="channels-title">${name}</h2>
+          <p>${english ? 'AI systems research, paper discussions and experimental methods.' : 'AI 系统前沿、顶会论文精读与科研方法。'}</p>
+          <div class="lab-links">
+            <a href="https://mp.weixin.qq.com/s/Sr2_Mna8Z1H0sKzcTelv9A">${english ? 'Read on WeChat' : '读公众号文章'} ↗</a>
+            <a href="https://www.zhihu.com/people/shuhao-zhang---87/posts"><b aria-hidden="true">知</b>${english ? 'Zhihu' : '知乎'} ↗</a>
+            <a href="https://space.bilibili.com/1328616"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="15" rx="4"/><path d="m7 2 4 4m6-4-4 4M8 12v3m8-3v3"/></svg>${english ? 'Bilibili' : 'B 站'} ↗</a>
+          </div>
+        </div>
+        <button class="lab-qr" type="button" popovertarget="wechat-qr" aria-label="${english ? 'Enlarge WeChat QR code' : '放大公众号二维码'}">
+          <img width="129" height="129" src="${qr}" alt="${alt}">
+          <span>${english ? 'Scan or tap to enlarge' : '扫码关注 · 点击放大'}</span>
+        </button>
+        <aside popover id="wechat-qr">
+          <strong>${name}</strong>
+          <img width="258" height="258" src="${qr}" alt="${alt}">
+          <p>${english ? 'Scan or long-press in WeChat' : '微信扫码或在微信内长按识别'}</p>
+          <button type="button" popovertarget="wechat-qr" popovertargetaction="hide">${english ? 'Close' : '关闭'}</button>
+        </aside>
+      </section>`;
+}
+
+
 function renderHomePage(config, sections, locale) {
   const english = locale === 'en';
   const copy = english ? config : chineseCopy(config);
@@ -179,6 +208,7 @@ function renderHomePage(config, sections, locale) {
       <div id="team"><h2>${english ? 'Join the group' : '加入课题组'}</h2>${sections.team}</div></section>
       <section class="duo"><div id="news"><h2>${copy.sections[4]}</h2>${sections.news}</div>
       <div id="resources"><h2>${copy.sections[5]}</h2>${sections.resources}</div></section>
+      ${labChannels(english)}
     </section>
   </main>
   ${siteFooter(copy)}
