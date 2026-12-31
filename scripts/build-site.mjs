@@ -1,3 +1,4 @@
+import { inferencePage } from './inference.mjs';
 import { illustrate, projects, layout, lab, streams } from './visuals.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -125,7 +126,7 @@ function siteHeader(copy, english, base = '', section = '') {
 }
 
 function siteFooter(copy) {
-  return `<footer class="site-footer"><div class="shell"><p>${copy.footer}</p><a href="mailto:shuhao_zhang@hust.edu.cn">Email</a> · <a href="https://github.com/intellistream">GitHub</a> · <a href="publications.html">${copy.publicationArchive}</a> · <a href="#page-top">${copy.backToTop}</a></div></footer>`;
+  return `<footer class="site-footer"><div class="shell"><p>${copy.footer}</p><a href="${copy.footer.startsWith('Shuhao') ? 'llm-inference/en/' : 'llm-inference/'}">${copy.footer.startsWith('Shuhao') ? 'LLM Inference Systems' : '大模型推理系统'}</a> · <a href="mailto:shuhao_zhang@hust.edu.cn">Email</a> · <a href="https://github.com/intellistream">GitHub</a> · <a href="publications.html">${copy.publicationArchive}</a> · <a href="#page-top">${copy.backToTop}</a></div></footer>`;
 }
 
 function labChannels(english) {
@@ -167,11 +168,12 @@ function researchMetadata(file) {
   const url = absolute(file);
   const home = ['index.html', 'en.html'].includes(file);
   const team = file === 'team.html';
-  const inference = team || file === 'systems.html';
+  const topic = file.startsWith('llm-inference/');
+  const inference = team || file === 'systems.html' || topic;
   const publications = file === 'publications.html';
   const page = {
     '@type': 'WebPage', '@id': url + '#page', url,
-    inLanguage: file === 'en.html' ? 'en' : 'zh-CN',
+    inLanguage: file === 'en.html' || file.endsWith('/en/') ? 'en' : 'zh-CN',
     mainEntity: link(home || publications ? personId : groupId)
   };
   const graph = [page, {
@@ -185,6 +187,7 @@ function researchMetadata(file) {
     name: '华中科技大学计算机科学与技术学院张书豪课题组',
     alternateName: ['Shuhao Zhang Research Group', '华中科技大学张书豪课题组'],
     member: link(personId),
+    mainEntityOfPage: [site + 'llm-inference/', site + 'llm-inference/en/'],
     parentOrganization: {
       '@type': 'ResearchOrganization', name: '集群与网格计算湖北省重点实验室',
       alternateName: ['CGCL', 'Cluster and Grid Computing Lab'], url: 'https://grid.hust.edu.cn/',
@@ -195,6 +198,10 @@ function researchMetadata(file) {
     }
   }];
 
+  if (topic) {
+    page.name = page.inLanguage === 'en' ? 'LLM Inference Systems at HUST' : '华中科技大学张书豪课题组 · 大模型推理系统';
+    page.about = ['LLM inference systems', 'KV cache scheduling', 'MoE expert offloading'].map(name => ({ '@type': 'Thing', name }));
+  }
   const mentions = [];
   if (home || inference) {
     mentions.push(
@@ -341,8 +348,24 @@ async function build() {
     { locale: 'zh-CN', directory: 'contents', outputFile: 'index.html' },
     { locale: 'en', directory: 'contents/en', outputFile: 'en.html' }
   ];
+  const topicPages = ['llm-inference/', 'llm-inference/en/'];
+  for (const dir of topicPages) {
+    const en = dir.endsWith('/en/');
+    const md = await readText(en ? 'contents/en/inference.md' : 'contents/inference.md');
+    const sections = Object.fromEntries(md.trim().split(/^## /m).filter(Boolean).map(part => {
+      const [id, ...content] = part.split('\n');
+      return [id.trim(), renderMarkdown(content.join('\n').trim())];
+    }));
+    for (const section of ['introduction','native','open','bid','latch','flow','people','join']) {
+      if (!sections[section]) throw new Error('Missing ' + dir + section);
+    }
+    const dest = path.join(rootDir, dir);
+    await fs.mkdir(dest, { recursive: true });
+    await fs.writeFile(path.join(dest, 'index.html'), inferencePage(en, sections, researchMetadata(dir)), 'utf8');
+  }
+
   const urls = [...homepages, ...standalonePages].map(({ outputFile }) => absolute(outputFile));
-  urls.push(absolute('research-engineering-closed-loop.html'));
+  urls.push(...topicPages.map(absolute), absolute('research-engineering-closed-loop.html'));
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

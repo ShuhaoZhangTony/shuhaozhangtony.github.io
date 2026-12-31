@@ -4,6 +4,8 @@
 
 华中科技大学计算机科学与技术学院张书豪课题组依托[集群与网格计算湖北省重点实验室（CGCL）](https://grid.hust.edu.cn/sysgk/zzjg.htm)。我们研究并行执行、状态管理和大模型推理，开发了面向昇腾处理器的推理引擎 [GenNova](https://gennova.sage.org.ai/)，并与开源社区共同维护 [vLLM-HUST](https://vllm-hust.sage.org.ai/)。
 
+[大模型推理系统专题主页 →](llm-inference/) · [LLM Inference Systems at HUST →](llm-inference/en/)
+
 The **Shuhao Zhang Research Group** at Huazhong University of Science and Technology (HUST) works on LLM inference at the Cluster and Grid Computing Lab (CGCL). We develop GenNova and co-maintain vLLM-HUST. Our projects include BidKV for KV cache scheduling and LatchMoE for MoE expert offloading.
 
 <h3 id="bidkv">BidKV · KV 缓存不足时，先暂停哪个请求？</h3>

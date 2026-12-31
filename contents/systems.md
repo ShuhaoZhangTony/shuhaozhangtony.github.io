@@ -8,7 +8,9 @@
 - **状态优化**。GRACE 通过局部预留和重平衡减少动态图重构。BriskSeed 在复用历史搜索路径前检查其有效性，避免索引变化后沿用失效信息。
 - **控制优化**。[MOStream（ICDM 2024）](contents/research_papers/2024/2024_mostream_icdm_2024.pdf) 根据数据流特征选择聚类算法组件。我们也研究如何利用 SAGE 的任务依赖和 GenNova 的运行信息，判断何时合批、何时让就绪请求先执行。
 
-## 大模型推理
+## 大模型推理系统
+
+[大模型推理系统专题主页](llm-inference/) · [研究项目](llm-inference/#research) · [代表论文](llm-inference/#papers)
 
 [华中科技大学张书豪课题组](team.html#research-group)自主研发的 [GenNova](https://gennova.sage.org.ai/) 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 [vLLM-HUST](https://vllm-hust.sage.org.ai/)，开展 vLLM 的硬件适配、插件集成与性能评测。
 

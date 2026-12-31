@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LLM Inference Systems | Shuhao Zhang Research Group · HUST, China</title>
+  <meta name="description" content="The Shuhao Zhang Research Group at HUST, Wuhan, China studies LLM serving, KV cache scheduling and MoE expert offloading. Explore our engines, papers and openings.">
+  <meta name="author" content="Shuhao Zhang Research Group">
+  <meta name="theme-color" content="#f6faf8">
+  <link rel="canonical" href="https://me.sage.org.ai/llm-inference/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://me.sage.org.ai/llm-inference/">
+  <link rel="alternate" hreflang="en" href="https://me.sage.org.ai/llm-inference/en/">
+  <link rel="alternate" hreflang="x-default" href="https://me.sage.org.ai/llm-inference/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LLM Inference Systems | Shuhao Zhang Research Group · HUST, China">
+  <meta property="og:description" content="The Shuhao Zhang Research Group at HUST, Wuhan, China studies LLM serving, KV cache scheduling and MoE expert offloading. Explore our engines, papers and openings.">
+  <meta property="og:url" content="https://me.sage.org.ai/llm-inference/en/">
+  <meta property="og:locale" content="en_US">
+  <link rel="stylesheet" href="../../static/inference/site.css">
+  <link rel="icon" href="../../static/inference/icon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://me.sage.org.ai/llm-inference/en/#page","url":"https://me.sage.org.ai/llm-inference/en/","inLanguage":"en","mainEntity":{"@id":"https://me.sage.org.ai/team.html#research-group"},"name":"LLM Inference Systems at HUST","about":[{"@type":"Thing","name":"LLM inference systems"},{"@type":"Thing","name":"KV cache scheduling"},{"@type":"Thing","name":"MoE expert offloading"}],"mentions":[{"@id":"https://gennova.sage.org.ai/#software"},{"@id":"https://vllm-hust.sage.org.ai/#software"},{"@id":"https://me.sage.org.ai/team.html#bidkv"},{"@id":"https://me.sage.org.ai/team.html#latchmoe"}]},{"@type":"Person","@id":"https://me.sage.org.ai/#shuhao-zhang","name":"Shuhao Zhang","alternateName":"张书豪","jobTitle":"Professor","url":"https://me.sage.org.ai/","sameAs":["https://orcid.org/0000-0002-9927-6925","https://github.com/ShuhaoZhangTony","http://faculty.hust.edu.cn/ZHANG_SHUHAO/zh_CN/index.htm"],"affiliation":{"@id":"https://me.sage.org.ai/team.html#research-group"},"worksFor":{"@id":"https://www.hust.edu.cn/"}},{"@type":"ResearchOrganization","@id":"https://me.sage.org.ai/team.html#research-group","url":"https://me.sage.org.ai/team.html","name":"华中科技大学计算机科学与技术学院张书豪课题组","alternateName":["Shuhao Zhang Research Group","华中科技大学张书豪课题组"],"member":{"@id":"https://me.sage.org.ai/#shuhao-zhang"},"mainEntityOfPage":["https://me.sage.org.ai/llm-inference/","https://me.sage.org.ai/llm-inference/en/"],"parentOrganization":{"@type":"ResearchOrganization","name":"集群与网格计算湖北省重点实验室","alternateName":["CGCL","Cluster and Grid Computing Lab"],"url":"https://grid.hust.edu.cn/","parentOrganization":{"@type":"CollegeOrUniversity","@id":"https://www.hust.edu.cn/","name":"Huazhong University of Science and Technology","alternateName":["华中科技大学","HUST"]}}},{"@type":"SoftwareSourceCode","@id":"https://gennova.sage.org.ai/#software","name":"GenNova","url":"https://gennova.sage.org.ai/","creator":{"@id":"https://me.sage.org.ai/team.html#research-group"}},{"@type":"SoftwareSourceCode","@id":"https://vllm-hust.sage.org.ai/#software","name":"vLLM-HUST","url":"https://vllm-hust.sage.org.ai/","codeRepository":"https://github.com/vLLM-HUST/vllm-hust","maintainer":{"@id":"https://me.sage.org.ai/team.html#research-group"}},{"@type":"ScholarlyArticle","@id":"https://me.sage.org.ai/team.html#bidkv","name":"BidKV: Utility-Guided Preemption Scheduling for KV-Pressure LLM Serving","alternateName":"BidKV","url":"https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210","author":[{"@type":"Person","name":"Yanbo Chen"},{"@type":"Person","name":"Mingqi Wang"},{"@id":"https://me.sage.org.ai/#shuhao-zhang"},{"@type":"Person","name":"Xiaofei Liao"},{"@type":"Person","name":"Hai Jin"}],"isPartOf":{"@type":"CreativeWork","name":"Proceedings of SC 2026"},"associatedMedia":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://me.sage.org.ai/contents/research_papers/2026/2026_bidkv_sc_2026.pdf"}},{"@type":"Project","@id":"https://me.sage.org.ai/team.html#latchmoe","name":"LatchMoE","url":"https://me.sage.org.ai/team.html#latchmoe","parentOrganization":{"@id":"https://me.sage.org.ai/team.html#research-group"},"description":"MoE expert offloading and caching for memory-constrained inference.","subjectOf":{"@type":"WebPage","url":"https://github.com/Li-changwu/LatchMoE-GPU"}}]}</script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to main content</a>
+<header class="mast"><div class="wrap bar">
+  <a href="#top" class="brand"><svg aria-hidden="true" viewBox="0 0 44 44" width="44" height="44"><path d="M2 13 22 3l20 10-20 10Z" fill="#118672"/><path d="m2 19 20 10 20-10v6L22 35 2 25Z" fill="#143e42"/><path d="M2 30 22 40v4L2 34Z" fill="#143e42"/><path d="m14 13 8-4 8 4-8 4Z" fill="#fcfffa"/><path d="m27 37 15-7v4l-15 7Z" fill="#dd6f29"/></svg><span>Shuhao Zhang Research Group<small>HUST &nbsp;/&nbsp; CGCL</small></span></a>
+  <nav aria-label="Main"><a href="#systems">Systems</a><a href="#research">Research</a><a href="#papers">Papers</a><a href="#team">People & openings</a></nav>
+  <a class="lang" href="../" hreflang="zh-CN" lang="zh-CN">中文 ↗</a>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap lead">
+  <div class="intro">
+    <div class="kicker">Huazhong University of Science and Technology</div>
+    <h1>LLM Inference<br>Systems</h1>
+    <div class="subtitle" lang="zh-CN">华中科技大学 · 张书豪课题组</div>
+    <p>The <a href="../../team.html#research-group">Shuhao Zhang Research Group</a> studies LLM inference systems at Huazhong University of Science and Technology (HUST) in Wuhan, China. Based in the <a href="https://grid.hust.edu.cn/sysgk/zzjg.htm">Cluster and Grid Computing Lab (CGCL)</a>, we work on request scheduling, memory management and inference on Ascend processors.</p>
+
+    <div class="cta"><a class="primary" href="#research">Explore our work <span>↓</span></a><a href="#team">Join or collaborate <span>↘</span></a></div>
+  </div>
+  <figure><svg class="machine" viewBox="0 0 580 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-title">
+    <title id="fig-title">Shared and request-specific blocks in a KV cache</title>
+    <defs>
+      <linearGradient id="mint" x2="1" y2="1"><stop stop-color="#a7e9d4"/><stop offset="1" stop-color="#43bd9d"/></linearGradient>
+      <linearGradient id="ice" x2="1" y2="1"><stop stop-color="#f8fffd"/><stop offset="1" stop-color="#d4e9e6"/></linearGradient>
+      <linearGradient id="deep" x2="1" y2="1"><stop stop-color="#2e7173"/><stop offset="1" stop-color="#0f444f"/></linearGradient>
+      <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffdc91"/><stop offset="1" stop-color="#ff964e"/></linearGradient>
+      <filter id="blur" x="-50%" y="-60%" width="200%" height="230%"><feGaussianBlur stdDeviation="12"/></filter>
+    </defs>
+    <g fill="none" stroke="#9abbb5" stroke-width=".9" opacity=".6"><path d="M311.8,148.4 L31.19999999999999,282.6 M284.2,148.4 L564.8,282.6"/><path d="M334.8,159.4 L54.20000000000002,293.6 M261.2,159.4 L541.8,293.6"/><path d="M357.8,170.4 L77.20000000000002,304.6 M238.2,170.4 L518.8,304.6"/><path d="M380.8,181.4 L100.20000000000002,315.6 M215.2,181.4 L495.79999999999995,315.6"/><path d="M403.8,192.4 L123.20000000000002,326.6 M192.2,192.4 L472.79999999999995,326.6"/><path d="M426.79999999999995,203.4 L146.20000000000002,337.6 M169.20000000000002,203.4 L449.79999999999995,337.6"/><path d="M449.79999999999995,214.4 L169.20000000000002,348.6 M146.20000000000002,214.4 L426.79999999999995,348.6"/><path d="M472.79999999999995,225.4 L192.2,359.6 M123.20000000000002,225.4 L403.8,359.6"/><path d="M495.79999999999995,236.4 L215.2,370.6 M100.20000000000002,236.4 L380.8,370.6"/><path d="M518.8,247.4 L238.20000000000002,381.6 M77.20000000000002,247.4 L357.8,381.6"/><path d="M541.8,258.4 L261.2,392.6 M54.20000000000002,258.4 L334.8,392.6"/><path d="M564.8,269.4 L284.2,403.6 M31.19999999999999,269.4 L311.8,403.6"/></g><g filter="url(#blur)" opacity=".22"><path d="M505,285 L505,288 298,387 298,384 Z" fill="#064d45"/>
+    <path d="M91,285 L91,288 298,387 298,384 Z" fill="#064d45"/>
+    <path d="M298,186 L505,285 298,384 91,285 Z" fill="#064d45"/></g><path d="M509.6,262 L509.6,276 298,377.2 298,363.2 Z" fill="#052e36"/>
+    <path d="M86.4,262 L86.4,276 298,377.2 298,363.2 Z" fill="#124855"/>
+    <path d="M298,160.8 L509.6,262 298,363.2 86.4,262 Z" fill="url(#deep)"/><path d="M93.99000000000001,271.85 L102.5,275.91999999999996" stroke="#98ffda" stroke-width="2.6"/><path d="M116.99000000000001,282.85 L125.5,286.91999999999996" stroke="#98ffda" stroke-width="2.6"/><path d="M139.99,293.85 L148.5,297.91999999999996" stroke="#98ffda" stroke-width="2.6"/><path d="M162.99,304.85 L171.5,308.91999999999996" stroke="#98ffda" stroke-width="2.6"/><path d="M185.99,315.85 L194.5,319.91999999999996" stroke="#98ffda" stroke-width="2.6"/><path d="M208.99,326.85 L217.5,330.91999999999996" stroke="#98ffda" stroke-width="2.6"/><path d="M231.99,337.85 L240.50000000000003,341.91999999999996" stroke="#98ffda" stroke-width="2.6"/><path d="M254.99,348.85 L263.5,352.91999999999996" stroke="#98ffda" stroke-width="2.6"/><path d="M277.99,359.85 L286.5,363.91999999999996" stroke="#98ffda" stroke-width="2.6"/><g stroke="#a1e0cf" fill="none" stroke-width="1.1" opacity=".85"><path d="M298,252.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M321,263.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M344,274.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M367,285.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M390,296.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M275,263.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M298,274.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M321,285.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M344,296.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M367,307.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M252,274.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M275,285.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M298,296.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M321,307.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M344,318.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M229,285.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M252,296.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M275,307.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M298,318.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M321,329.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M206,296.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M229,307.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M252.00000000000003,318.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M275,329.64l17 8.1 -17 8.1 -17 -8.1Z"/><path d="M298,340.64l17 8.1 -17 8.1 -17 -8.1Z"/></g><path d="M91,187v72 M505,187v72" stroke="#69a89e" stroke-dasharray="2 4" fill="none"/><path d="M160,220v72 M436,220v72" stroke="#69a89e" stroke-dasharray="2 4" fill="none"/><path d="M229,253v72 M367,253v72" stroke="#69a89e" stroke-dasharray="2 4" fill="none"/><path d="M298,286v72 M298,286v72" stroke="#69a89e" stroke-dasharray="2 4" fill="none"/><g opacity=".94"><path d="M505,221 L505,226 298,325 298,320 Z" fill="#6aa8a3"/>
+    <path d="M91,221 L91,226 298,325 298,320 Z" fill="#7bbcb2"/>
+    <path d="M298,122 L505,221 298,320 91,221 Z" fill="#c0e4df"/></g><path d="M298,122l-207 99 M298,122l207 99" stroke="#54978e" stroke-width=".8" opacity=".75"/><path d="M321,133l-207 99 M275,133l207 99" stroke="#54978e" stroke-width=".8" opacity=".75"/><path d="M344,144l-207 99 M252,144l207 99" stroke="#54978e" stroke-width=".8" opacity=".75"/><path d="M367,155l-207 99 M229,155l207 99" stroke="#54978e" stroke-width=".8" opacity=".75"/><path d="M390,166l-207 99 M206,166l207 99" stroke="#54978e" stroke-width=".8" opacity=".75"/><path d="M413,177l-207 99 M183,177l207 99" stroke="#54978e" stroke-width=".8" opacity=".75"/><path d="M436,188l-207 99 M160,188l207 99" stroke="#54978e" stroke-width=".8" opacity=".75"/><path d="M459,199l-207 99 M137,199l207 99" stroke="#54978e" stroke-width=".8" opacity=".75"/><path d="M482,210l-207 99 M114,210l207 99" stroke="#54978e" stroke-width=".8" opacity=".75"/><path d="M505,221l-207 99 M91,221l207 99" stroke="#54978e" stroke-width=".8" opacity=".75"/><path d="M505,186 L505,191 298,290 298,285 Z" fill="#286256"/>
+    <path d="M91,186 L91,191 298,290 298,285 Z" fill="#488276"/>
+    <path d="M298,87 L505,186 298,285 91,186 Z" fill="#62998f"/><path d="M318.93,74.97800000000001 L318.93,87.97800000000001 298,97.988 298,84.988 Z" fill="#248277"/>
+    <path d="M277.07,74.97800000000001 L277.07,87.97800000000001 298,97.988 298,84.988 Z" fill="#54a997"/>
+    <path d="M298,64.968 L318.93,74.97800000000001 298,84.988 277.07,74.97800000000001 Z" fill="url(#mint)"/><path d="M341.93,85.97800000000001 L341.93,98.97800000000001 321,108.988 321,95.988 Z" fill="#248277"/>
+    <path d="M300.07,85.97800000000001 L300.07,98.97800000000001 321,108.988 321,95.988 Z" fill="#54a997"/>
+    <path d="M321,75.968 L341.93,85.97800000000001 321,95.988 300.07,85.97800000000001 Z" fill="url(#mint)"/><path d="M364.93,96.97800000000001 L364.93,109.97800000000001 344,119.988 344,106.988 Z" fill="#248277"/>
+    <path d="M323.07,96.97800000000001 L323.07,109.97800000000001 344,119.988 344,106.988 Z" fill="#54a997"/>
+    <path d="M344,86.968 L364.93,96.97800000000001 344,106.988 323.07,96.97800000000001 Z" fill="url(#mint)"/><path d="M387.93,107.97800000000001 L387.93,120.97800000000001 367,130.988 367,117.988 Z" fill="#248277"/>
+    <path d="M346.07,107.97800000000001 L346.07,120.97800000000001 367,130.988 367,117.988 Z" fill="#54a997"/>
+    <path d="M367,97.968 L387.93,107.97800000000001 367,117.988 346.07,107.97800000000001 Z" fill="url(#mint)"/><path d="M410.93,118.978 L410.93,131.978 390,141.988 390,128.988 Z" fill="#248277"/>
+    <path d="M369.07,118.978 L369.07,131.978 390,141.988 390,128.988 Z" fill="#54a997"/>
+    <path d="M390,108.96799999999999 L410.93,118.978 390,128.988 369.07,118.978 Z" fill="url(#mint)"/><path d="M433.93,129.978 L433.93,142.978 413,152.988 413,139.988 Z" fill="#248277"/>
+    <path d="M392.07,129.978 L392.07,142.978 413,152.988 413,139.988 Z" fill="#54a997"/>
+    <path d="M413,119.96799999999999 L433.93,129.978 413,139.988 392.07,129.978 Z" fill="url(#mint)"/><path d="M456.93,140.978 L456.93,153.978 436,163.988 436,150.988 Z" fill="#248277"/>
+    <path d="M415.07,140.978 L415.07,153.978 436,163.988 436,150.988 Z" fill="#54a997"/>
+    <path d="M436,130.968 L456.93,140.978 436,150.988 415.07,140.978 Z" fill="url(#mint)"/><path d="M479.93,151.978 L479.93,164.978 459,174.988 459,161.988 Z" fill="#248277"/>
+    <path d="M438.07,151.978 L438.07,164.978 459,174.988 459,161.988 Z" fill="#54a997"/>
+    <path d="M459,141.968 L479.93,151.978 459,161.988 438.07,151.978 Z" fill="url(#mint)"/><path d="M502.93,162.978 L502.93,175.978 482,185.988 482,172.988 Z" fill="#248277"/>
+    <path d="M461.07000000000005,162.978 L461.07000000000005,175.978 482,185.988 482,172.988 Z" fill="#54a997"/>
+    <path d="M482,152.96800000000002 L502.93,162.978 482,172.988 461.07000000000005,162.978 Z" fill="url(#mint)"/><path d="M295.93,85.97800000000001 L295.93,98.97800000000001 275,108.988 275,95.988 Z" fill="#248277"/>
+    <path d="M254.07,85.97800000000001 L254.07,98.97800000000001 275,108.988 275,95.988 Z" fill="#54a997"/>
+    <path d="M275,75.968 L295.93,85.97800000000001 275,95.988 254.07,85.97800000000001 Z" fill="url(#mint)"/><path d="M318.93,96.97800000000001 L318.93,109.97800000000001 298,119.988 298,106.988 Z" fill="#248277"/>
+    <path d="M277.07,96.97800000000001 L277.07,109.97800000000001 298,119.988 298,106.988 Z" fill="#54a997"/>
+    <path d="M298,86.968 L318.93,96.97800000000001 298,106.988 277.07,96.97800000000001 Z" fill="url(#mint)"/><path d="M341.93,107.97800000000001 L341.93,120.97800000000001 321,130.988 321,117.988 Z" fill="#248277"/>
+    <path d="M300.07,107.97800000000001 L300.07,120.97800000000001 321,130.988 321,117.988 Z" fill="#54a997"/>
+    <path d="M321,97.968 L341.93,107.97800000000001 321,117.988 300.07,107.97800000000001 Z" fill="url(#mint)"/><path d="M364.93,118.97800000000001 L364.93,131.978 344,141.988 344,128.988 Z" fill="#248277"/>
+    <path d="M323.07,118.97800000000001 L323.07,131.978 344,141.988 344,128.988 Z" fill="#54a997"/>
+    <path d="M344,108.968 L364.93,118.97800000000001 344,128.988 323.07,118.97800000000001 Z" fill="url(#mint)"/><path d="M387.93,129.978 L387.93,142.978 367,152.988 367,139.988 Z" fill="#248277"/>
+    <path d="M346.07,129.978 L346.07,142.978 367,152.988 367,139.988 Z" fill="#54a997"/>
+    <path d="M367,119.96799999999999 L387.93,129.978 367,139.988 346.07,129.978 Z" fill="url(#mint)"/><path d="M410.93,140.978 L410.93,153.978 390,163.988 390,150.988 Z" fill="#248277"/>
+    <path d="M369.07,140.978 L369.07,153.978 390,163.988 390,150.988 Z" fill="#54a997"/>
+    <path d="M390,130.968 L410.93,140.978 390,150.988 369.07,140.978 Z" fill="url(#mint)"/><path d="M433.93,151.978 L433.93,164.978 413,174.988 413,161.988 Z" fill="#248277"/>
+    <path d="M392.07,151.978 L392.07,164.978 413,174.988 413,161.988 Z" fill="#54a997"/>
+    <path d="M413,141.968 L433.93,151.978 413,161.988 392.07,151.978 Z" fill="url(#mint)"/><path d="M456.93,162.978 L456.93,175.978 436,185.988 436,172.988 Z" fill="#248277"/>
+    <path d="M415.07,162.978 L415.07,175.978 436,185.988 436,172.988 Z" fill="#54a997"/>
+    <path d="M436,152.968 L456.93,162.978 436,172.988 415.07,162.978 Z" fill="url(#mint)"/><path d="M479.93,173.978 L479.93,186.978 459,196.988 459,183.988 Z" fill="#248277"/>
+    <path d="M438.07,173.978 L438.07,186.978 459,196.988 459,183.988 Z" fill="#54a997"/>
+    <path d="M459,163.96800000000002 L479.93,173.978 459,183.988 438.07,173.978 Z" fill="url(#mint)"/><path d="M272.93,96.97800000000001 L272.93,109.97800000000001 252,119.988 252,106.988 Z" fill="#248277"/>
+    <path d="M231.07,96.97800000000001 L231.07,109.97800000000001 252,119.988 252,106.988 Z" fill="#54a997"/>
+    <path d="M252,86.968 L272.93,96.97800000000001 252,106.988 231.07,96.97800000000001 Z" fill="url(#mint)"/><path d="M295.93,107.97800000000001 L295.93,120.97800000000001 275,130.988 275,117.988 Z" fill="#248277"/>
+    <path d="M254.07,107.97800000000001 L254.07,120.97800000000001 275,130.988 275,117.988 Z" fill="#54a997"/>
+    <path d="M275,97.968 L295.93,107.97800000000001 275,117.988 254.07,107.97800000000001 Z" fill="url(#mint)"/><path d="M318.93,118.97800000000001 L318.93,131.978 298,141.988 298,128.988 Z" fill="#248277"/>
+    <path d="M277.07,118.97800000000001 L277.07,131.978 298,141.988 298,128.988 Z" fill="#54a997"/>
+    <path d="M298,108.968 L318.93,118.97800000000001 298,128.988 277.07,118.97800000000001 Z" fill="url(#mint)"/><path d="M341.93,129.978 L341.93,142.978 321,152.988 321,139.988 Z" fill="#248277"/>
+    <path d="M300.07,129.978 L300.07,142.978 321,152.988 321,139.988 Z" fill="#54a997"/>
+    <path d="M321,119.968 L341.93,129.978 321,139.988 300.07,129.978 Z" fill="url(#mint)"/><path d="M364.93,140.978 L364.93,153.978 344,163.988 344,150.988 Z" fill="#248277"/>
+    <path d="M323.07,140.978 L323.07,153.978 344,163.988 344,150.988 Z" fill="#54a997"/>
+    <path d="M344,130.968 L364.93,140.978 344,150.988 323.07,140.978 Z" fill="url(#mint)"/><path d="M367,125.88v27 M367,145.02v27" stroke="#d47e37" stroke-dasharray="2 3" fill="none"/><path d="M387.93,124.97800000000001 L387.93,137.978 367,147.988 367,134.988 Z" fill="#b2541c"/>
+    <path d="M346.07,124.97800000000001 L346.07,137.978 367,147.988 367,134.988 Z" fill="#ed893d"/>
+    <path d="M367,114.96799999999999 L387.93,124.97800000000001 367,134.988 346.07,124.97800000000001 Z" fill="url(#gold)"/><path d="M390,136.88v27 M390,156.02v27" stroke="#d47e37" stroke-dasharray="2 3" fill="none"/><path d="M410.93,135.978 L410.93,148.978 390,158.988 390,145.988 Z" fill="#b2541c"/>
+    <path d="M369.07,135.978 L369.07,148.978 390,158.988 390,145.988 Z" fill="#ed893d"/>
+    <path d="M390,125.96799999999999 L410.93,135.978 390,145.988 369.07,135.978 Z" fill="url(#gold)"/><path d="M413,147.88v27 M413,167.02v27" stroke="#d47e37" stroke-dasharray="2 3" fill="none"/><path d="M433.93,146.978 L433.93,159.978 413,169.988 413,156.988 Z" fill="#b2541c"/>
+    <path d="M392.07,146.978 L392.07,159.978 413,169.988 413,156.988 Z" fill="#ed893d"/>
+    <path d="M413,136.968 L433.93,146.978 413,156.988 392.07,146.978 Z" fill="url(#gold)"/><path d="M456.93,184.978 L456.93,197.978 436,207.988 436,194.988 Z" fill="#248277"/>
+    <path d="M415.07,184.978 L415.07,197.978 436,207.988 436,194.988 Z" fill="#54a997"/>
+    <path d="M436,174.96800000000002 L456.93,184.978 436,194.988 415.07,184.978 Z" fill="url(#mint)"/><path d="M249.93,107.97800000000001 L249.93,120.97800000000001 229,130.988 229,117.988 Z" fill="#248277"/>
+    <path d="M208.07,107.97800000000001 L208.07,120.97800000000001 229,130.988 229,117.988 Z" fill="#54a997"/>
+    <path d="M229,97.968 L249.93,107.97800000000001 229,117.988 208.07,107.97800000000001 Z" fill="url(#mint)"/><path d="M272.93,118.97800000000001 L272.93,131.978 252,141.988 252,128.988 Z" fill="#248277"/>
+    <path d="M231.07,118.97800000000001 L231.07,131.978 252,141.988 252,128.988 Z" fill="#54a997"/>
+    <path d="M252,108.968 L272.93,118.97800000000001 252,128.988 231.07,118.97800000000001 Z" fill="url(#mint)"/><path d="M295.93,129.978 L295.93,142.978 275,152.988 275,139.988 Z" fill="#248277"/>
+    <path d="M254.07,129.978 L254.07,142.978 275,152.988 275,139.988 Z" fill="#54a997"/>
+    <path d="M275,119.968 L295.93,129.978 275,139.988 254.07,129.978 Z" fill="url(#mint)"/><path d="M318.93,140.978 L318.93,153.978 298,163.988 298,150.988 Z" fill="#248277"/>
+    <path d="M277.07,140.978 L277.07,153.978 298,163.988 298,150.988 Z" fill="#54a997"/>
+    <path d="M298,130.96800000000002 L318.93,140.978 298,150.988 277.07,140.978 Z" fill="url(#mint)"/><path d="M341.93,151.978 L341.93,164.978 321,174.988 321,161.988 Z" fill="#248277"/>
+    <path d="M300.07,151.978 L300.07,164.978 321,174.988 321,161.988 Z" fill="#54a997"/>
+    <path d="M321,141.968 L341.93,151.978 321,161.988 300.07,151.978 Z" fill="url(#mint)"/><path d="M344,136.88v27 M344,156.02v27" stroke="#d47e37" stroke-dasharray="2 3" fill="none"/><path d="M364.93,135.978 L364.93,148.978 344,158.988 344,145.988 Z" fill="#b2541c"/>
+    <path d="M323.07,135.978 L323.07,148.978 344,158.988 344,145.988 Z" fill="#ed893d"/>
+    <path d="M344,125.96799999999999 L364.93,135.978 344,145.988 323.07,135.978 Z" fill="url(#gold)"/><path d="M367,147.88v27 M367,167.02v27" stroke="#d47e37" stroke-dasharray="2 3" fill="none"/><path d="M387.93,146.978 L387.93,159.978 367,169.988 367,156.988 Z" fill="#b2541c"/>
+    <path d="M346.07,146.978 L346.07,159.978 367,169.988 367,156.988 Z" fill="#ed893d"/>
+    <path d="M367,136.968 L387.93,146.978 367,156.988 346.07,146.978 Z" fill="url(#gold)"/><path d="M390,158.88v27 M390,178.02v27" stroke="#d47e37" stroke-dasharray="2 3" fill="none"/><path d="M410.93,157.978 L410.93,170.978 390,180.988 390,167.988 Z" fill="#b2541c"/>
+    <path d="M369.07,157.978 L369.07,170.978 390,180.988 390,167.988 Z" fill="#ed893d"/>
+    <path d="M390,147.968 L410.93,157.978 390,167.988 369.07,157.978 Z" fill="url(#gold)"/><path d="M433.93,203.978 L433.93,216.978 413,226.988 413,213.988 Z" fill="#94beb9"/>
+    <path d="M392.07,203.978 L392.07,216.978 413,226.988 413,213.988 Z" fill="#bfdbd6"/>
+    <path d="M413,193.96800000000002 L433.93,203.978 413,213.988 392.07,203.978 Z" fill="url(#ice)"/><path d="M226.93,126.978 L226.93,139.978 206,149.988 206,136.988 Z" fill="#94beb9"/>
+    <path d="M185.07,126.978 L185.07,139.978 206,149.988 206,136.988 Z" fill="#bfdbd6"/>
+    <path d="M206,116.96799999999999 L226.93,126.978 206,136.988 185.07,126.978 Z" fill="url(#ice)"/><path d="M249.93,137.978 L249.93,150.978 229,160.988 229,147.988 Z" fill="#94beb9"/>
+    <path d="M208.07,137.978 L208.07,150.978 229,160.988 229,147.988 Z" fill="#bfdbd6"/>
+    <path d="M229,127.96799999999999 L249.93,137.978 229,147.988 208.07,137.978 Z" fill="url(#ice)"/><path d="M272.93,148.978 L272.93,161.978 252,171.988 252,158.988 Z" fill="#94beb9"/>
+    <path d="M231.07,148.978 L231.07,161.978 252,171.988 252,158.988 Z" fill="#bfdbd6"/>
+    <path d="M252,138.968 L272.93,148.978 252,158.988 231.07,148.978 Z" fill="url(#ice)"/><path d="M295.93,159.978 L295.93,172.978 275,182.988 275,169.988 Z" fill="#94beb9"/>
+    <path d="M254.07,159.978 L254.07,172.978 275,182.988 275,169.988 Z" fill="#bfdbd6"/>
+    <path d="M275,149.968 L295.93,159.978 275,169.988 254.07,159.978 Z" fill="url(#ice)"/><path d="M318.93,170.978 L318.93,183.978 298,193.988 298,180.988 Z" fill="#94beb9"/>
+    <path d="M277.07,170.978 L277.07,183.978 298,193.988 298,180.988 Z" fill="#bfdbd6"/>
+    <path d="M298,160.968 L318.93,170.978 298,180.988 277.07,170.978 Z" fill="url(#ice)"/><path d="M341.93,181.978 L341.93,194.978 321,204.988 321,191.988 Z" fill="#94beb9"/>
+    <path d="M300.07,181.978 L300.07,194.978 321,204.988 321,191.988 Z" fill="#bfdbd6"/>
+    <path d="M321,171.968 L341.93,181.978 321,191.988 300.07,181.978 Z" fill="url(#ice)"/><path d="M364.93,192.978 L364.93,205.978 344,215.988 344,202.988 Z" fill="#94beb9"/>
+    <path d="M323.07,192.978 L323.07,205.978 344,215.988 344,202.988 Z" fill="#bfdbd6"/>
+    <path d="M344,182.968 L364.93,192.978 344,202.988 323.07,192.978 Z" fill="url(#ice)"/><path d="M387.93,203.97799999999998 L387.93,216.97799999999998 367,226.988 367,213.988 Z" fill="#94beb9"/>
+    <path d="M346.07,203.97799999999998 L346.07,216.97799999999998 367,226.988 367,213.988 Z" fill="#bfdbd6"/>
+    <path d="M367,193.968 L387.93,203.97799999999998 367,213.988 346.07,203.97799999999998 Z" fill="url(#ice)"/><path d="M410.93,214.978 L410.93,227.978 390,237.988 390,224.988 Z" fill="#94beb9"/>
+    <path d="M369.07000000000005,214.978 L369.07000000000005,227.978 390,237.988 390,224.988 Z" fill="#bfdbd6"/>
+    <path d="M390,204.96800000000002 L410.93,214.978 390,224.988 369.07000000000005,214.978 Z" fill="url(#ice)"/><path d="M203.93,137.978 L203.93,150.978 183,160.988 183,147.988 Z" fill="#94beb9"/>
+    <path d="M162.07,137.978 L162.07,150.978 183,160.988 183,147.988 Z" fill="#bfdbd6"/>
+    <path d="M183,127.96799999999999 L203.93,137.978 183,147.988 162.07,137.978 Z" fill="url(#ice)"/><path d="M226.93,148.978 L226.93,161.978 206,171.988 206,158.988 Z" fill="#94beb9"/>
+    <path d="M185.07,148.978 L185.07,161.978 206,171.988 206,158.988 Z" fill="#bfdbd6"/>
+    <path d="M206,138.968 L226.93,148.978 206,158.988 185.07,148.978 Z" fill="url(#ice)"/><path d="M249.93,159.978 L249.93,172.978 229,182.988 229,169.988 Z" fill="#94beb9"/>
+    <path d="M208.07,159.978 L208.07,172.978 229,182.988 229,169.988 Z" fill="#bfdbd6"/>
+    <path d="M229,149.968 L249.93,159.978 229,169.988 208.07,159.978 Z" fill="url(#ice)"/><path d="M272.93,170.978 L272.93,183.978 252,193.988 252,180.988 Z" fill="#94beb9"/>
+    <path d="M231.07,170.978 L231.07,183.978 252,193.988 252,180.988 Z" fill="#bfdbd6"/>
+    <path d="M252,160.968 L272.93,170.978 252,180.988 231.07,170.978 Z" fill="url(#ice)"/><path d="M295.93,181.978 L295.93,194.978 275,204.988 275,191.988 Z" fill="#94beb9"/>
+    <path d="M254.07,181.978 L254.07,194.978 275,204.988 275,191.988 Z" fill="#bfdbd6"/>
+    <path d="M275,171.968 L295.93,181.978 275,191.988 254.07,181.978 Z" fill="url(#ice)"/><path d="M318.93,192.978 L318.93,205.978 298,215.988 298,202.988 Z" fill="#94beb9"/>
+    <path d="M277.07,192.978 L277.07,205.978 298,215.988 298,202.988 Z" fill="#bfdbd6"/>
+    <path d="M298,182.968 L318.93,192.978 298,202.988 277.07,192.978 Z" fill="url(#ice)"/><path d="M341.93,203.97799999999998 L341.93,216.97799999999998 321,226.988 321,213.988 Z" fill="#94beb9"/>
+    <path d="M300.07,203.97799999999998 L300.07,216.97799999999998 321,226.988 321,213.988 Z" fill="#bfdbd6"/>
+    <path d="M321,193.968 L341.93,203.97799999999998 321,213.988 300.07,203.97799999999998 Z" fill="url(#ice)"/><path d="M364.93,214.97799999999998 L364.93,227.97799999999998 344,237.988 344,224.988 Z" fill="#94beb9"/>
+    <path d="M323.07,214.97799999999998 L323.07,227.97799999999998 344,237.988 344,224.988 Z" fill="#bfdbd6"/>
+    <path d="M344,204.968 L364.93,214.97799999999998 344,224.988 323.07,214.97799999999998 Z" fill="url(#ice)"/><path d="M387.93,225.978 L387.93,238.978 367,248.988 367,235.988 Z" fill="#94beb9"/>
+    <path d="M346.07,225.978 L346.07,238.978 367,248.988 367,235.988 Z" fill="#bfdbd6"/>
+    <path d="M367,215.96800000000002 L387.93,225.978 367,235.988 346.07,225.978 Z" fill="url(#ice)"/><path d="M180.93,148.978 L180.93,161.978 160,171.988 160,158.988 Z" fill="#94beb9"/>
+    <path d="M139.07,148.978 L139.07,161.978 160,171.988 160,158.988 Z" fill="#bfdbd6"/>
+    <path d="M160,138.968 L180.93,148.978 160,158.988 139.07,148.978 Z" fill="url(#ice)"/><path d="M203.93,159.978 L203.93,172.978 183,182.988 183,169.988 Z" fill="#94beb9"/>
+    <path d="M162.07,159.978 L162.07,172.978 183,182.988 183,169.988 Z" fill="#bfdbd6"/>
+    <path d="M183,149.968 L203.93,159.978 183,169.988 162.07,159.978 Z" fill="url(#ice)"/><path d="M226.93,170.978 L226.93,183.978 206,193.988 206,180.988 Z" fill="#94beb9"/>
+    <path d="M185.07,170.978 L185.07,183.978 206,193.988 206,180.988 Z" fill="#bfdbd6"/>
+    <path d="M206,160.968 L226.93,170.978 206,180.988 185.07,170.978 Z" fill="url(#ice)"/><path d="M249.93,181.978 L249.93,194.978 229,204.988 229,191.988 Z" fill="#94beb9"/>
+    <path d="M208.07,181.978 L208.07,194.978 229,204.988 229,191.988 Z" fill="#bfdbd6"/>
+    <path d="M229,171.968 L249.93,181.978 229,191.988 208.07,181.978 Z" fill="url(#ice)"/><path d="M272.93,192.978 L272.93,205.978 252,215.988 252,202.988 Z" fill="#94beb9"/>
+    <path d="M231.07,192.978 L231.07,205.978 252,215.988 252,202.988 Z" fill="#bfdbd6"/>
+    <path d="M252,182.968 L272.93,192.978 252,202.988 231.07,192.978 Z" fill="url(#ice)"/><path d="M295.93,203.97799999999998 L295.93,216.97799999999998 275,226.988 275,213.988 Z" fill="#94beb9"/>
+    <path d="M254.07,203.97799999999998 L254.07,216.97799999999998 275,226.988 275,213.988 Z" fill="#bfdbd6"/>
+    <path d="M275,193.968 L295.93,203.97799999999998 275,213.988 254.07,203.97799999999998 Z" fill="url(#ice)"/><path d="M318.93,214.97799999999998 L318.93,227.97799999999998 298,237.988 298,224.988 Z" fill="#94beb9"/>
+    <path d="M277.07,214.97799999999998 L277.07,227.97799999999998 298,237.988 298,224.988 Z" fill="#bfdbd6"/>
+    <path d="M298,204.968 L318.93,214.97799999999998 298,224.988 277.07,214.97799999999998 Z" fill="url(#ice)"/><path d="M341.93,225.97799999999998 L341.93,238.97799999999998 321,248.988 321,235.988 Z" fill="#94beb9"/>
+    <path d="M300.07,225.97799999999998 L300.07,238.97799999999998 321,248.988 321,235.988 Z" fill="#bfdbd6"/>
+    <path d="M321,215.968 L341.93,225.97799999999998 321,235.988 300.07,225.97799999999998 Z" fill="url(#ice)"/><path d="M364.93,236.978 L364.93,249.978 344,259.988 344,246.988 Z" fill="#94beb9"/>
+    <path d="M323.07,236.978 L323.07,249.978 344,259.988 344,246.988 Z" fill="#bfdbd6"/>
+    <path d="M344,226.96800000000002 L364.93,236.978 344,246.988 323.07,236.978 Z" fill="url(#ice)"/><path d="M157.93,159.978 L157.93,172.978 137,182.988 137,169.988 Z" fill="#94beb9"/>
+    <path d="M116.07,159.978 L116.07,172.978 137,182.988 137,169.988 Z" fill="#bfdbd6"/>
+    <path d="M137,149.968 L157.93,159.978 137,169.988 116.07,159.978 Z" fill="url(#ice)"/><path d="M180.93,170.978 L180.93,183.978 160,193.988 160,180.988 Z" fill="#94beb9"/>
+    <path d="M139.07,170.978 L139.07,183.978 160,193.988 160,180.988 Z" fill="#bfdbd6"/>
+    <path d="M160,160.968 L180.93,170.978 160,180.988 139.07,170.978 Z" fill="url(#ice)"/><path d="M203.93,181.978 L203.93,194.978 183,204.988 183,191.988 Z" fill="#94beb9"/>
+    <path d="M162.07,181.978 L162.07,194.978 183,204.988 183,191.988 Z" fill="#bfdbd6"/>
+    <path d="M183,171.968 L203.93,181.978 183,191.988 162.07,181.978 Z" fill="url(#ice)"/><path d="M226.93,192.978 L226.93,205.978 206,215.988 206,202.988 Z" fill="#94beb9"/>
+    <path d="M185.07,192.978 L185.07,205.978 206,215.988 206,202.988 Z" fill="#bfdbd6"/>
+    <path d="M206,182.968 L226.93,192.978 206,202.988 185.07,192.978 Z" fill="url(#ice)"/><path d="M249.93,203.97799999999998 L249.93,216.97799999999998 229,226.988 229,213.988 Z" fill="#94beb9"/>
+    <path d="M208.07,203.97799999999998 L208.07,216.97799999999998 229,226.988 229,213.988 Z" fill="#bfdbd6"/>
+    <path d="M229,193.968 L249.93,203.97799999999998 229,213.988 208.07,203.97799999999998 Z" fill="url(#ice)"/><path d="M272.93,214.97799999999998 L272.93,227.97799999999998 252,237.988 252,224.988 Z" fill="#94beb9"/>
+    <path d="M231.07,214.97799999999998 L231.07,227.97799999999998 252,237.988 252,224.988 Z" fill="#bfdbd6"/>
+    <path d="M252,204.968 L272.93,214.97799999999998 252,224.988 231.07,214.97799999999998 Z" fill="url(#ice)"/><path d="M295.93,225.97799999999998 L295.93,238.97799999999998 275,248.988 275,235.988 Z" fill="#94beb9"/>
+    <path d="M254.07,225.97799999999998 L254.07,238.97799999999998 275,248.988 275,235.988 Z" fill="#bfdbd6"/>
+    <path d="M275,215.968 L295.93,225.97799999999998 275,235.988 254.07,225.97799999999998 Z" fill="url(#ice)"/><path d="M318.93,236.97799999999998 L318.93,249.97799999999998 298,259.988 298,246.988 Z" fill="#94beb9"/>
+    <path d="M277.07,236.97799999999998 L277.07,249.97799999999998 298,259.988 298,246.988 Z" fill="#bfdbd6"/>
+    <path d="M298,226.968 L318.93,236.97799999999998 298,246.988 277.07,236.97799999999998 Z" fill="url(#ice)"/><path d="M341.93,247.978 L341.93,260.978 321,270.988 321,257.988 Z" fill="#94beb9"/>
+    <path d="M300.07,247.978 L300.07,260.978 321,270.988 321,257.988 Z" fill="#bfdbd6"/>
+    <path d="M321,237.96800000000002 L341.93,247.978 321,257.988 300.07,247.978 Z" fill="url(#ice)"/><path d="M134.92999999999998,170.978 L134.92999999999998,183.978 114,193.988 114,180.988 Z" fill="#94beb9"/>
+    <path d="M93.07,170.978 L93.07,183.978 114,193.988 114,180.988 Z" fill="#bfdbd6"/>
+    <path d="M114,160.96800000000002 L134.92999999999998,170.978 114,180.988 93.07,170.978 Z" fill="url(#ice)"/><path d="M157.93,181.978 L157.93,194.978 137,204.988 137,191.988 Z" fill="#94beb9"/>
+    <path d="M116.07,181.978 L116.07,194.978 137,204.988 137,191.988 Z" fill="#bfdbd6"/>
+    <path d="M137,171.96800000000002 L157.93,181.978 137,191.988 116.07,181.978 Z" fill="url(#ice)"/><path d="M180.93,192.978 L180.93,205.978 160,215.988 160,202.988 Z" fill="#94beb9"/>
+    <path d="M139.07,192.978 L139.07,205.978 160,215.988 160,202.988 Z" fill="#bfdbd6"/>
+    <path d="M160,182.96800000000002 L180.93,192.978 160,202.988 139.07,192.978 Z" fill="url(#ice)"/><path d="M203.93,203.978 L203.93,216.978 183,226.988 183,213.988 Z" fill="#94beb9"/>
+    <path d="M162.07,203.978 L162.07,216.978 183,226.988 183,213.988 Z" fill="#bfdbd6"/>
+    <path d="M183,193.96800000000002 L203.93,203.978 183,213.988 162.07,203.978 Z" fill="url(#ice)"/><path d="M226.92999999999998,214.978 L226.92999999999998,227.978 206,237.988 206,224.988 Z" fill="#94beb9"/>
+    <path d="M185.07,214.978 L185.07,227.978 206,237.988 206,224.988 Z" fill="#bfdbd6"/>
+    <path d="M206,204.96800000000002 L226.92999999999998,214.978 206,224.988 185.07,214.978 Z" fill="url(#ice)"/><path d="M249.92999999999998,225.978 L249.92999999999998,238.978 229,248.988 229,235.988 Z" fill="#94beb9"/>
+    <path d="M208.07,225.978 L208.07,238.978 229,248.988 229,235.988 Z" fill="#bfdbd6"/>
+    <path d="M229,215.96800000000002 L249.92999999999998,225.978 229,235.988 208.07,225.978 Z" fill="url(#ice)"/><path d="M272.93,236.978 L272.93,249.978 251.99999999999997,259.988 251.99999999999997,246.988 Z" fill="#94beb9"/>
+    <path d="M231.07,236.978 L231.07,249.978 251.99999999999997,259.988 251.99999999999997,246.988 Z" fill="#bfdbd6"/>
+    <path d="M251.99999999999997,226.96800000000002 L272.93,236.978 251.99999999999997,246.988 231.07,236.978 Z" fill="url(#ice)"/><path d="M295.93,247.978 L295.93,260.978 275,270.988 275,257.988 Z" fill="#94beb9"/>
+    <path d="M254.07,247.978 L254.07,260.978 275,270.988 275,257.988 Z" fill="#bfdbd6"/>
+    <path d="M275,237.96800000000002 L295.93,247.978 275,257.988 254.07,247.978 Z" fill="url(#ice)"/><path d="M318.93,258.978 L318.93,271.978 298,281.988 298,268.988 Z" fill="#94beb9"/>
+    <path d="M277.07,258.978 L277.07,271.978 298,281.988 298,268.988 Z" fill="#bfdbd6"/>
+    <path d="M298,248.96800000000002 L318.93,258.978 298,268.988 277.07,258.978 Z" fill="url(#ice)"/><path d="M274.77,107.01 L59,76 H42" fill="none" stroke="#148375" stroke-width="1.45"/><circle cx="274.77" cy="107.01" r="4.5" fill="#148375" stroke="#fff" stroke-width="2"/><text x="42" y="65" text-anchor="start" fill="#285657" font-size="14" font-weight="600">Shared prefix</text><path d="M390.91999999999996,136 L529,48 H546" fill="none" stroke="#cf6728" stroke-width="1.45"/><circle cx="390.91999999999996" cy="136" r="4.5" fill="#cf6728" stroke="#fff" stroke-width="2"/><text x="546" y="37" text-anchor="end" fill="#285657" font-size="14" font-weight="600">Private blocks</text></svg><figcaption><span>FIG. 01</span> KV cache sharing across requests</figcaption></figure>
+</div></div>
+<section class="wrap chapter" id="systems"><header class="heading"><span>01 / SYSTEMS</span><h2>Engines and open-source software</h2></header>
+<div class="systems">
+<article class="system">
+    <svg width="42" height="42" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="m5 14 15-9 15 9-15 9z M5 20l15 9 15-9 M5 26l15 9 15-9"/><path d="M13 10v8m14-8v8" opacity=".7"/></svg>
+    <div><h3><a href="https://gennova.sage.org.ai/">GenNova <span>↗</span></a></h3><p>Our group develops <strong>GenNova</strong>, an LLM inference engine for Ascend. We trace requests from admission through batching and token generation to understand how scheduling affects latency under concurrent loads.</p>
+<div class="refs"><a href="https://gennova.sage.org.ai/">Website ↗</a><a href="https://github.com/GenNova-HUST">GitHub ↗</a></div></div></article>
+<article class="system">
+    <svg width="42" height="42" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M6 7l9 25L25 7M18 7l8 25L35 7"/></svg>
+    <div><h3><a href="https://vllm-hust.sage.org.ai/">vLLM-HUST <span>↗</span></a></h3><p>We maintain this <strong>open-source platform</strong> with community contributors. We adapt upstream vLLM for Ascend, implement runtime plugins and publish benchmarks and tools for reproducing experiments.</p>
+<div class="refs"><a href="https://vllm-hust.sage.org.ai/">Website ↗</a><a href="https://github.com/vLLM-HUST">GitHub ↗</a></div></div></article>
+</div></section>
+<div class="study">
+<section class="wrap chapter" id="research"><header class="heading"><span>02 / RESEARCH</span><h2>Inference research</h2></header>
+<div class="focus pair" id="bidkv"><article><div class="small">SC 2026 &nbsp; / &nbsp; KV CACHE</div><h3>BidKV · Which request should the server pause?</h3>
+<p>Requests that share a prompt can share KV cache blocks. Pausing the longest request may free very little space. BidKV estimates how much cache each request would release and weighs it against the cost of interrupting that request, using its progress and preemption history.</p>
+<p>In the SC 2026 paper’s experiment with Llama-3.1-8B-Instruct and ShareGPT traces, BidKV <strong>cut 95th-percentile time to first token by over 90%</strong> compared with the native vLLM policy. The paper also evaluates the method on SGLang.</p>
+<p><a href="https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210">Study and test conditions ↗</a>  ·  <a href="https://github.com/CGCL-codes/BidKV">Paper code ↗</a></p>
+</article><fieldset class="demo"><legend>Which pause frees more cache?</legend>
+    <div class="toggle"><input type="radio" id="a" name="pause" checked><label for="a">Pause A</label>
+    <input type="radio" id="b" name="pause"><label for="b">Pause B</label></div>
+    <div class="matrix"><div class="request row-A"><span>A</span><div class="cells"><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i class="used"></i><i class="own"></i><i class="own"></i></div><b>8 blocks</b></div><div class="request row-B"><span>B</span><div class="cells"><i class="used"></i><i class="own"></i><i class="own"></i><i class="own"></i><i class="own"></i><i class="own"></i></div><b>6 blocks</b></div></div>
+    <p class="keys"><i class="used"></i>In use by others<i class="own"></i>Private<i class="freed"></i>Freed</p>
+    <div class="answer" aria-live="polite">
+    <p class="when-a">A references 8 blocks. Six are still shared, so only <strong>2 blocks</strong> are freed.</p>
+    <p class="when-b">B references 6 blocks but frees <strong>5 blocks</strong>, three more than A.</p></div>
+    <small>Illustrative capacity only. The scheduler also accounts for disruption cost.</small></fieldset></div>
+<div class="pair"><article id="latchmoe"><div class="small">MoE &nbsp; / &nbsp; EXPERT OFFLOADING</div><h3>LatchMoE · What if the experts do not all fit in memory?</h3>
+<p>A mixture-of-experts model uses only a subset of its experts at each step. LatchMoE keeps weights in host memory and reuses fixed slots on the device. It loads only missing experts into these slots, keeping their addresses stable as the weights change.</p>
+<p>Li Changwu (李昶吾) and Chen Debin (陈德斌) implemented the vLLM-HUST offloading plugin under the supervision of Shuhao Zhang. The project page lists the tested hardware and configurations.</p>
+<p><a href="https://vllm-hust.sage.org.ai/plugins.html#latchmoe">Plugin and validation scope ↗</a>  ·  <a href="https://github.com/Li-changwu/LatchMoE-GPU">GPU implementation ↗</a></p>
+</article>
+<article id="workflow"><div class="small">SAGE &nbsp; / &nbsp; INFERENCE PIPELINES</div><h3>Multi-turn inference · Who runs during a tool call?</h3>
+<p>While a request waits for a tool, releasing its cache can help a queued request start sooner. The original request may then have to repeat work. We are studying how to align task dependencies in SAGE with batching and cache events in GenNova to measure the effect on end-to-end completion time.</p>
+<p><a href="https://github.com/RIDE-Lab/SAGE">SAGE repository ↗</a>  ·  <a href="../../intro-to-llm-inference-engines.html">Inference systems course</a></p>
+</article></div>
+</section></div>
+<section class="wrap chapter" id="papers"><header class="heading"><span>03 / PUBLICATIONS</span><h2>Selected publications</h2></header>
+<article class="paper"><div class="venue">SC 2026</div><div><h3><a href="https://sc26.conference-program.com/presentation/?id=pap1108&amp;sess=sess210">BidKV: Utility-Guided Preemption Scheduling for KV-Pressure LLM Serving</a></h3><p>Yanbo Chen, Mingqi Wang, <b>Shuhao Zhang</b>, Xiaofei Liao, Hai Jin</p></div><div class="paper-links"><a href="https://sc26.conference-program.com/presentation/?id=pap1108&amp;sess=sess210">Source ↗</a><a href="../../contents/research_papers/2026/2026_bidkv_sc_2026.pdf">PDF ↗</a></div></article>
+<article class="paper"><div class="venue">ICML 2026</div><div><h3><a href="https://proceedings.mlr.press/v306/liu26co.html">SAGE: A Dataflow-Native Framework for Modular, Controllable, and Transparent LLM-Augmented Reasoning</a></h3><p>Jun Liu, Peilin Liu, Ruicheng Zhang, Zhang Senlei, Yanbo Chen, Ziao Wang, Jinyun Yang, Mingqi Wang, <b>Shuhao Zhang</b>, Xiaofei Liao, Hai Jin</p></div><div class="paper-links"><a href="https://proceedings.mlr.press/v306/liu26co.html">Source ↗</a><a href="../../contents/research_papers/2026/2026_sage_icml_2026.pdf">PDF ↗</a></div></article>
+<article class="paper"><div class="venue">ICML 2026</div><div><h3><a href="https://proceedings.mlr.press/v306/zhang26cw.html">Neuromem: A Granular Decomposition of the Streaming Lifecycle in External Memory for LLMs</a></h3><p>Ruicheng Zhang, Xinyi Li, Tianyi Xu, <b>Shuhao Zhang</b>, Xiaofei Liao, Hai Jin</p></div><div class="paper-links"><a href="https://proceedings.mlr.press/v306/zhang26cw.html">Source ↗</a><a href="../../contents/research_papers/2026/2026_neuromem_icml_2026.pdf">PDF ↗</a></div></article>
+<article class="paper"><div class="venue">中兴通讯技术 · 2026</div><div><h3><a href="https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html">BidKV：显存受限推理的 KV 缓存回收机制</a></h3><p>陈彦博、王明琪、<b>张书豪</b></p></div><div class="paper-links"><a href="https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html">Source ↗</a></div></article>
+<a class="more" href="../../publications.html">All publications by Shuhao Zhang →</a>
+</section>
+<div class="end">
+<section class="wrap chapter" id="team"><header class="heading"><span>04 / GROUP</span><h2>People and opportunities</h2></header>
+<div class="pair"><article class="profile"><img src="../../static/assets/img/me3.jpg" width="118" height="165" alt="Professor Shuhao Zhang" loading="lazy"><div><h3>Shuhao Zhang <small>张书豪</small></h3><p><a href="../../en.html">Shuhao Zhang</a> is a professor in the School of Computer Science and Technology at Huazhong University of Science and Technology. Our group studies LLM inference, stream processing and dynamic retrieval. Students identify problems in running systems, develop solutions and evaluate them in reproducible experiments.</p>
+<p><a href="../../en.html">Profile</a> · <a href="../../team.html">Group</a> · <a href="https://lab.sage.org.ai/#hust">IntelliStream</a> · <a href="http://faculty.hust.edu.cn/ZHANG_SHUHAO/en/index.htm">HUST faculty directory</a></p>
+</div></article><article class="join"><h3>Students and interns</h3>
+<p>We welcome prospective master&#39;s and PhD students and long-term interns. Send a CV or link to your code and describe a systems problem you would like to investigate.</p>
+<h3>Industry collaborations</h3>
+<p>We work on deployment on Ascend, long-context memory use and serving latency under load. To discuss an evaluation, tell us about your model, hardware, typical requests and performance targets.</p>
+
+<a class="mail" href="mailto:shuhao_zhang@hust.edu.cn">shuhao_zhang@hust.edu.cn ↗</a></article></div>
+</section></div>
+</main>
+<footer><div class="wrap"><span>Shuhao Zhang Research Group · Wuhan, China</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
