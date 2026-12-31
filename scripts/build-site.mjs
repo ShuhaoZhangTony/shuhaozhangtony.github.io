@@ -15,9 +15,10 @@ const standalonePages = [
   {
     outputFile: 'team.html',
     sourceMarkdown: 'contents/team-details.md',
-    pageTitle: '团队培养与合作 · 张书豪',
-    title: '团队培养与合作',
-    summary: '从有状态流处理、动态检索到大模型推理，研究系统运行中的等待与资源竞争。',
+    pageTitle: '华中科技大学张书豪课题组 | Shuhao Zhang Research Group · HUST CGCL',
+    title: '华中科技大学张书豪课题组',
+    summary: 'Shuhao Zhang Research Group · HUST · CGCL',
+    description: '华中科技大学计算机科学与技术学院张书豪课题组依托 CGCL，研究大模型推理、流处理和动态检索。了解 BidKV、LatchMoE、GenNova 和 vLLM-HUST 及招生合作信息。',
     meta: '科研与工程训练 · 招生 · 研究与产业合作'
   },
   {
@@ -49,9 +50,9 @@ const standalonePages = [
   {
     outputFile: 'systems.html',
     sourceMarkdown: 'contents/systems.md',
-    pageTitle: '研究系统与开源项目',
+    pageTitle: '研究系统与开源项目 · 华中科技大学张书豪课题组',
     title: '研究系统与开源项目',
-    summary: '课题组开发的推理引擎、检索系统和流处理系统。',
+    summary: '华中科技大学张书豪课题组的推理引擎、检索系统和流处理系统。',
     meta: 'GenNova · vLLM-HUST · SAGE · MorphStream',
     errorText: '系统页面加载失败。'
   }
@@ -156,6 +157,87 @@ function labChannels(english) {
 }
 
 
+const site = 'https://me.sage.org.ai/';
+const groupId = site + 'team.html#research-group';
+const personId = site + '#shuhao-zhang';
+const absolute = file => file === 'index.html' ? site : new URL(file, site).href;
+const link = id => ({ '@id': id });
+
+function researchMetadata(file) {
+  const url = absolute(file);
+  const home = ['index.html', 'en.html'].includes(file);
+  const team = file === 'team.html';
+  const inference = team || file === 'systems.html';
+  const publications = file === 'publications.html';
+  const page = {
+    '@type': 'WebPage', '@id': url + '#page', url,
+    inLanguage: file === 'en.html' ? 'en' : 'zh-CN',
+    mainEntity: link(home || publications ? personId : groupId)
+  };
+  const graph = [page, {
+    '@type': 'Person', '@id': personId, name: 'Shuhao Zhang', alternateName: '张书豪',
+    jobTitle: 'Professor', url: site,
+    sameAs: ['https://orcid.org/0000-0002-9927-6925', 'https://github.com/ShuhaoZhangTony',
+      'http://faculty.hust.edu.cn/ZHANG_SHUHAO/zh_CN/index.htm'],
+    affiliation: link(groupId), worksFor: link('https://www.hust.edu.cn/')
+  }, {
+    '@type': 'ResearchOrganization', '@id': groupId, url: site + 'team.html',
+    name: '华中科技大学计算机科学与技术学院张书豪课题组',
+    alternateName: ['Shuhao Zhang Research Group', '华中科技大学张书豪课题组'],
+    member: link(personId),
+    parentOrganization: {
+      '@type': 'ResearchOrganization', name: '集群与网格计算湖北省重点实验室',
+      alternateName: ['CGCL', 'Cluster and Grid Computing Lab'], url: 'https://grid.hust.edu.cn/',
+      parentOrganization: {
+        '@type': 'CollegeOrUniversity', '@id': 'https://www.hust.edu.cn/',
+        name: 'Huazhong University of Science and Technology', alternateName: ['华中科技大学', 'HUST']
+      }
+    }
+  }];
+
+  const mentions = [];
+  if (home || inference) {
+    mentions.push(
+      { '@type': 'SoftwareSourceCode', '@id': 'https://gennova.sage.org.ai/#software',
+        name: 'GenNova', url: 'https://gennova.sage.org.ai/', creator: link(groupId) },
+      { '@type': 'SoftwareSourceCode', '@id': 'https://vllm-hust.sage.org.ai/#software',
+        name: 'vLLM-HUST', url: 'https://vllm-hust.sage.org.ai/',
+        codeRepository: 'https://github.com/vLLM-HUST/vllm-hust', maintainer: link(groupId) }
+    );
+  }
+  if (inference || publications) {
+    const authors = ['Yanbo Chen', 'Mingqi Wang', 'Shuhao Zhang', 'Xiaofei Liao', 'Hai Jin'];
+    mentions.push({
+      '@type': 'ScholarlyArticle', '@id': site + 'team.html#bidkv',
+      name: 'BidKV: Utility-Guided Preemption Scheduling for KV-Pressure LLM Serving',
+      alternateName: 'BidKV', url: 'https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210',
+      author: authors.map(name => name === 'Shuhao Zhang' ? link(personId) : { '@type': 'Person', name }),
+      isPartOf: { '@type': 'CreativeWork', name: 'Proceedings of SC 2026' },
+      associatedMedia: { '@type': 'MediaObject', encodingFormat: 'application/pdf',
+        contentUrl: site + 'contents/research_papers/2026/2026_bidkv_sc_2026.pdf' }
+    });
+  }
+  if (inference) mentions.push({
+    '@type': 'Project', '@id': site + 'team.html#latchmoe', name: 'LatchMoE',
+    url: site + 'team.html#latchmoe', parentOrganization: link(groupId),
+    description: 'MoE expert offloading and caching for memory-constrained inference.',
+    subjectOf: { '@type': 'WebPage', url: 'https://github.com/Li-changwu/LatchMoE-GPU' }
+  });
+  page.mentions = mentions.map(item => link(item['@id']));
+  graph.push(...mentions);
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
+}
+
+function pageLinks(file) {
+  const url = absolute(file);
+  const profile = ['index.html', 'en.html', 'team.html', 'systems.html', 'publications.html'].includes(file);
+  return [
+    '<link rel="canonical" href="' + url + '">',
+    '<meta property="og:url" content="' + url + '">',
+    ...(profile ? ['<script type="application/ld+json">' + researchMetadata(file) + '</script>'] : [])
+  ].join('\n  ');
+}
+
 function renderHomePage(config, sections, locale) {
   const english = locale === 'en';
   const copy = english ? config : chineseCopy(config);
@@ -171,8 +253,9 @@ function renderHomePage(config, sections, locale) {
   <meta property="og:description" content="${escapeHtml(config.description)}">
   <meta property="og:type" content="website">
   <title>${escapeHtml(config.title)}</title>
-  <link rel="alternate" hreflang="zh-CN" href="index.html">
-  <link rel="alternate" hreflang="en" href="en.html">
+  ${pageLinks(english ? 'en.html' : 'index.html')}
+  <link rel="alternate" hreflang="zh-CN" href="${site}">
+  <link rel="alternate" hreflang="en" href="${site}en.html">
   <link rel="icon" href="static/assets/img/photo.png">
   <link rel="stylesheet" href="static/css/home.css">
   <script src="static/js/home-language.js" defer></script>
@@ -226,6 +309,10 @@ function renderStandalonePage(page) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(page.pageTitle)}</title>
+  <meta name="description" content="${escapeHtml(page.description || page.summary)}">
+  <meta property="og:title" content="${escapeHtml(page.pageTitle)}">
+  <meta property="og:description" content="${escapeHtml(page.description || page.summary)}">
+  ${pageLinks(page.outputFile)}
   <link rel="icon" href="static/assets/img/photo.png">
   <link rel="stylesheet" href="static/css/home.css">
 </head>
@@ -254,6 +341,15 @@ async function build() {
     { locale: 'zh-CN', directory: 'contents', outputFile: 'index.html' },
     { locale: 'en', directory: 'contents/en', outputFile: 'en.html' }
   ];
+  const urls = [...homepages, ...standalonePages].map(({ outputFile }) => absolute(outputFile));
+  urls.push(absolute('research-engineering-closed-loop.html'));
+  const sitemap = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls.map(url => '  <url><loc>' + url + '</loc></url>'),
+    '</urlset>', ''
+  ].join('\n');
+  await fs.writeFile(path.join(rootDir, 'sitemap.xml'), sitemap);
   for (const { locale, directory, outputFile } of homepages) {
     const config = yaml.load(await readText(`${directory}/config.yml`));
     const sections = Object.fromEntries(await Promise.all(homeSections.map(async (section) => {

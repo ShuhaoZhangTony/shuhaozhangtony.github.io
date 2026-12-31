@@ -4,4 +4,4 @@ Send a CV or code link and tell me about one problem you’d like to solve.
 
 [shuhao_zhang@hust.edu.cn](mailto:shuhao_zhang@hust.edu.cn)
 
-[Training and collaboration (Chinese)](team.html) · [Team members](https://intellistream.github.io/)
+[Research group](team.html#research-group) · [IntelliStream](https://lab.sage.org.ai/#hust) · [GitHub](https://github.com/intellistream) · [Members](https://lab.sage.org.ai/members/)

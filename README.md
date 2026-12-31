@@ -1,6 +1,8 @@
 # Shuhao Zhang Homepage
 
-This repository contains the public personal homepage for Shuhao Zhang.
+[Shuhao Zhang](https://me.sage.org.ai/) leads the [Shuhao Zhang Research Group](https://me.sage.org.ai/team.html#research-group) at Huazhong University of Science and Technology (HUST, CGCL). The group develops [GenNova](https://gennova.sage.org.ai/) and co-maintains [vLLM-HUST](https://vllm-hust.sage.org.ai/).
+
+[华中科技大学张书豪课题组](https://me.sage.org.ai/team.html) · [BidKV (SC 2026)](https://me.sage.org.ai/team.html#bidkv) · [LatchMoE](https://me.sage.org.ai/team.html#latchmoe) · [IntelliStream](https://lab.sage.org.ai/#hust)
 
 Markdown files under `contents/` are the source of truth for public website text. The generated HTML files are committed so GitHub Pages can serve the site without runtime Markdown fetching.
 

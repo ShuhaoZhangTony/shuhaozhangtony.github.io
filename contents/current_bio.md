@@ -4,7 +4,7 @@
 
 主要研究动态环境下的数据密集型系统执行与服务优化。从有状态流处理到动态检索和大模型推理，张书豪一直关注一个问题：当数据和负载发生变化时，系统需要调整哪些计算，才能让整项任务更早完成？
 
-课题组自主研发的 [GenNova](https://gennova.sage.org.ai/) 是面向昇腾处理器的大模型推理引擎。课题组还维护开源平台 [vLLM-HUST](https://vllm-hust.sage.org.ai/)，开展 vLLM 的硬件适配、插件集成与性能评测。
+[华中科技大学张书豪课题组](https://me.sage.org.ai/team.html#research-group)依托集群与网格计算湖北省重点实验室（CGCL）。课题组自主研发的 [GenNova](https://gennova.sage.org.ai/) 是面向昇腾处理器的大模型推理引擎。课题组还维护开源平台 [vLLM-HUST](https://vllm-hust.sage.org.ai/)，开展 vLLM 的硬件适配、插件集成与性能评测。
 
 ## Shuhao Zhang
 
@@ -12,4 +12,4 @@ Shuhao Zhang is a professor in the School of Computer Science and Technology at 
 
 His research spans stateful stream processing, dynamic retrieval, and LLM inference. He studies how changes in data and workload affect which operations can run in parallel, which state can be reused, and how long users wait for a task to finish.
 
-His group develops [GenNova](https://gennova.sage.org.ai/), an LLM inference engine built for Ascend processors. The group also maintains [vLLM-HUST](https://vllm-hust.sage.org.ai/), an open-source platform for adapting vLLM to different hardware, integrating plugins, and benchmarking performance.
+The [Shuhao Zhang Research Group](https://me.sage.org.ai/team.html#research-group) at HUST’s Cluster and Grid Computing Lab (CGCL) develops [GenNova](https://gennova.sage.org.ai/), an LLM inference engine built for Ascend processors. The group also maintains [vLLM-HUST](https://vllm-hust.sage.org.ai/), an open-source platform for adapting vLLM to different hardware, integrating plugins, and benchmarking performance.

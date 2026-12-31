@@ -4,4 +4,4 @@
 
 [shuhao_zhang@hust.edu.cn](mailto:shuhao_zhang@hust.edu.cn)
 
-[培养与合作](team.html) · [团队成员](https://intellistream.github.io/)
+[课题组与合作](team.html#research-group) · [IntelliStream](https://lab.sage.org.ai/#hust) · [GitHub](https://github.com/intellistream) · [成员](https://lab.sage.org.ai/members/)

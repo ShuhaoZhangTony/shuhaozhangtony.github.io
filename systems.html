@@ -3,7 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>研究系统与开源项目</title>
+  <title>研究系统与开源项目 · 华中科技大学张书豪课题组</title>
+  <meta name="description" content="华中科技大学张书豪课题组的推理引擎、检索系统和流处理系统。">
+  <meta property="og:title" content="研究系统与开源项目 · 华中科技大学张书豪课题组">
+  <meta property="og:description" content="华中科技大学张书豪课题组的推理引擎、检索系统和流处理系统。">
+  <link rel="canonical" href="https://me.sage.org.ai/systems.html">
+  <meta property="og:url" content="https://me.sage.org.ai/systems.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://me.sage.org.ai/systems.html#page","url":"https://me.sage.org.ai/systems.html","inLanguage":"zh-CN","mainEntity":{"@id":"https://me.sage.org.ai/team.html#research-group"},"mentions":[{"@id":"https://gennova.sage.org.ai/#software"},{"@id":"https://vllm-hust.sage.org.ai/#software"},{"@id":"https://me.sage.org.ai/team.html#bidkv"},{"@id":"https://me.sage.org.ai/team.html#latchmoe"}]},{"@type":"Person","@id":"https://me.sage.org.ai/#shuhao-zhang","name":"Shuhao Zhang","alternateName":"张书豪","jobTitle":"Professor","url":"https://me.sage.org.ai/","sameAs":["https://orcid.org/0000-0002-9927-6925","https://github.com/ShuhaoZhangTony","http://faculty.hust.edu.cn/ZHANG_SHUHAO/zh_CN/index.htm"],"affiliation":{"@id":"https://me.sage.org.ai/team.html#research-group"},"worksFor":{"@id":"https://www.hust.edu.cn/"}},{"@type":"ResearchOrganization","@id":"https://me.sage.org.ai/team.html#research-group","url":"https://me.sage.org.ai/team.html","name":"华中科技大学计算机科学与技术学院张书豪课题组","alternateName":["Shuhao Zhang Research Group","华中科技大学张书豪课题组"],"member":{"@id":"https://me.sage.org.ai/#shuhao-zhang"},"parentOrganization":{"@type":"ResearchOrganization","name":"集群与网格计算湖北省重点实验室","alternateName":["CGCL","Cluster and Grid Computing Lab"],"url":"https://grid.hust.edu.cn/","parentOrganization":{"@type":"CollegeOrUniversity","@id":"https://www.hust.edu.cn/","name":"Huazhong University of Science and Technology","alternateName":["华中科技大学","HUST"]}}},{"@type":"SoftwareSourceCode","@id":"https://gennova.sage.org.ai/#software","name":"GenNova","url":"https://gennova.sage.org.ai/","creator":{"@id":"https://me.sage.org.ai/team.html#research-group"}},{"@type":"SoftwareSourceCode","@id":"https://vllm-hust.sage.org.ai/#software","name":"vLLM-HUST","url":"https://vllm-hust.sage.org.ai/","codeRepository":"https://github.com/vLLM-HUST/vllm-hust","maintainer":{"@id":"https://me.sage.org.ai/team.html#research-group"}},{"@type":"ScholarlyArticle","@id":"https://me.sage.org.ai/team.html#bidkv","name":"BidKV: Utility-Guided Preemption Scheduling for KV-Pressure LLM Serving","alternateName":"BidKV","url":"https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210","author":[{"@type":"Person","name":"Yanbo Chen"},{"@type":"Person","name":"Mingqi Wang"},{"@id":"https://me.sage.org.ai/#shuhao-zhang"},{"@type":"Person","name":"Xiaofei Liao"},{"@type":"Person","name":"Hai Jin"}],"isPartOf":{"@type":"CreativeWork","name":"Proceedings of SC 2026"},"associatedMedia":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://me.sage.org.ai/contents/research_papers/2026/2026_bidkv_sc_2026.pdf"}},{"@type":"Project","@id":"https://me.sage.org.ai/team.html#latchmoe","name":"LatchMoE","url":"https://me.sage.org.ai/team.html#latchmoe","parentOrganization":{"@id":"https://me.sage.org.ai/team.html#research-group"},"description":"MoE expert offloading and caching for memory-constrained inference.","subjectOf":{"@type":"WebPage","url":"https://github.com/Li-changwu/LatchMoE-GPU"}}]}</script>
   <link rel="icon" href="static/assets/img/photo.png">
   <link rel="stylesheet" href="static/css/home.css">
 </head>
@@ -27,7 +33,7 @@
     <header class="hero subhero"><div class="shell">
       <a class="back" href="index.html#systems">← 返回主页</a>
       <h1>研究系统与开源项目</h1>
-      <p>课题组开发的推理引擎、检索系统和流处理系统。</p>
+      <p>华中科技大学张书豪课题组的推理引擎、检索系统和流处理系统。</p>
 
     </div></header>
     <article class="shell overview detail">
@@ -39,10 +45,14 @@
 <div><b>控制优化</b><svg class="diagram" viewBox="0 0 280 114" role="img" aria-label="暂停 A，调度 B，再恢复 A"><text x="25" y="32" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4856">A</text><text x="25" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4856">B</text><rect x="45" y="15" width="62" height="25" rx="5" fill="#1d4856"/><rect x="112" y="15" width="78" height="25" rx="5" fill="#f6e6cf"/><rect x="195" y="15" width="68" height="25" rx="5" fill="#1d4856"/><text x="151" y="32" text-anchor="middle" font-size="12" font-weight="600" fill="#874912">暂停</text><rect x="112" y="53" width="78" height="25" rx="5" fill="#09867d"/><text x="151" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="white">执行 B</text><path d="M45 92H264l-5 -4M264 92l-5 4" stroke="#cedfe2" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="151" y="109" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4856">时间</text></svg><p><a href="contents/research_papers/2024/2024_mostream_icdm_2024.pdf">MOStream（ICDM 2024）</a> 根据数据流特征选择聚类算法组件。我们也研究如何利用 SAGE 的任务依赖和 GenNova 的运行信息，判断何时合批、何时让就绪请求先执行。</p></div>
 </div>
 </section><section id="part-1"><h2>大模型推理</h2>
-<p>课题组自主研发的 <a href="https://gennova.sage.org.ai/">GenNova</a> 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 <a href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a>，开展 vLLM 的硬件适配、插件集成与性能评测。</p>
+<p><a href="team.html#research-group">华中科技大学张书豪课题组</a>自主研发的 <a href="https://gennova.sage.org.ai/">GenNova</a> 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 <a href="https://vllm-hust.sage.org.ai/">vLLM-HUST</a>，开展 vLLM 的硬件适配、插件集成与性能评测。</p>
 <div class="catalog"><section><h3>BidKV · 显存受限时的请求调度</h3>
 <p>多个请求共享前缀时，暂停一个请求只能释放其他请求不再引用的缓存块。BidKV 估计实际可回收的容量，再根据执行进度和历史中断次数估计恢复代价，据此决定暂停哪个请求。</p>
 <p><a href="https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210">SC26 议程</a>、<a href="contents/research_papers/2026/2026_bidkv_sc_2026.pdf">会议论文作者版</a>与<a href="https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html">中文期刊文章</a>。</p>
+<p><a href="team.html#bidkv">课题组与论文作者</a> · <a href="https://github.com/CGCL-codes/BidKV">论文代码</a> · <a href="https://github.com/vLLM-HUST/vllm-ascend-hust-bidkv">昇腾适配（存档）</a></p>
+</section><section><h3>LatchMoE · 按需加载专家权重</h3>
+<p>混合专家模型的全部权重可能超过设备显存。LatchMoE 在主机内存中保存权重，在设备上复用固定地址的槽位。路由选中哪些专家，系统就检查哪些权重已经驻留，只搬运缺少的部分。</p>
+<p><a href="team.html#latchmoe">课题组项目介绍</a> · <a href="https://github.com/Li-changwu/LatchMoE-GPU">GPU 实现</a></p>
 </section></div></section><section id="part-2"><h2>在研系统 · ECPA 与 StateAxis</h2>
 <div class="catalog"><section><h3>ECPA · 机制契约与组合</h3>
 <p>ECPA 研究推理系统扩展如何声明能力与依赖，如何完成接入验证、生命周期管理、冲突隔离和安全退出。它面向算子、缓存、调度和服务策略等不同扩展，目标是让机制的组合行为可检查、可复现。</p>

@@ -10,13 +10,21 @@
 
 ## 大模型推理
 
-课题组自主研发的 [GenNova](https://gennova.sage.org.ai/) 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 [vLLM-HUST](https://vllm-hust.sage.org.ai/)，开展 vLLM 的硬件适配、插件集成与性能评测。
+[华中科技大学张书豪课题组](team.html#research-group)自主研发的 [GenNova](https://gennova.sage.org.ai/) 是面向昇腾处理器的大模型推理引擎。我们也维护开源平台 [vLLM-HUST](https://vllm-hust.sage.org.ai/)，开展 vLLM 的硬件适配、插件集成与性能评测。
 
 ### BidKV · 显存受限时的请求调度
 
 多个请求共享前缀时，暂停一个请求只能释放其他请求不再引用的缓存块。BidKV 估计实际可回收的容量，再根据执行进度和历史中断次数估计恢复代价，据此决定暂停哪个请求。
 
 [SC26 议程](https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210)、[会议论文作者版](contents/research_papers/2026/2026_bidkv_sc_2026.pdf)与[中文期刊文章](https://www.zte.com.cn/china/about/magazine/zte-communications/2026/cn202604/specialtopic/cn202604002.html)。
+
+[课题组与论文作者](team.html#bidkv) · [论文代码](https://github.com/CGCL-codes/BidKV) · [昇腾适配（存档）](https://github.com/vLLM-HUST/vllm-ascend-hust-bidkv)
+
+### LatchMoE · 按需加载专家权重
+
+混合专家模型的全部权重可能超过设备显存。LatchMoE 在主机内存中保存权重，在设备上复用固定地址的槽位。路由选中哪些专家，系统就检查哪些权重已经驻留，只搬运缺少的部分。
+
+[课题组项目介绍](team.html#latchmoe) · [GPU 实现](https://github.com/Li-changwu/LatchMoE-GPU)
 
 ## 在研系统 · ECPA 与 StateAxis
 

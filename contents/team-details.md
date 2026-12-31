@@ -1,8 +1,27 @@
-# 团队培养与合作
+# 华中科技大学张书豪课题组
 
-## 课题组研究
+<h2 id="research-group">大模型推理系统</h2>
 
-课题组研究并行执行、状态管理和大模型推理。以推理服务为例，同学可以从请求等待时间入手，分析瓶颈出在调度、缓存还是算子执行，再在 GenNova 或 vLLM-HUST 中实现改进，比较不同负载下的延迟与吞吐量。
+华中科技大学计算机科学与技术学院张书豪课题组依托[集群与网格计算湖北省重点实验室（CGCL）](https://grid.hust.edu.cn/sysgk/zzjg.htm)。我们研究并行执行、状态管理和大模型推理，开发了面向昇腾处理器的推理引擎 [GenNova](https://gennova.sage.org.ai/)，并与开源社区共同维护 [vLLM-HUST](https://vllm-hust.sage.org.ai/)。
+
+The **Shuhao Zhang Research Group** at Huazhong University of Science and Technology (HUST) works on LLM inference at the Cluster and Grid Computing Lab (CGCL). We develop GenNova and co-maintain vLLM-HUST. Our projects include BidKV for KV cache scheduling and LatchMoE for MoE expert offloading.
+
+<h3 id="bidkv">BidKV · KV 缓存不足时，先暂停哪个请求？</h3>
+
+多个请求共享一段前缀时，即使暂停了最长的请求，共享的缓存也可能无法释放。我们设计的 BidKV 会估算暂停每个请求能腾出多少空间，再根据执行进度和此前的中断次数估计恢复代价，据此决定先暂停谁。论文在 vLLM 和 SGLang 上验证了这一调度方法。
+
+[BidKV: Utility-Guided Preemption Scheduling for KV-Pressure LLM Serving](https://sc26.conference-program.com/presentation/?id=pap1108&sess=sess210) · SC 2026  
+陈彦博（Yanbo Chen）、王明琪（Mingqi Wang）、张书豪（Shuhao Zhang，通讯作者）、廖小飞（Xiaofei Liao）、金海（Hai Jin）
+
+[论文全文](contents/research_papers/2026/2026_bidkv_sc_2026.pdf) · [CGCL 论文代码](https://github.com/CGCL-codes/BidKV) · [vLLM-HUST 昇腾适配（存档）](https://github.com/vLLM-HUST/vllm-ascend-hust-bidkv)
+
+<h3 id="latchmoe">LatchMoE · 显存放不下所有专家权重，推理如何继续？</h3>
+
+混合专家模型（MoE）每次计算只用到一部分专家。课题组的 LatchMoE 项目在设备上保留有限的权重槽位，把其余权重放在主机内存中。路由选中的专家如果已经在显存里就直接复用，否则再调入。这样可以在换入不同专家时保持槽位地址稳定，兼顾按需加载和计算图重放。
+
+[LatchMoE 项目介绍](https://vllm-hust.sage.org.ai/plugins.html#latchmoe) · [GPU 实现](https://github.com/Li-changwu/LatchMoE-GPU) · [课题组其他研究系统](systems.html)
+
+## 科研与工程训练
 
 - **执行优化**。给定一组事务，怎样找出可以并发执行的读写操作？
 - **状态优化**。索引更新后，验证一条历史搜索路径比重新搜索便宜吗？
@@ -12,7 +31,7 @@
 
 <figure class="training-figure"><img src="static/assets/img/research-engineering-closed-loop.svg" alt="科研与工程协作流程：方向指导、问题与实验设计、系统实现、质量保障以及应用反馈"><figcaption>以共同的系统实现与实验结果连接科研训练和工程训练。</figcaption></figure>
 
-[团队主页与成员信息](https://intellistream.github.io/) · [开源组织](https://github.com/intellistream) · [科研—工程协作模式](research-engineering-closed-loop.html)
+[IntelliStream 主页](https://lab.sage.org.ai/#hust) · [社区成员](https://lab.sage.org.ai/members/) · [开源组织](https://github.com/intellistream) · [科研—工程协作模式](research-engineering-closed-loop.html)
 
 ## 招生与合作
 
