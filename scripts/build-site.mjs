@@ -101,7 +101,7 @@ function chineseCopy(config = {}) {
     researchAction: '研究方向 ↓',
     teamAction: '招生与合作 ↓',
     portraitAlt: '张书豪教授',
-    affiliation: '华中科技大学<span class="separator"> · </span><span class="department">计算机科学与技术学院教授</span>',
+    affiliation: '华中科技大学<span class="separator"> · </span><span class="department">计算机科学与技术学院教授、博士生导师</span>',
     sections: ['研究方向', '代表成果', '应用', '团队与合作', '近期动态', '教学与资料'],
     footer: '张书豪 · 华中科技大学',
     publicationArchive: '完整论文档案',
@@ -248,7 +248,6 @@ function pageLinks(file) {
 function renderHomePage(config, sections, locale) {
   const english = locale === 'en';
   const copy = english ? config : chineseCopy(config);
-  const chineseTitle = '张书豪 · 动态环境下的数据密集型系统执行与服务优化';
   return `<!DOCTYPE html>
 <html lang="${locale}">
 <head>
@@ -256,7 +255,7 @@ function renderHomePage(config, sections, locale) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escapeHtml(config.description)}">
   <meta name="author" content="Shuhao Zhang">
-  <meta property="og:title" content="${english ? escapeHtml(config.title) : chineseTitle}">
+  <meta property="og:title" content="${escapeHtml(config.title)}">
   <meta property="og:description" content="${escapeHtml(config.description)}">
   <meta property="og:type" content="website">
   <title>${escapeHtml(config.title)}</title>

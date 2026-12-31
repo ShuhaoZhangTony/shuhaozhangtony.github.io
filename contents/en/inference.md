@@ -40,7 +40,7 @@ While a request waits for a tool, releasing its cache can help a queued request 
 
 ## people
 
-[Shuhao Zhang](../../en.html) is a professor and PhD supervisor in the School of Computer Science and Technology at Huazhong University of Science and Technology (HUST). He received young scholar honors from HUST and Huawei in 2025.
+[Shuhao Zhang](../../en.html) is a professor and PhD supervisor in the School of Computer Science and Technology at Huazhong University of Science and Technology (HUST). He was named a HUST Excellent Young Scholar and a Huawei Donghu Young Scholar in 2025.
 
 His research spans LLM inference systems, stream processing and dynamic retrieval. He led the development of [GenNova](https://gennova.sage.org.ai/), an LLM inference engine for Ascend processors. His team studies how request scheduling and memory management can reduce response times under heavy load.
 

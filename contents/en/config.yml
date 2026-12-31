@@ -1,5 +1,5 @@
 title: Shuhao Zhang | Huazhong University of Science and Technology
-description: Shuhao Zhang is a professor at HUST. His group at CGCL studies stream processing, dynamic retrieval and LLM inference, develops GenNova and co-maintains vLLM-HUST.
+description: Shuhao Zhang, professor and PhD supervisor at HUST, studies LLM inference systems, stream processing and dynamic retrieval. His group develops GenNova and co-maintains vLLM-HUST.
 headline: Execution and service optimization in dynamic data-intensive systems
 subtitle: Execution · State · Control
 skip: Skip to content
@@ -9,7 +9,7 @@ nav: [Research, Results, Systems, Applications, People, Courses]
 researchAction: Research ↓
 teamAction: Join or collaborate ↓
 portraitAlt: Professor Shuhao Zhang
-affiliation: Professor, School of Computer Science and Technology · HUST
+affiliation: Professor and PhD supervisor, School of Computer Science and Technology · HUST
 sections: [Research, Selected Results, Applications, People and Collaboration, News, Teaching and Resources]
 footer: Shuhao Zhang · Huazhong University of Science and Technology
 publicationArchive: Full publication archive
