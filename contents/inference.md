@@ -42,7 +42,9 @@
 
 华中科技大学计算机科学与技术学院教授、博士生导师，华中卓越青年学者、华为东湖青年学者。
 
-[张书豪](../)主要研究大模型推理系统、流处理与动态检索，已发表[学术论文 60 余篇](../publications.html)。他带领团队研发了面向昇腾的推理引擎 [GenNova](https://gennova.sage.org.ai/)，重点研究如何通过请求调度和显存管理缩短高并发下的推理等待时间。
+[张书豪](../)主要研究大模型推理系统、流处理与动态检索。他带领团队研发了面向昇腾的推理引擎 [GenNova](https://gennova.sage.org.ai/)，重点研究如何通过请求调度和显存管理缩短高并发下的推理等待时间。
+
+他已发表[学术论文 60 余篇](../publications.html)，其中多篇发表于 SC、USENIX ATC、SIGMOD、VLDB、ICDE、ICML、NeurIPS 等顶级会议和 Nature Communications、IEEE TPDS、IEEE TKDE 等期刊。
 
 他主持国家科技重大专项课题，入选国家自然科学基金优秀青年科学基金项目（海外），获国家自然科学基金外国优秀青年学者研究基金（RFIS-II）资助。
 
