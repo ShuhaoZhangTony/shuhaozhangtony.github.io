@@ -19,7 +19,9 @@ The **Shuhao Zhang Research Group** at Huazhong University of Science and Techno
 
 混合专家模型（MoE）每次计算只用到一部分专家。课题组的 LatchMoE 项目在设备上保留有限的权重槽位，把其余权重放在主机内存中。路由选中的专家如果已经在显存里就直接复用，否则再调入。这样可以在换入不同专家时保持槽位地址稳定，兼顾按需加载和计算图重放。
 
-[LatchMoE 项目介绍](https://vllm-hust.sage.org.ai/plugins.html#latchmoe) · [GPU 实现](https://github.com/Li-changwu/LatchMoE-GPU) · [课题组其他研究系统](systems.html)
+李昶吾、陈德斌在张书豪指导下，为 vLLM-HUST 实现了 [LatchMoE 专家权重卸载插件](https://vllm-hust.sage.org.ai/plugins.html#latchmoe)。
+
+[GPU 实现](https://github.com/Li-changwu/LatchMoE-GPU) · [课题组其他研究系统](systems.html)
 
 ## 科研与工程训练
 

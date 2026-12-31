@@ -49,7 +49,8 @@
 <h3 id="latchmoe">LatchMoE · 显存放不下所有专家权重，推理如何继续？</h3>
 
 <p>混合专家模型（MoE）每次计算只用到一部分专家。课题组的 LatchMoE 项目在设备上保留有限的权重槽位，把其余权重放在主机内存中。路由选中的专家如果已经在显存里就直接复用，否则再调入。这样可以在换入不同专家时保持槽位地址稳定，兼顾按需加载和计算图重放。</p>
-<p><a href="https://vllm-hust.sage.org.ai/plugins.html#latchmoe">LatchMoE 项目介绍</a> · <a href="https://github.com/Li-changwu/LatchMoE-GPU">GPU 实现</a> · <a href="systems.html">课题组其他研究系统</a></p>
+<p>李昶吾、陈德斌在张书豪指导下，为 vLLM-HUST 实现了 <a href="https://vllm-hust.sage.org.ai/plugins.html#latchmoe">LatchMoE 专家权重卸载插件</a>。</p>
+<p><a href="https://github.com/Li-changwu/LatchMoE-GPU">GPU 实现</a> · <a href="systems.html">课题组其他研究系统</a></p>
 <h2>科研与工程训练</h2>
 <div class="panels">
 <div><b>执行优化</b><svg class="diagram" viewBox="0 0 280 114" role="img" aria-label="A 完成后 B、C 并行，D 等待两者完成"><path d="M54 55H74Q82 55 82 47V28Q82 20 90 20H114 M82 45V82Q82 90 90 90H114 M166 20H190Q198 20 198 28V82Q198 90 190 90H166 M198 55H226" stroke="#1d4856" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="42" width="52" height="26" rx="5" fill="#1d4856"/><text x="30" y="59" text-anchor="middle" font-size="12" font-weight="600" fill="white">A</text><rect x="114" y="7" width="52" height="26" rx="5" fill="#09867d"/><text x="140" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="white">B</text><rect x="114" y="77" width="52" height="26" rx="5" fill="#09867d"/><text x="140" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="white">C</text><rect x="224" y="42" width="52" height="26" rx="5" fill="#1d4856"/><text x="250" y="59" text-anchor="middle" font-size="12" font-weight="600" fill="white">D</text><text x="140" y="59" text-anchor="middle" font-size="12" font-weight="600" fill="#09867d">并行</text><path d="M108 16l5 4-5 4 M108 86l5 4-5 4 M218 51l5 4-5 4" stroke="#1d4856" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><p>给定一组事务，怎样找出可以并发执行的读写操作？</p></div>
