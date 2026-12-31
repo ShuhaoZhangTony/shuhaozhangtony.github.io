@@ -33,7 +33,7 @@ export function projects(en) {
   const rows=[
     ['GenNova','https://gennova.sage.org.ai/',en?'Native LLM inference on Ascend':'团队自研的昇腾原生推理引擎',0],
     ['vLLM-HUST','https://vllm-hust.sage.org.ai/',en?'Hardware support, plugins and benchmarks':'硬件适配、插件集成与性能评测',1],
-    ['SAGE','https://github.com/RIDE-Lab/SAGE',en?'Dataflow for retrieval, tools and generation':'编排检索、工具调用与生成任务',2],
+    ['SAGE','https://sage.org.ai/',en?'Dataflow for retrieval, tools and generation':'编排检索、工具调用与生成任务',2],
     ['MorphStream','https://github.com/DataSysResearch/MorphStream',en?'Concurrent transaction scheduling':'事务流的并发执行与调度',3]
   ];
   const marks=['M8 8h24v24H8z M14 14h12v12H14z M14 4v4m6-4v4m6-4v4M14 32v4m6-4v4m6-4v4M4 14h4m-4 6h4m-4 6h4m24-12h4m-4 6h4m-4 6h4','M6 6h11v11H6z M23 6h11v11H23z M6 23h11v11H6z M23 28h11m-5.5-5.5v11','M4 15h10v10H4z M26 4h10v10H26z M26 26h10v10H26z M14 20h6V9h6M20 20v11h6','M4 10h11c6 0 5 20 11 20h10M4 20h32M4 30h11c6 0 5-20 11-20h10'];

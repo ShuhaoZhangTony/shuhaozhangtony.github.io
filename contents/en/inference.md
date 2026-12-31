@@ -1,6 +1,6 @@
 ## introduction
 
-The [Shuhao Zhang Research Group](../../team.html#research-group) studies LLM inference systems at Huazhong University of Science and Technology (HUST) in Wuhan, China. Based in the [Cluster and Grid Computing Lab (CGCL)](https://grid.hust.edu.cn/sysgk/zzjg.htm), we work on request scheduling, memory management and inference on Ascend processors.
+The [Shuhao Zhang Research Group](../../team.html#research-group) studies LLM inference systems at Huazhong University of Science and Technology (HUST) in Wuhan, China. Based in the [Cluster and Grid Computing Lab (CGCL)](https://grid.hust.edu.cn/sysgk/zzjg.htm), our work on AI infrastructure spans request scheduling, memory management and inference on Ascend processors.
 
 ## native
 
@@ -26,9 +26,9 @@ In the SC 2026 paper’s experiment with Llama-3.1-8B-Instruct and ShareGPT trac
 
 A mixture-of-experts model uses only a subset of its experts at each step. LatchMoE keeps weights in host memory and reuses fixed slots on the device. It loads only missing experts into these slots, keeping their addresses stable as the weights change.
 
-Li Changwu (李昶吾) and Chen Debin (陈德斌) implemented the vLLM-HUST offloading plugin under the supervision of Shuhao Zhang. The project page lists the tested hardware and configurations.
+Li Changwu (李昶吾) and Chen Debin (陈德斌) implemented the vLLM-HUST offloading plugin under the supervision of Shuhao Zhang. Functional validation on Ascend covers one device with TP1 and PIECEWISE graph execution.
 
-[Plugin and validation scope ↗](https://vllm-hust.sage.org.ai/plugins.html#latchmoe)  ·  [GPU implementation ↗](https://github.com/Li-changwu/LatchMoE-GPU)
+[Ascend plugin and validation scope ↗](https://vllm-hust.sage.org.ai/plugins.html#latchmoe)  ·  [GPU implementation ↗](https://github.com/Li-changwu/LatchMoE-GPU)
 
 ## flow
 
@@ -36,7 +36,7 @@ Li Changwu (李昶吾) and Chen Debin (陈德斌) implemented the vLLM-HUST offl
 
 While a request waits for a tool, releasing its cache can help a queued request start sooner. The original request may then have to repeat work. We are studying how to align task dependencies in SAGE with batching and cache events in GenNova to measure the effect on end-to-end completion time.
 
-[SAGE repository ↗](https://github.com/RIDE-Lab/SAGE)  ·  [Inference systems course](../../intro-to-llm-inference-engines.html)
+[SAGE project ↗](https://sage.org.ai/)  ·  [Inference systems course](../../intro-to-llm-inference-engines.html)
 
 ## people
 

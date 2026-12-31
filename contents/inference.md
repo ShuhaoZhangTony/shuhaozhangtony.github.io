@@ -1,6 +1,6 @@
 ## introduction
 
-[华中科技大学张书豪课题组](../team.html#research-group)依托[集群与网格计算湖北省重点实验室（CGCL）](https://grid.hust.edu.cn/sysgk/zzjg.htm)，研究大模型推理系统。我们从请求调度和显存管理入手，研究如何缩短用户等待时间，让大模型在国产算力上高效运行。
+[华中科技大学张书豪课题组](../team.html#research-group)依托[集群与网格计算湖北省重点实验室（CGCL）](https://grid.hust.edu.cn/sysgk/zzjg.htm)，研究大模型推理系统。我们从请求调度和显存管理入手，让大模型在国产算力上高效运行，缩短高负载下的推理等待时间。
 
 ## native
 
@@ -26,9 +26,9 @@
 
 混合专家模型每次只用到一部分专家。LatchMoE 把权重存放在主机内存中，在设备上保留有限的固定槽位。路由选中的专家已驻留就直接复用，缺失时再按需加载，换入权重时槽位地址保持稳定。
 
-李昶吾、陈德斌在张书豪指导下，为 vLLM-HUST 实现了专家权重卸载插件。项目页列出已验证的硬件和运行条件。
+李昶吾、陈德斌在张书豪指导下，为 vLLM-HUST 实现了专家权重卸载插件。目前，昇腾版的功能验证范围为单卡 TP1、PIECEWISE 模式。
 
-[查看插件实现与验证范围 ↗](https://vllm-hust.sage.org.ai/plugins.html#latchmoe)  ·  [GPU 版代码 ↗](https://github.com/Li-changwu/LatchMoE-GPU)
+[昇腾插件介绍与验证范围 ↗](https://vllm-hust.sage.org.ai/plugins.html#latchmoe)  ·  [GPU 版代码 ↗](https://github.com/Li-changwu/LatchMoE-GPU)
 
 ## flow
 
@@ -36,7 +36,7 @@
 
 调用检索或外部工具时，模型需要等待结果。此时释放缓存可以让下一个请求提前开始，但原请求恢复时可能需要重算。课题组正在研究如何把 SAGE 的任务依赖与 GenNova 的合批、缓存事件对齐，衡量一次调度对整条推理流程的影响。
 
-[SAGE 开源项目 ↗](https://github.com/RIDE-Lab/SAGE)  ·  [推理系统课程](../intro-to-llm-inference-engines.html)
+[SAGE 项目主页 ↗](https://sage.org.ai/)  ·  [推理系统课程](../intro-to-llm-inference-engines.html)
 
 ## people
 

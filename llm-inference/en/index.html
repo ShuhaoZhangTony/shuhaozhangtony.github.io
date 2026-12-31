@@ -15,6 +15,11 @@
   <meta property="og:title" content="LLM Inference Systems | Shuhao Zhang Research Group · HUST, China">
   <meta property="og:description" content="The Shuhao Zhang Research Group at HUST, Wuhan, China studies LLM serving, KV cache scheduling and MoE expert offloading. Explore our engines, papers and openings.">
   <meta property="og:url" content="https://me.sage.org.ai/llm-inference/en/">
+  <meta property="og:image" content="https://me.sage.org.ai/static/inference/preview-en.png">
+  <meta property="og:image:alt" content="LLM Inference Systems | Shuhao Zhang Research Group · HUST, China">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="en_US">
   <link rel="stylesheet" href="../../static/inference/site.css">
   <link rel="icon" href="../../static/inference/icon.svg" type="image/svg+xml">
@@ -33,7 +38,7 @@
     <div class="kicker">Huazhong University of Science and Technology</div>
     <h1>LLM Inference<br>Systems</h1>
     <div class="subtitle" lang="zh-CN">华中科技大学 · 张书豪课题组</div>
-    <p>The <a href="../../team.html#research-group">Shuhao Zhang Research Group</a> studies LLM inference systems at Huazhong University of Science and Technology (HUST) in Wuhan, China. Based in the <a href="https://grid.hust.edu.cn/sysgk/zzjg.htm">Cluster and Grid Computing Lab (CGCL)</a>, we work on request scheduling, memory management and inference on Ascend processors.</p>
+    <p>The <a href="../../team.html#research-group">Shuhao Zhang Research Group</a> studies LLM inference systems at Huazhong University of Science and Technology (HUST) in Wuhan, China. Based in the <a href="https://grid.hust.edu.cn/sysgk/zzjg.htm">Cluster and Grid Computing Lab (CGCL)</a>, our work on AI infrastructure spans request scheduling, memory management and inference on Ascend processors.</p>
 
     <div class="cta"><a class="primary" href="#research">Explore our work <span>↓</span></a><a href="#team">Join or collaborate <span>↘</span></a></div>
   </div>
@@ -246,12 +251,12 @@
     <small>Illustrative capacity only. The scheduler also accounts for disruption cost.</small></fieldset></div>
 <div class="pair"><article id="latchmoe"><div class="small">MoE &nbsp; / &nbsp; EXPERT OFFLOADING</div><h3>LatchMoE · What if the experts do not all fit in memory?</h3>
 <p>A mixture-of-experts model uses only a subset of its experts at each step. LatchMoE keeps weights in host memory and reuses fixed slots on the device. It loads only missing experts into these slots, keeping their addresses stable as the weights change.</p>
-<p>Li Changwu (李昶吾) and Chen Debin (陈德斌) implemented the vLLM-HUST offloading plugin under the supervision of Shuhao Zhang. The project page lists the tested hardware and configurations.</p>
-<p><a href="https://vllm-hust.sage.org.ai/plugins.html#latchmoe">Plugin and validation scope ↗</a>  ·  <a href="https://github.com/Li-changwu/LatchMoE-GPU">GPU implementation ↗</a></p>
+<p>Li Changwu (李昶吾) and Chen Debin (陈德斌) implemented the vLLM-HUST offloading plugin under the supervision of Shuhao Zhang. Functional validation on Ascend covers one device with TP1 and PIECEWISE graph execution.</p>
+<p><a href="https://vllm-hust.sage.org.ai/plugins.html#latchmoe">Ascend plugin and validation scope ↗</a>  ·  <a href="https://github.com/Li-changwu/LatchMoE-GPU">GPU implementation ↗</a></p>
 </article>
 <article id="workflow"><div class="small">SAGE &nbsp; / &nbsp; INFERENCE PIPELINES</div><h3>Multi-turn inference · Who runs during a tool call?</h3>
 <p>While a request waits for a tool, releasing its cache can help a queued request start sooner. The original request may then have to repeat work. We are studying how to align task dependencies in SAGE with batching and cache events in GenNova to measure the effect on end-to-end completion time.</p>
-<p><a href="https://github.com/RIDE-Lab/SAGE">SAGE repository ↗</a>  ·  <a href="../../intro-to-llm-inference-engines.html">Inference systems course</a></p>
+<p><a href="https://sage.org.ai/">SAGE project ↗</a>  ·  <a href="../../intro-to-llm-inference-engines.html">Inference systems course</a></p>
 </article></div>
 </section></div>
 <section class="wrap chapter" id="papers"><header class="heading"><span>03 / PUBLICATIONS</span><h2>Selected publications</h2></header>

@@ -6,7 +6,7 @@
 
 [大模型推理系统专题主页](https://me.sage.org.ai/llm-inference/) · [LLM Inference Systems at HUST, Wuhan, China](https://me.sage.org.ai/llm-inference/en/)
 
-The Chinese and English research pages are built from `contents/inference.md` and `contents/en/inference.md`. The template, figure and bibliography are in `scripts/inference.mjs` and `scripts/inference-figure.mjs`. The site build produces the two static pages and their sitemap entries.
+The Chinese and English research pages are built from `contents/inference.md` and `contents/en/inference.md`. The template, figure and bibliography are in `scripts/inference.mjs` and `scripts/inference-figure.mjs`. The site build produces the two static pages and their sitemap entries. Use `node scripts/inference-preview.cjs` with Playwright and Chromium to refresh the optional social previews after a design change.
 
 Markdown files under `contents/` are the source of truth for public website text. The generated HTML files are committed so GitHub Pages can serve the site without runtime Markdown fetching.
 

@@ -15,6 +15,11 @@
   <meta property="og:title" content="华中科技大学大模型推理系统研究 | 张书豪课题组 · HUST CGCL">
   <meta property="og:description" content="华中科技大学张书豪课题组在 CGCL 研究大模型推理系统，方向包括请求调度、KV 缓存、MoE 专家卸载和昇腾推理。了解 GenNova、vLLM-HUST、BidKV、LatchMoE 及招生和产业合作。">
   <meta property="og:url" content="https://me.sage.org.ai/llm-inference/">
+  <meta property="og:image" content="https://me.sage.org.ai/static/inference/preview-zh.png">
+  <meta property="og:image:alt" content="华中科技大学大模型推理系统研究 | 张书豪课题组 · HUST CGCL">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="zh_CN">
   <link rel="stylesheet" href="../static/inference/site.css">
   <link rel="icon" href="../static/inference/icon.svg" type="image/svg+xml">
@@ -33,7 +38,7 @@
     <div class="kicker">华中科技大学 · 计算机科学与技术学院</div>
     <h1>大模型推理系统</h1>
     <div class="subtitle" lang="en">LLM Inference Systems</div>
-    <p><a href="../team.html#research-group">华中科技大学张书豪课题组</a>依托<a href="https://grid.hust.edu.cn/sysgk/zzjg.htm">集群与网格计算湖北省重点实验室（CGCL）</a>，研究大模型推理系统。我们从请求调度和显存管理入手，研究如何缩短用户等待时间，让大模型在国产算力上高效运行。</p>
+    <p><a href="../team.html#research-group">华中科技大学张书豪课题组</a>依托<a href="https://grid.hust.edu.cn/sysgk/zzjg.htm">集群与网格计算湖北省重点实验室（CGCL）</a>，研究大模型推理系统。我们从请求调度和显存管理入手，让大模型在国产算力上高效运行，缩短高负载下的推理等待时间。</p>
 
     <div class="cta"><a class="primary" href="#research">研究与成果 <span>↓</span></a><a href="#team">招生与合作 <span>↘</span></a></div>
   </div>
@@ -246,12 +251,12 @@
     <small>示意仅计算可回收容量，实际调度还需权衡恢复代价。</small></fieldset></div>
 <div class="pair"><article id="latchmoe"><div class="small">MoE &nbsp; / &nbsp; EXPERT OFFLOADING</div><h3>LatchMoE · 放不下全部专家权重，怎么推理？</h3>
 <p>混合专家模型每次只用到一部分专家。LatchMoE 把权重存放在主机内存中，在设备上保留有限的固定槽位。路由选中的专家已驻留就直接复用，缺失时再按需加载，换入权重时槽位地址保持稳定。</p>
-<p>李昶吾、陈德斌在张书豪指导下，为 vLLM-HUST 实现了专家权重卸载插件。项目页列出已验证的硬件和运行条件。</p>
-<p><a href="https://vllm-hust.sage.org.ai/plugins.html#latchmoe">查看插件实现与验证范围 ↗</a>  ·  <a href="https://github.com/Li-changwu/LatchMoE-GPU">GPU 版代码 ↗</a></p>
+<p>李昶吾、陈德斌在张书豪指导下，为 vLLM-HUST 实现了专家权重卸载插件。目前，昇腾版的功能验证范围为单卡 TP1、PIECEWISE 模式。</p>
+<p><a href="https://vllm-hust.sage.org.ai/plugins.html#latchmoe">昇腾插件介绍与验证范围 ↗</a>  ·  <a href="https://github.com/Li-changwu/LatchMoE-GPU">GPU 版代码 ↗</a></p>
 </article>
 <article id="workflow"><div class="small">SAGE &nbsp; / &nbsp; INFERENCE PIPELINES</div><h3>多轮推理 · 模型在等工具，排队的请求能否先执行？</h3>
 <p>调用检索或外部工具时，模型需要等待结果。此时释放缓存可以让下一个请求提前开始，但原请求恢复时可能需要重算。课题组正在研究如何把 SAGE 的任务依赖与 GenNova 的合批、缓存事件对齐，衡量一次调度对整条推理流程的影响。</p>
-<p><a href="https://github.com/RIDE-Lab/SAGE">SAGE 开源项目 ↗</a>  ·  <a href="../intro-to-llm-inference-engines.html">推理系统课程</a></p>
+<p><a href="https://sage.org.ai/">SAGE 项目主页 ↗</a>  ·  <a href="../intro-to-llm-inference-engines.html">推理系统课程</a></p>
 </article></div>
 </section></div>
 <section class="wrap chapter" id="papers"><header class="heading"><span>03 / PUBLICATIONS</span><h2>代表论文</h2></header>

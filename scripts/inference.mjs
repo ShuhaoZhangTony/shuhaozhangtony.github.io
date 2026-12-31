@@ -68,6 +68,11 @@ export function inferencePage(en, content, metadata) {
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${desc}">
   <meta property="og:url" content="${en?english:zh}">
+  <meta property="og:image" content="https://me.sage.org.ai/static/inference/preview-${t('zh','en')}.png">
+  <meta property="og:image:alt" content="${title}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="${en?'en_US':'zh_CN'}">
   <link rel="stylesheet" href="${root}static/inference/site.css">
   <link rel="icon" href="${root}static/inference/icon.svg" type="image/svg+xml">

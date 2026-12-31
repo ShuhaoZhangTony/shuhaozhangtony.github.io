@@ -1,4 +1,4 @@
-We welcome master’s students, PhD students and long-term interns. Work on scheduling in [GenNova](https://gennova.sage.org.ai/), trace an inference workflow in [SAGE](https://github.com/RIDE-Lab/SAGE), or study search path reuse after index updates with [BriskSeed](contents/research_papers/2027/2027_briskseed_icde_2027.md).
+We welcome master’s students, PhD students and long-term interns. Work on scheduling in [GenNova](https://gennova.sage.org.ai/), trace an inference workflow in [SAGE](https://sage.org.ai/), or study search path reuse after index updates with [BriskSeed](contents/research_papers/2027/2027_briskseed_icde_2027.md).
 
 Two projects illustrate how we study memory pressure. [BidKV](team.html#bidkv) asks which request to pause. [LatchMoE](team.html#latchmoe) asks which expert weights to keep on the device.
 

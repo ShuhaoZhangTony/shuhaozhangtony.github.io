@@ -46,7 +46,7 @@ StateAxis 研究如何统一管理推理状态的所有权、连续布局、访�
 
 SAGE 将检索、记忆访问、工具调用和模型推理表示为数据流中的算子。沿着算子之间的数据依赖，可以追踪一次请求在哪个阶段等待。
 
-[公开代码](https://github.com/RIDE-Lab/SAGE) · [SAGE 论文（ICML 2026）](contents/research_papers/2026/2026_sage_icml_2026.pdf)
+[项目主页](https://sage.org.ai/) · [SAGE 论文（ICML 2026）](contents/research_papers/2026/2026_sage_icml_2026.pdf)
 
 ### Neuromem · 外部记忆生命周期
 
