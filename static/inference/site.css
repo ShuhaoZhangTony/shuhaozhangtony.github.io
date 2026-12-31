@@ -91,8 +91,13 @@ h3{font-size:22px;line-height:1.47}
 .venue{font-size:13px;letter-spacing:.01em}
 .paper-links{justify-content:flex-end;gap:19px}
 .more{display:inline-block;margin-top:12px}
-.profile{display:flex;align-items:flex-start;gap:23px}
-.profile img{width:110px;height:auto;border-radius:7px}
+.pair{grid-template-columns:1.55fr 1fr}
+.profile{display:flow-root}
+.profile p{text-wrap:pretty}
+.profile p+p{clear:left}
+.profile p a{font-size:inherit}
+.profile p:last-child a{font-size:15px;white-space:nowrap}
+.profile img{float:left;margin:0 22px 14px 0;width:92px;height:auto;border-radius:7px}
 .profile small{font-size:16px;color:var(--body);margin-left:4px;font-weight:450}
 .join h3{font-size:19px}
 .join p{margin:5px 0 17px}
@@ -107,7 +112,7 @@ html[lang=en] .subtitle{font:500 19px/1.6 "Microsoft YaHei",sans-serif}
 html[lang=en] .intro p{line-height:1.72;font-size:16px;margin:18px 0 24px}
 @media(max-width:1050px){
  .wrap{width:90%}.bar{gap:20px}.bar nav{gap:19px}.lang{padding-left:16px}
- .pair,.systems{gap:4%}.demo{padding:22px}.profile{display:block}.profile img{float:left;margin:0 20px 10px 0;width:94px}
+ .pair,.systems{gap:4%}.demo{padding:22px}.profile img{margin-right:20px;width:90px}
  .paper{grid-template-columns:120px 1fr 130px;gap:15px}.cta{gap:17px;font-size:15px}
 }
 @media(max-width:900px){

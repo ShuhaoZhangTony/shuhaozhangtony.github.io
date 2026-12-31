@@ -40,7 +40,11 @@ While a request waits for a tool, releasing its cache can help a queued request 
 
 ## people
 
-[Shuhao Zhang](../../en.html) is a professor in the School of Computer Science and Technology at Huazhong University of Science and Technology. Our group studies LLM inference, stream processing and dynamic retrieval. Students identify problems in running systems, develop solutions and evaluate them in reproducible experiments.
+[Shuhao Zhang](../../en.html) is a professor and PhD supervisor in the School of Computer Science and Technology at Huazhong University of Science and Technology (HUST). He received young scholar honors from HUST and Huawei in 2025.
+
+His research spans LLM inference, stream processing and dynamic retrieval. He led his team in developing [GenNova](https://gennova.sage.org.ai/), an LLM inference engine for Ascend. He and his collaborators developed [BidKV](#bidkv) (SC 2026) for scheduling requests under memory pressure and [SAGE](#workflow) (ICML 2026), a dataflow framework for multi-step reasoning.
+
+He leads a research task under China’s National Science and Technology Major Project program. He has received funding from the NSFC Excellent Young Scientists Fund (Overseas) and the NSFC Research Fund for International Excellent Young Scientists (RFIS-II).
 
 [Profile](../../en.html) · [Group](../../team.html) · [IntelliStream](https://lab.sage.org.ai/#hust) · [HUST faculty directory](http://faculty.hust.edu.cn/ZHANG_SHUHAO/en/index.htm)
 
